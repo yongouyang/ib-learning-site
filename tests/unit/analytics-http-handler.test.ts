@@ -321,6 +321,30 @@ describe('opt-in learning journey attribution', () => {
     }));
     expect(error).toHaveBeenCalled();
   });
+
+  it('removes a new journey row if post-write consent revalidation fails', async () => {
+    const t = makeDeps();
+    const session = await login(t);
+    await t.storage.updateUser(session.user.userId, { journeyAnalyticsOptIn: true });
+    const original = t.storage.getUserById.bind(t.storage);
+    let reads = 0;
+    vi.spyOn(t.storage, 'getUserById').mockImplementation(async (userId) => {
+      reads += 1;
+      if (reads === 2) throw new Error('consent read unavailable');
+      return original(userId);
+    });
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const res = await postEvent(t, envelope({
+      eventId,
+      profileId: session.user.childProfiles[0].profileId,
+    }), { cookie: session.cookie });
+
+    expect(res.status).toBe(204);
+    expect(rawEvents(t.storage)).toHaveLength(1);
+    expect(await t.storage.listJourneyEventsByUser(session.user.userId)).toEqual([]);
+    expect(error).toHaveBeenCalledWith('[analytics] learning journey write failed:', 'consent read unavailable');
+  });
 });
 
 describe('GET /api/analytics/summary', () => {

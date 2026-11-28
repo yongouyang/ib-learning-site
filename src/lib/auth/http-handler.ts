@@ -515,7 +515,8 @@ export async function handleAccountPost(req: Request, deps: AuthDeps = getAuthDe
     }
     try {
       await deps.journeyStorage.deleteJourneyEventsByUser(auth.user.userId);
-    } catch {
+    } catch (err) {
+      console.error('[auth] learning journey erasure failed:', err instanceof Error ? err.message : err);
       return withCookie(json({ error: 'Journey analytics is off, but saved events could not be deleted. Please try again.' }, 500), auth.refreshCookie);
     }
   }
@@ -586,15 +587,21 @@ export async function handleRevokeSession(req: Request, deps: AuthDeps = getAuth
   return res;
 }
 
-/** GET /api/auth/export — data portability (§9 Q8): everything the user has. */
+export const JOURNEY_EXPORT_PAGE_SIZE = 500;
+
+/** GET /api/auth/export — one data-portability page; the client follows journey cursors. */
 export async function handleExportGet(req: Request, deps: AuthDeps = getAuthDeps()): Promise<Response> {
   const auth = await requireAuth(req, deps);
   if ('response' in auth) return auth.response;
 
-  const [sessions, progress, journeyEvents] = await Promise.all([
+  const journeyAfter = new URL(req.url).searchParams.get('journeyAfter') ?? undefined;
+  const [sessions, progress, journeyPage] = await Promise.all([
     deps.storage.listSessionsByUser(auth.user.userId),
     deps.storage.listProgressByUser(auth.user.userId),
-    deps.journeyStorage?.listJourneyEventsByUser(auth.user.userId) ?? Promise.resolve([]),
+    deps.journeyStorage?.listJourneyEventsPageByUser(auth.user.userId, {
+      after: journeyAfter,
+      limit: JOURNEY_EXPORT_PAGE_SIZE,
+    }) ?? Promise.resolve({ items: [], nextCursor: undefined }),
   ]);
 
   // Session ids are deliberately EXCLUDED (review M2): the export must not be
@@ -609,7 +616,8 @@ export async function handleExportGet(req: Request, deps: AuthDeps = getAuthDeps
       ip: s.ip,
     })),
     progress,
-    journeyEvents,
+    journeyEvents: journeyPage.items,
+    ...(journeyPage.nextCursor ? { journeyEventsNextCursor: journeyPage.nextCursor } : {}),
   });
   return withCookie(res, auth.refreshCookie);
 }
@@ -619,12 +627,18 @@ export async function handleDeleteAccount(req: Request, deps: AuthDeps = getAuth
   const auth = await requireAuth(req, deps);
   if ('response' in auth) return auth.response;
 
-  const sessions = await deps.storage.listSessionsByUser(auth.user.userId);
-  await Promise.all(sessions.map((s) => deps.storage.deleteSession(s.sessionId)));
-  await deps.storage.deleteOtp(auth.user.email);
-  await deps.storage.deleteProgressByUser(auth.user.userId);
-  await deps.journeyStorage?.deleteJourneyEventsByUser(auth.user.userId);
-  await deps.storage.deleteUser(auth.user.userId);
+  await deps.storage.updateUser(auth.user.userId, { journeyAnalyticsOptIn: false });
+  try {
+    const sessions = await deps.storage.listSessionsByUser(auth.user.userId);
+    await Promise.all(sessions.map((s) => deps.storage.deleteSession(s.sessionId)));
+    await deps.storage.deleteOtp(auth.user.email);
+    await deps.storage.deleteProgressByUser(auth.user.userId);
+    await deps.journeyStorage?.deleteJourneyEventsByUser(auth.user.userId);
+    await deps.storage.deleteUser(auth.user.userId);
+  } catch (err) {
+    console.error('[auth] learning journey erasure failed:', err instanceof Error ? err.message : err);
+    throw err;
+  }
 
   return withCookie(json({ message: 'Account deleted.' }), clearedCookieValue(req));
 }

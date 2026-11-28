@@ -152,7 +152,7 @@ export async function handleAnalyticsEvent(
             ? auth.user.childProfiles[0].profileId
             : undefined;
         if (!requestedProfileId || requestedProfileValid) {
-          await deps.journeyStorage.recordJourneyEvent({
+          const journeyEvent = {
             userId: auth.user.userId,
             ...(profileId ? { profileId } : {}),
             eventId: event.eventId ?? randomUUID(),
@@ -163,7 +163,21 @@ export async function handleAnalyticsEvent(
             sessionId: event.sessionId,
             occurredAt: new Date(event.clientTs).toISOString(),
             test: event.test,
-          });
+          };
+          const recorded = await deps.journeyStorage.recordJourneyEvent(journeyEvent);
+          if (recorded) {
+            let stillOptedIn = false;
+            try {
+              const currentUser = await deps.storage.getUserById(auth.user.userId);
+              stillOptedIn = currentUser?.journeyAnalyticsOptIn === true;
+            } catch (err) {
+              await deps.journeyStorage.deleteJourneyEvent(auth.user.userId, `${journeyEvent.occurredAt}#${journeyEvent.eventId}`);
+              throw err;
+            }
+            if (!stillOptedIn) {
+              await deps.journeyStorage.deleteJourneyEvent(auth.user.userId, `${journeyEvent.occurredAt}#${journeyEvent.eventId}`);
+            }
+          }
         }
         refreshCookie = auth.refreshCookie;
       }

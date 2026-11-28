@@ -51,12 +51,17 @@ function isConditionalFailure(err: unknown): boolean {
 export class DynamoSessionStorage {
   constructor(
     private readonly client: DynamoDBDocumentClient,
-    private readonly tables: { users: string; sessions: string }
+    private readonly tables: { users: string; sessions: string },
+    private readonly options: { consistentReads?: boolean } = {}
   ) {}
 
   async getUserById(userId: string): Promise<UserRecord | null> {
     const res = await this.client.send(
-      new GetCommand({ TableName: this.tables.users, Key: { userId } })
+      new GetCommand({
+        TableName: this.tables.users,
+        Key: { userId },
+        ...(this.options.consistentReads ? { ConsistentRead: true } : {}),
+      })
     );
     const item = (res.Item as UserRecord | undefined) ?? null;
     // Phase E0: a missing tier attribute reads back as "free" — no migration.
@@ -65,7 +70,11 @@ export class DynamoSessionStorage {
 
   async getSession(sessionId: string): Promise<SessionRecord | null> {
     const res = await this.client.send(
-      new GetCommand({ TableName: this.tables.sessions, Key: { sessionId } })
+      new GetCommand({
+        TableName: this.tables.sessions,
+        Key: { sessionId },
+        ...(this.options.consistentReads ? { ConsistentRead: true } : {}),
+      })
     );
     return (res.Item as SessionRecord | undefined) ?? null;
   }

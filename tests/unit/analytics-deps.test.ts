@@ -48,6 +48,10 @@ describe('getAnalyticsDeps', () => {
     });
     expect(deps.storage).toBeInstanceOf(DynamoAnalyticsStorage);
     expect(deps.journeyStorage).toBeInstanceOf(DynamoLearningJourneyStorage);
+    const sessionStorage = (deps.storage as unknown as {
+      sessionStorage: { options: { consistentReads?: boolean } };
+    }).sessionStorage;
+    expect(sessionStorage.options.consistentReads).toBe(true);
   });
 
   it('throws on missing table names, mentioning the missing name', () => {

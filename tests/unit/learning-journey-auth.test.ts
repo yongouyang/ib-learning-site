@@ -10,6 +10,7 @@ import {
 import type { AuthDeps } from '@/lib/auth/types';
 import { InMemoryAnalyticsStorage } from '@/lib/analytics/dummy';
 import type { LearningJourneyEventInput } from '@/lib/analytics/journey';
+import { handleAnalyticsEvent } from '@/lib/analytics/http-handler';
 
 let counter = 0;
 
@@ -54,6 +55,18 @@ function journeyEvent(userId: string, profileId: string): LearningJourneyEventIn
     sessionId: 'session-1',
     occurredAt: new Date().toISOString(),
     test: false,
+  };
+}
+
+function pageViewBody(profileId: string) {
+  return {
+    name: 'page_view',
+    props: {},
+    url: 'https://octavlearning.com/subjects/math',
+    sessionId: 'session-1',
+    profileId,
+    eventId: '11111111-1111-4111-8111-111111111111',
+    clientTs: new Date().toISOString(),
   };
 }
 
@@ -105,6 +118,120 @@ describe('learning journey account preference, export and erasure', () => {
       deps
     );
     expect(retried.status).toBe(200);
+    expect(await storage.listJourneyEventsByUser(session.user.userId)).toEqual([]);
+  });
+
+  it('cleans up an event whose write finishes after opt-out erasure', async () => {
+    const { storage, deps } = makeDeps();
+    const session = await login(deps);
+    const profileId = session.user.childProfiles[0].profileId;
+    await storage.updateUser(session.user.userId, { journeyAnalyticsOptIn: true });
+    const original = storage.recordJourneyEvent.bind(storage);
+    let markStarted!: () => void;
+    let releaseWrite!: () => void;
+    const started = new Promise<void>((resolve) => { markStarted = resolve; });
+    const gate = new Promise<void>((resolve) => { releaseWrite = resolve; });
+    vi.spyOn(storage, 'recordJourneyEvent').mockImplementation(async (event) => {
+      markStarted();
+      await gate;
+      return original(event);
+    });
+
+    const ingest = handleAnalyticsEvent(
+      request('POST', '/api/analytics/event', pageViewBody(profileId), session.cookie),
+      { storage, journeyStorage: storage, adminEmails: '' }
+    );
+    await started;
+    const disabled = await handleAccountPost(
+      request('POST', '/api/auth/account', { journeyAnalyticsOptIn: false }, session.cookie),
+      deps
+    );
+    expect(disabled.status).toBe(200);
+    releaseWrite();
+
+    expect((await ingest).status).toBe(204);
+    expect(await storage.listJourneyEventsByUser(session.user.userId)).toEqual([]);
+  });
+
+  it('cleans up an event whose write finishes during account deletion', async () => {
+    const { storage, deps } = makeDeps();
+    const session = await login(deps);
+    const profileId = session.user.childProfiles[0].profileId;
+    await storage.updateUser(session.user.userId, { journeyAnalyticsOptIn: true });
+    const original = storage.recordJourneyEvent.bind(storage);
+    let markStarted!: () => void;
+    let releaseWrite!: () => void;
+    const started = new Promise<void>((resolve) => { markStarted = resolve; });
+    const gate = new Promise<void>((resolve) => { releaseWrite = resolve; });
+    vi.spyOn(storage, 'recordJourneyEvent').mockImplementation(async (event) => {
+      markStarted();
+      await gate;
+      return original(event);
+    });
+
+    const ingest = handleAnalyticsEvent(
+      request('POST', '/api/analytics/event', pageViewBody(profileId), session.cookie),
+      { storage, journeyStorage: storage, adminEmails: '' }
+    );
+    await started;
+    const deleted = await handleDeleteAccount(request('POST', '/api/auth/delete', undefined, session.cookie), deps);
+    expect(deleted.status).toBe(200);
+    releaseWrite();
+
+    expect((await ingest).status).toBe(204);
+    expect(await storage.getUserById(session.user.userId)).toBeNull();
+    expect(await storage.listJourneyEventsByUser(session.user.userId)).toEqual([]);
+  });
+
+  it('logs account-deletion failures for the erasure alarm after disabling collection', async () => {
+    const { storage, deps } = makeDeps();
+    const session = await login(deps);
+    await storage.updateUser(session.user.userId, { journeyAnalyticsOptIn: true });
+    vi.spyOn(storage, 'deleteProgressByUser').mockRejectedValue(new Error('progress unavailable'));
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await expect(handleDeleteAccount(request('POST', '/api/auth/delete', undefined, session.cookie), deps))
+      .rejects.toThrow('progress unavailable');
+
+    expect((await storage.getUserById(session.user.userId))?.journeyAnalyticsOptIn).toBe(false);
+    expect(error).toHaveBeenCalledWith('[auth] learning journey erasure failed:', 'progress unavailable');
+  });
+
+  it('pages and erases a 1,205-event history without truncating export', async () => {
+    const { storage, deps } = makeDeps();
+    const session = await login(deps);
+    const profileId = session.user.childProfiles[0].profileId;
+    await storage.updateUser(session.user.userId, { journeyAnalyticsOptIn: true });
+    const start = Date.parse('2026-11-01T00:00:00.000Z');
+    for (let index = 0; index < 1205; index += 1) {
+      await storage.recordJourneyEvent({
+        ...journeyEvent(session.user.userId, profileId),
+        eventId: crypto.randomUUID(),
+        occurredAt: new Date(start + index * 1000).toISOString(),
+      });
+    }
+
+    const eventIds = new Set<string>();
+    const pageSizes: number[] = [];
+    let cursor = '';
+    do {
+      const suffix = cursor ? `?journeyAfter=${encodeURIComponent(cursor)}` : '';
+      const response = await handleExportGet(request('GET', `/api/auth/export${suffix}`, undefined, session.cookie), deps);
+      expect(response.status).toBe(200);
+      const body = await response.json();
+      pageSizes.push(body.journeyEvents.length);
+      for (const event of body.journeyEvents) eventIds.add(event.eventId);
+      cursor = body.journeyEventsNextCursor ?? '';
+    } while (cursor);
+
+    expect(pageSizes).toEqual([500, 500, 205]);
+    expect(eventIds.size).toBe(1205);
+
+    const disabled = await handleAccountPost(
+      request('POST', '/api/auth/account', { journeyAnalyticsOptIn: false }, session.cookie),
+      deps
+    );
+    expect(disabled.status).toBe(200);
     expect(await storage.listJourneyEventsByUser(session.user.userId)).toEqual([]);
   });
 

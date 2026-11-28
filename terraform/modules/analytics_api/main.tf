@@ -65,6 +65,12 @@ variable "reserved_concurrent_executions" {
   default     = null
 }
 
+variable "alert_topic_arn" {
+  description = "Existing operations SNS topic for journey-write failures. Empty leaves the CloudWatch alarm without notifications."
+  type        = string
+  default     = ""
+}
+
 data "aws_caller_identity" "current" {}
 # Declared for symmetry with other modules; not currently referenced.
 data "aws_region" "current" {}
@@ -139,11 +145,12 @@ data "aws_iam_policy_document" "analytics" {
     ]
   }
 
-  # Opted-in journey events — conditional Put plus the health probe Query.
-  # Reads/deletes for export and erasure belong to the auth Lambda, not ingest.
+  # Opted-in journey events — conditional Put, post-consent-check targeted
+  # DeleteItem, and the health probe Query. Export/full erasure stay on auth.
   statement {
     actions = [
       "dynamodb:PutItem",
+      "dynamodb:DeleteItem",
       "dynamodb:Query",
     ]
     resources = [
@@ -267,6 +274,32 @@ resource "terraform_data" "function_url_invoke_permission" {
         --invoked-via-function-url
     EOT
   }
+}
+
+resource "aws_cloudwatch_log_metric_filter" "journey_write_failures" {
+  name           = "${var.name_prefix}-journey-write-failures"
+  log_group_name = aws_cloudwatch_log_group.analytics.name
+  pattern        = "\"learning journey write failed\""
+
+  metric_transformation {
+    namespace = "Octav/LearningJourney"
+    name      = "IngestFailures"
+    value     = "1"
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "journey_write_failures" {
+  alarm_name          = "${var.name_prefix}-journey-write-failures"
+  alarm_description   = "Opted-in journey writes or consent cleanup are failing. Check /aws/lambda/${var.name_prefix}-analytics; anonymous ingestion still succeeds."
+  namespace           = "Octav/LearningJourney"
+  metric_name         = "IngestFailures"
+  statistic           = "Sum"
+  period              = 300
+  evaluation_periods  = 1
+  threshold           = 1
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = var.alert_topic_arn == "" ? [] : [var.alert_topic_arn]
 }
 
 output "function_url" {

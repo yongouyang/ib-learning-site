@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { DynamoAuthStorage } from '@/lib/auth/dynamodb-storage';
+import { DynamoAuthStorage, DynamoSessionStorage } from '@/lib/auth/dynamodb-storage';
 import type { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import type { OtpRecord, SessionRecord, UserRecord } from '@/lib/auth/types';
 
@@ -78,6 +78,20 @@ describe('DynamoAuthStorage', () => {
     expect(calls[0].input).toEqual({ TableName: 'octav-users', Key: { userId: 'u1' } });
     expect((await s.getSession('s1'))?.sessionId).toBe('s1');
     expect(calls[1].input).toEqual({ TableName: 'octav-sessions', Key: { sessionId: 's1' } });
+  });
+
+  it('supports strongly consistent session and consent reads for journey ingestion', async () => {
+    const calls: CommandLike[] = [];
+    const storage = new DynamoSessionStorage(mockClient((command) => {
+      calls.push(command);
+      return { Item: {} };
+    }), { users: 'octav-users', sessions: 'octav-sessions' }, { consistentReads: true });
+
+    await storage.getUserById('u1');
+    await storage.getSession('s1');
+
+    expect(calls[0].input).toMatchObject({ TableName: 'octav-users', ConsistentRead: true });
+    expect(calls[1].input).toMatchObject({ TableName: 'octav-sessions', ConsistentRead: true });
   });
 
   it('createUser/createSession/createOtp Put their records', async () => {

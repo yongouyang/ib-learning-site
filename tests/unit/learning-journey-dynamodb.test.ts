@@ -96,7 +96,7 @@ describe('DynamoLearningJourneyStorage', () => {
     expect(queries[1].input.ExclusiveStartKey).toEqual({ userId: 'user-1', eventKey: 'a' });
   });
 
-  it('deletes every key returned by the authoritative user query', async () => {
+  it('deletes queried keys in bounded batches', async () => {
     const calls: CommandLike[] = [];
     const storage = new DynamoLearningJourneyStorage(client((command) => {
       calls.push(command);
@@ -110,11 +110,109 @@ describe('DynamoLearningJourneyStorage', () => {
     }), 'journey');
 
     await storage.deleteJourneyEventsByUser('user-1');
-    expect(calls.map((call) => call.constructor.name)).toEqual(['QueryCommand', 'DeleteCommand', 'DeleteCommand']);
-    expect(calls.slice(1).map((call) => call.input.Key)).toEqual([
-      { userId: 'user-1', eventKey: 'a' },
-      { userId: 'user-1', eventKey: 'b' },
-    ]);
+    expect(calls.map((call) => call.constructor.name)).toEqual(['QueryCommand', 'BatchWriteCommand']);
+    expect(calls[0].input).toMatchObject({ ConsistentRead: true, Limit: 100 });
+    expect(calls[1].input.RequestItems).toEqual({
+      journey: [
+        { DeleteRequest: { Key: { userId: 'user-1', eventKey: 'a' } } },
+        { DeleteRequest: { Key: { userId: 'user-1', eventKey: 'b' } } },
+      ],
+    });
+  });
+
+  it('pages export results with a strongly consistent cursor query and deletes one targeted key', async () => {
+    const calls: CommandLike[] = [];
+    const storage = new DynamoLearningJourneyStorage(client((command) => {
+      calls.push(command);
+      if (command.constructor.name === 'QueryCommand') {
+        return {
+          Items: [{ userId: 'user-1', eventKey: 'b' }],
+          LastEvaluatedKey: { userId: 'user-1', eventKey: 'b' },
+        };
+      }
+      return {};
+    }), 'journey');
+
+    const page = await storage.listJourneyEventsPageByUser('user-1', { after: 'a', limit: 500 });
+    expect(page.nextCursor).toBe('b');
+    expect(calls[0].input).toMatchObject({
+      KeyConditionExpression: 'userId = :userId AND eventKey > :after',
+      ExpressionAttributeValues: { ':userId': 'user-1', ':after': 'a' },
+      ConsistentRead: true,
+      Limit: 500,
+    });
+
+    await storage.deleteJourneyEvent('user-1', 'b');
+    expect(calls[1].constructor.name).toBe('DeleteCommand');
+    expect(calls[1].input).toEqual({ TableName: 'journey', Key: { userId: 'user-1', eventKey: 'b' } });
+  });
+
+  it('erases 1,205 paged keys without skips and retries unprocessed batch items', async () => {
+    interface Key { userId: string; eventKey: string }
+    interface DeleteRequest { DeleteRequest: { Key: Key } }
+    const allKeys: Key[] = Array.from({ length: 1205 }, (_, index) => ({
+      userId: 'user-1',
+      eventKey: `event-${String(index).padStart(4, '0')}`,
+    }));
+    const remaining = new Set(allKeys.map((key) => key.eventKey));
+    const batches: DeleteRequest[][] = [];
+    let queryCount = 0;
+    let injectedUnprocessed = false;
+
+    const storage = new DynamoLearningJourneyStorage(client((command) => {
+      if (command.constructor.name === 'QueryCommand') {
+        queryCount += 1;
+        const startKey = command.input.ExclusiveStartKey as Key | undefined;
+        const start = startKey ? allKeys.findIndex((key) => key.eventKey === startKey.eventKey) + 1 : 0;
+        const candidates = allKeys.slice(start).filter((key) => remaining.has(key.eventKey));
+        const items = candidates.slice(0, 100);
+        const last = items.at(-1);
+        const hasMore = last
+          ? allKeys.some((key) => key.eventKey > last.eventKey && remaining.has(key.eventKey))
+          : false;
+        return { Items: items, ...(hasMore ? { LastEvaluatedKey: last } : {}) };
+      }
+      if (command.constructor.name === 'BatchWriteCommand') {
+        const requestItems = command.input.RequestItems as Record<string, DeleteRequest[]>;
+        const requests = requestItems.journey;
+        batches.push(requests);
+        const unprocessed = injectedUnprocessed ? [] : requests.slice(0, 1);
+        injectedUnprocessed = true;
+        for (const request of requests.slice(unprocessed.length)) {
+          remaining.delete(request.DeleteRequest.Key.eventKey);
+        }
+        return unprocessed.length > 0 ? { UnprocessedItems: { journey: unprocessed } } : {};
+      }
+      throw new Error(`Unexpected ${command.constructor.name}`);
+    }), 'journey', () => NOW, async () => {});
+
+    await storage.deleteJourneyEventsByUser('user-1');
+
+    expect(remaining.size).toBe(0);
+    expect(queryCount).toBe(13);
+    expect(batches).toHaveLength(50);
+    expect(batches.every((batch) => batch.length > 0 && batch.length <= 25)).toBe(true);
+    expect(batches.flat()).toHaveLength(1206);
+  });
+
+  it('fails after bounded retries when DynamoDB leaves items unprocessed', async () => {
+    const delays: number[] = [];
+    let batchCalls = 0;
+    const storage = new DynamoLearningJourneyStorage(client((command) => {
+      if (command.constructor.name === 'QueryCommand') {
+        return { Items: [{ userId: 'user-1', eventKey: 'a' }] };
+      }
+      batchCalls += 1;
+      return {
+        UnprocessedItems: {
+          journey: [{ DeleteRequest: { Key: { userId: 'user-1', eventKey: 'a' } } }],
+        },
+      };
+    }), 'journey', () => NOW, async (ms) => { delays.push(ms); });
+
+    await expect(storage.deleteJourneyEventsByUser('user-1')).rejects.toThrow('left 1 unprocessed items');
+    expect(batchCalls).toBe(6);
+    expect(delays).toEqual([25, 50, 100, 200, 400]);
   });
 
   it('health-probes the journey table with a bounded query', async () => {

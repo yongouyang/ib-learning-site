@@ -74,7 +74,7 @@ export function getAnalyticsDeps(env: Record<string, string | undefined> = proce
     const sessionStore = new DynamoSessionStorage(documentClient, {
       users: requiredEnv(env, 'AUTH_USERS_TABLE'),
       sessions: requiredEnv(env, 'AUTH_SESSIONS_TABLE'),
-    });
+    }, { consistentReads: true });
     return {
       storage: new DynamoAnalyticsStorage(
         documentClient,

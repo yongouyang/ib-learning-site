@@ -45,9 +45,16 @@ export interface LearningJourneyRange {
   to: string;
 }
 
+export interface LearningJourneyPage {
+  items: LearningJourneyEventItem[];
+  nextCursor?: string;
+}
+
 export interface LearningJourneyStorage {
   recordJourneyEvent(event: LearningJourneyEventInput): Promise<boolean>;
+  deleteJourneyEvent(userId: string, eventKey: string): Promise<void>;
   listJourneyEventsByUser(userId: string, range?: LearningJourneyRange): Promise<LearningJourneyEventItem[]>;
+  listJourneyEventsPageByUser(userId: string, options: { after?: string; limit: number }): Promise<LearningJourneyPage>;
   deleteJourneyEventsByUser(userId: string): Promise<void>;
   probeJourneyStorage(): Promise<void>;
 }

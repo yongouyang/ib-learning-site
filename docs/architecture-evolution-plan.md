@@ -700,7 +700,9 @@ Pre-login activity and the aggregate dashboard stay anonymous.
 A separate, explicitly opted-in learning journey stream derives userId from
 the session and validates profileId. It stores only allowlisted, minimized
 learning events for 90 days in octav-learning-journey-events. Opting out
-deletes those rows; no pre-login activity is retroactively linked.
+deletes those rows; no pre-login activity is retroactively linked. Strong
+consent reads plus post-write revalidation close the ingest/erasure race.
+Exports follow 500-row cursors; erasure uses bounded batches with retries.
 ```
 
 ### 5.6 Infrastructure

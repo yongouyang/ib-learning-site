@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-11-28 — Learning-journey privacy and scale hardening
+Git HEAD: `eba2438` (develop, tree dirty)
+Done: closed opt-out/delete versus in-flight ingest races with strong session/user reads, post-write consent revalidation and targeted cleanup; account deletion now disables collection first. Added 500-row cursor exports, 100-key/25-item bounded batch erasure with retries, least-privilege IAM updates, and CloudWatch write/erasure alarms through the confirmed operations SNS topic.
+Verified: 1858 unit, tsc, lint 0 errors (35 baseline), 11 Lambdas, Terraform fmt/validate, static 435 URLs + leak, Semgrep/OSV PASS. Focused dev auth/analytics 20 PASS; static Desktop 164/4 skipped, iPhone 151/17, iPad 151/16 plus one unrelated flashcard timeout that passed its isolated rerun, journeys 314 PASS.
+Next: commit/push when requested, watch dev CI, live-smoke opt-in/ingest/export/opt-out and verify the new IAM/alarms; then promote to main.
+Notes: no local apply/deploy or visible UI change. Regression coverage includes paused writes during opt-out/account deletion and 1,205-event export/erasure; persistent batch failures stop after six attempts and alert.
+
+---
+
+## 2026-11-28 — Dev learning-journey live smoke
+Git HEAD: `eba2438` (develop, tree dirty: this progress entry)
+Done: verified CI/CD 46032445381 and dev serving `eba2438`; completed the pending opt-in journey smoke on an allowlisted test account.
+Verified: analytics health OK; real Chromium Account opt-in, quiz `quiz_started` ingest 204, export attribution/minimization, and `analyze:journey --include-test` (2 events + attempt) PASS. Account opt-out erased all journey rows, final report was empty with opt-in false, and logout/session cleanup passed.
+Next: resume MC rotation, maths written coverage, KS3 tagging and live AI quality; promote learning journeys to main when requested.
+Notes: used a temporary DynamoDB-backed session; no OTP email or account-deletion test. Anonymous QA raw/aggregate rows remain marked `test=true` and excluded by default; no production deploy or local Terraform apply.
+
+---
+
 ## 2026-11-27 — Opt-in account-linked learning journeys
 Git HEAD: `7ac5bd5` (develop, tree dirty)
 Done: added the separate 90d `octav-learning-journey-events` store, server-derived user/profile attribution, idempotent/range/paginated DB operations and least-privilege IAM. Anonymous analytics remain unchanged; linked events require explicit Account opt-in, exclude free-form/sensitive fields, and support export/opt-out/account erasure. Added `analyze:journey`, privacy/design docs and dummy-only e2e budget override.

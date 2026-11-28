@@ -150,6 +150,34 @@ describe('auth-client', () => {
     expect(fetchMock.mock.calls[0][1].method).toBeUndefined();
   });
 
+  it('exportData follows every journey continuation page and removes the cursor', async () => {
+    const firstCursor = '2026-11-28T10:00:00.000Z#event-1';
+    const secondCursor = '2026-11-28T10:00:01.000Z#event-2';
+    fetchMock
+      .mockResolvedValueOnce(jsonBody({
+        exportedAt: 'now',
+        user: { userId: 'u1' },
+        journeyEvents: [{ eventId: 'event-1' }],
+        journeyEventsNextCursor: firstCursor,
+      }))
+      .mockResolvedValueOnce(jsonBody({
+        journeyEvents: [{ eventId: 'event-2' }],
+        journeyEventsNextCursor: secondCursor,
+      }))
+      .mockResolvedValueOnce(jsonBody({ journeyEvents: [{ eventId: 'event-3' }] }));
+
+    await expect(exportData()).resolves.toEqual({
+      exportedAt: 'now',
+      user: { userId: 'u1' },
+      journeyEvents: [{ eventId: 'event-1' }, { eventId: 'event-2' }, { eventId: 'event-3' }],
+    });
+    expect(fetchMock.mock.calls.map((call) => call[0])).toEqual([
+      '/api/auth/export',
+      `/api/auth/export?journeyAfter=${encodeURIComponent(firstCursor)}`,
+      `/api/auth/export?journeyAfter=${encodeURIComponent(secondCursor)}`,
+    ]);
+  });
+
   it('deleteAccount POSTs to the delete endpoint', async () => {
     fetchMock.mockResolvedValue(jsonBody({ message: 'Account deleted.' }));
 

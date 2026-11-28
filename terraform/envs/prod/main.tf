@@ -315,6 +315,7 @@ module "auth_api" {
   leaderboard_table_arn             = module.dynamodb.leaderboard_table_arn
   learning_journey_events_table_arn = module.dynamodb.learning_journey_events_table_arn
   ses_from_address                  = var.ses_from_address
+  alert_topic_arn                   = module.subscriptions_api.alerts_topic_arn
 
   environment = merge(
     {
@@ -425,6 +426,7 @@ module "analytics_api" {
   analytics_events_table_arn        = module.dynamodb.analytics_events_table_arn
   learning_journey_events_table_arn = module.dynamodb.learning_journey_events_table_arn
   rate_limits_table_arn             = module.dynamodb.rate_limits_table_arn
+  alert_topic_arn                   = module.subscriptions_api.alerts_topic_arn
 
   environment = merge(
     {

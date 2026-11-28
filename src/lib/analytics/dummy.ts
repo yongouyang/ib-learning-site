@@ -77,6 +77,10 @@ export class InMemoryAnalyticsStorage extends InMemoryProgressStorage implements
     return true;
   }
 
+  async deleteJourneyEvent(userId: string, eventKey: string): Promise<void> {
+    this.journeyEvents.delete(`${userId}#${eventKey}`);
+  }
+
   async listJourneyEventsByUser(
     userId: string,
     range?: LearningJourneyRange
@@ -86,6 +90,19 @@ export class InMemoryAnalyticsStorage extends InMemoryProgressStorage implements
       .filter((event) => !range || (event.eventKey >= range.from && event.eventKey <= range.to))
       .sort((a, b) => a.eventKey.localeCompare(b.eventKey))
       .map((event) => ({ ...event, props: { ...event.props } }));
+  }
+
+  async listJourneyEventsPageByUser(
+    userId: string,
+    options: { after?: string; limit: number }
+  ): Promise<{ items: LearningJourneyEventItem[]; nextCursor?: string }> {
+    const matching = (await this.listJourneyEventsByUser(userId))
+      .filter((event) => !options.after || event.eventKey > options.after);
+    const items = matching.slice(0, options.limit);
+    return {
+      items,
+      ...(matching.length > items.length ? { nextCursor: items.at(-1)?.eventKey } : {}),
+    };
   }
 
   async deleteJourneyEventsByUser(userId: string): Promise<void> {

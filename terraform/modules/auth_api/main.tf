@@ -78,6 +78,12 @@ variable "reserved_concurrent_executions" {
   default     = null
 }
 
+variable "alert_topic_arn" {
+  description = "Existing operations SNS topic for journey-erasure failures. Empty leaves the CloudWatch alarm without notifications."
+  type        = string
+  default     = ""
+}
+
 data "aws_caller_identity" "current" {}
 # Declared for symmetry with other modules; not currently referenced.
 data "aws_region" "current" {}
@@ -140,11 +146,11 @@ data "aws_iam_policy_document" "auth" {
   }
 
   # Learning journey export and erasure: strongly consistent per-user Query,
-  # then DeleteItem for every row. Ingest writes live only on analytics Lambda.
+  # then bounded BatchWriteItem deletes. Ingest writes live on analytics Lambda.
   statement {
     actions = [
       "dynamodb:Query",
-      "dynamodb:DeleteItem",
+      "dynamodb:BatchWriteItem",
     ]
     resources = [
       var.learning_journey_events_table_arn,
@@ -297,6 +303,32 @@ resource "terraform_data" "function_url_invoke_permission" {
         --invoked-via-function-url
     EOT
   }
+}
+
+resource "aws_cloudwatch_log_metric_filter" "journey_erasure_failures" {
+  name           = "${var.name_prefix}-journey-erasure-failures"
+  log_group_name = aws_cloudwatch_log_group.auth.name
+  pattern        = "\"learning journey erasure failed\""
+
+  metric_transformation {
+    namespace = "Octav/LearningJourney"
+    name      = "ErasureFailures"
+    value     = "1"
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "journey_erasure_failures" {
+  alarm_name          = "${var.name_prefix}-journey-erasure-failures"
+  alarm_description   = "Journey opt-out or account erasure failed. The account is opted out; retry erasure and check /aws/lambda/${var.name_prefix}-auth."
+  namespace           = "Octav/LearningJourney"
+  metric_name         = "ErasureFailures"
+  statistic           = "Sum"
+  period              = 300
+  evaluation_periods  = 1
+  threshold           = 1
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = var.alert_topic_arn == "" ? [] : [var.alert_topic_arn]
 }
 
 output "function_url" {

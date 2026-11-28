@@ -154,9 +154,30 @@ export async function revokeSession(sessionId: string): Promise<void> {
   });
 }
 
+interface ExportPage {
+  journeyEvents?: unknown[];
+  journeyEventsNextCursor?: string;
+  [key: string]: unknown;
+}
+
 /** GET /api/auth/export — full data-portability payload. */
 export async function exportData(): Promise<unknown> {
-  return requestJson<unknown>('/api/auth/export');
+  const first = await requestJson<ExportPage>('/api/auth/export');
+  if (!first.journeyEventsNextCursor) return first;
+
+  const journeyEvents = [...(first.journeyEvents ?? [])];
+  const seen = new Set<string>();
+  let cursor = first.journeyEventsNextCursor;
+  while (cursor) {
+    if (seen.has(cursor)) throw new Error('Export pagination did not advance. Please try again.');
+    seen.add(cursor);
+    const page = await requestJson<ExportPage>(`/api/auth/export?journeyAfter=${encodeURIComponent(cursor)}`);
+    journeyEvents.push(...(page.journeyEvents ?? []));
+    cursor = page.journeyEventsNextCursor ?? '';
+  }
+  const exportFields = { ...first };
+  delete exportFields.journeyEventsNextCursor;
+  return { ...exportFields, journeyEvents };
 }
 
 /** POST /api/auth/delete — erases the account and clears the cookie. */
