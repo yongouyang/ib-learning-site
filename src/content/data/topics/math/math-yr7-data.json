@@ -140,11 +140,11 @@
       "stem": "Find the median of $3, 9, 1, 7, 5$.",
       "choices": [
         "3",
-        "5",
         "7",
-        "9"
+        "9",
+        "5"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Arrange in order: $1, 3, 5, 7, 9$. The middle value is 5, so the median is 5.",
       "difficulty": "easy"
     },
@@ -152,12 +152,12 @@
       "id": "math-yr7-data-data-q3",
       "stem": "Find the mode of $4, 7, 2, 7, 9, 7, 3$.",
       "choices": [
-        "4",
         "7",
+        "4",
         "2",
         "No mode"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The value 7 appears three times, which is more often than any other value, so the mode is 7.",
       "difficulty": "easy"
     },
@@ -179,11 +179,11 @@
       "stem": "Find the median of $22, 18, 30, 26, 20, 24$.",
       "choices": [
         "22",
-        "23",
         "24",
+        "23",
         "25"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Arrange in order: $18, 20, 22, 24, 26, 30$. With an even number of values, the median is the mean of the two middle values: $(22 + 24) \\div 2 = 23$.",
       "difficulty": "medium"
     },
@@ -191,12 +191,12 @@
       "id": "math-yr7-data-data-q6",
       "stem": "The heights of four students are $120\\text{ cm}, 115\\text{ cm}, 130\\text{ cm}, 127\\text{ cm}$. What is the mean height?",
       "choices": [
-        "$123\\text{ cm}$",
         "$125\\text{ cm}$",
         "$120\\text{ cm}$",
-        "$122\\text{ cm}$"
+        "$122\\text{ cm}$",
+        "$123\\text{ cm}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "The sum is $120 + 115 + 130 + 127 = 492$. Divide by 4: $492 \\div 4 = 123\\text{ cm}$.",
       "difficulty": "medium"
     },
@@ -204,12 +204,12 @@
       "id": "math-yr7-data-data-q7",
       "stem": "A survey of 30 students found 15 prefer blue, 9 prefer red, and 6 prefer green. What is the pie chart angle for blue?",
       "choices": [
+        "$180^\\circ$",
         "$90^\\circ$",
         "$120^\\circ$",
-        "$180^\\circ$",
         "$360^\\circ$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The sector angle is $\\dfrac{15}{30} \\times 360^\\circ = 0.5 \\times 360^\\circ = 180^\\circ$.",
       "difficulty": "medium"
     },
@@ -245,10 +245,10 @@
       "choices": [
         "Bar chart",
         "Pictogram",
-        "Pie chart",
-        "Line graph"
+        "Line graph",
+        "Pie chart"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "A pie chart shows how a total is divided into parts, making proportions easy to compare at a glance.",
       "difficulty": "easy"
     },
@@ -256,12 +256,12 @@
       "id": "math-yr7-data-data-q11",
       "stem": "The mean of four test scores is 72. After a fifth test, the mean rises to 76. What was the fifth test score?",
       "choices": [
+        "92",
         "76",
         "88",
-        "92",
         "80"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Total of first four scores $= 4 \\times 72 = 288$. Total of five scores $= 5 \\times 76 = 380$. Fifth score $= 380 - 288 = 92$.",
       "difficulty": "hard"
     },
@@ -269,12 +269,12 @@
       "id": "math-yr7-data-data-q12",
       "stem": "For the data set $2, 3, 3, 5, 7, 8, 14$, which statement is true?",
       "choices": [
-        "The mean is 6, the median is 5, and the mode is 3.",
         "The mean is 5, the median is 3, and the mode is 7.",
+        "The mean is 6, the median is 5, and the mode is 3.",
         "The mean is 6, the median is 3, and the mode is 5.",
         "The mean is 5, the median is 5, and the mode is 3."
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Mean $= (2 + 3 + 3 + 5 + 7 + 8 + 14) \\div 7 = 42 \\div 7 = 6$. Median $= 5$ (the middle value when ordered). Mode $= 3$ (appears twice).",
       "difficulty": "hard"
     },
@@ -295,12 +295,12 @@
       "id": "math-yr7-data-data-q14",
       "stem": "Five students' quiz scores are $7, 9, 6, 8, 10$. What is their mean score?",
       "choices": [
-        "8",
         "7",
         "9",
-        "8.5"
+        "8.5",
+        "8"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Sum $= 7 + 9 + 6 + 8 + 10 = 40$. There are 5 scores, so mean $= 40 \\div 5 = 8$.",
       "difficulty": "medium"
     },
@@ -308,12 +308,12 @@
       "id": "math-yr7-data-data-q15",
       "stem": "A small café records daily customers for a week: $45, 48, 50, 47, 49, 46, 120$. Which average best represents a typical day?",
       "choices": [
-        "Mean, because it uses every value",
         "Median, because the 120 is an outlier",
+        "Mean, because it uses every value",
         "Mode, because 45 appears most often",
         "Range, because it shows the spread"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The value 120 is much higher than the others, so it pulls the mean up. The median gives a fairer typical value because it is not strongly affected by the outlier. Range is a measure of spread, not an average.",
       "difficulty": "hard"
     }

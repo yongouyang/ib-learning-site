@@ -126,12 +126,12 @@
       "id": "hist-yr7-intro-history-skills-q1",
       "stem": "Which of these best describes what history is?",
       "choices": [
-        "A complete list of everything that has ever happened",
         "The study and interpretation of the past, constructed from surviving evidence",
+        "A complete list of everything that has ever happened",
         "Memorising dates, kings and queens",
         "Stories about the past that cannot be checked"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "History is an interpretation built from evidence. The past is everything that happened; history is what historians select, question and explain using sources, so it can always be checked and argued over.",
       "difficulty": "easy"
     },
@@ -140,11 +140,11 @@
       "stem": "What does BCE stand for in modern dating?",
       "choices": [
         "Before Christian Era",
-        "British Common Era",
         "Before Common Era",
+        "British Common Era",
         "Before Current Events"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "BCE means Before Common Era. It pairs with CE (Common Era) and uses exactly the same numbering as BC and AD — it is simply a religion-neutral label.",
       "difficulty": "easy"
     },
@@ -152,12 +152,12 @@
       "id": "hist-yr7-intro-history-skills-q3",
       "stem": "An archaeologist uncovers a coin minted during the reign of a Roman emperor. What kind of source is the coin for studying Roman Britain?",
       "choices": [
-        "A primary source, because it was created during the Roman period itself",
         "A secondary source, because coins are made of metal",
         "A biased source, so it should be ignored",
+        "A primary source, because it was created during the Roman period itself",
         "A secondary source, because the archaeologist found it recently"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The coin was made during the period being studied, which makes it a primary source. The date of its discovery is irrelevant — what matters is when and why it was created.",
       "difficulty": "medium"
     },
@@ -166,11 +166,11 @@
       "stem": "A history book published in 2020 that explains the Roman Empire using archaeological evidence is an example of:",
       "choices": [
         "A primary source, because it contains facts",
-        "A secondary source, because it was written afterwards by someone interpreting earlier evidence",
         "A primary source, because the author is an expert",
-        "Neither a primary nor a secondary source"
+        "Neither a primary nor a secondary source",
+        "A secondary source, because it was written afterwards by someone interpreting earlier evidence"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The book was created long after the Roman period by an author who was not there and who worked from primary sources — the definition of a secondary source.",
       "difficulty": "medium"
     },
@@ -178,12 +178,12 @@
       "id": "hist-yr7-intro-history-skills-q5",
       "stem": "How many years are there in a century?",
       "choices": [
+        "100",
         "10",
         "50",
-        "100",
         "1,000"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "A century is 100 years. A decade is 10 years and a millennium is 1,000 years — the three standard blocks historians use to measure long periods.",
       "difficulty": "easy"
     },
@@ -191,12 +191,12 @@
       "id": "hist-yr7-intro-history-skills-q6",
       "stem": "A historian asks: \"Who wrote this document, when, and why?\" Which part of source evaluation is she carrying out?",
       "choices": [
-        "Checking the source's origin and purpose",
         "Measuring the source's significance",
+        "Checking the source's origin and purpose",
         "Establishing chronology",
         "Cross-referencing the source"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Asking who created a source and when establishes its origin; asking why it was made establishes its purpose. These are the first two steps in judging how far to trust it.",
       "difficulty": "medium"
     },
@@ -206,10 +206,10 @@
       "choices": [
         "Very useful — posters always tell the truth about the army",
         "Completely useless — biased sources have no value at all",
-        "Useful — it gives an accurate picture of soldiers' daily lives",
-        "Not reliable for that question, but valuable as evidence of how the government wanted people to think about the war"
+        "Not reliable for that question, but valuable as evidence of how the government wanted people to think about the war",
+        "Useful — it gives an accurate picture of soldiers' daily lives"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "The poster is biased persuasion, so it is unreliable as evidence of real conditions. But bias does not make a source useless — it is excellent evidence of official aims and attitudes, which is a different question.",
       "difficulty": "hard"
     },
@@ -219,10 +219,10 @@
       "choices": [
         "Change without any continuity",
         "Continuity without any change",
-        "Both change (peasants' bargaining power) and continuity (the structure of government)",
-        "A cause and its trigger"
+        "A cause and its trigger",
+        "Both change (peasants' bargaining power) and continuity (the structure of government)"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "The event changed some aspects of life — labour became more valuable — while the political order stayed the same. Good history examines change and continuity together rather than assuming one event changed everything.",
       "difficulty": "medium"
     },
@@ -230,12 +230,12 @@
       "id": "hist-yr7-intro-history-skills-q9",
       "stem": "Which of these is a consequence of an event, rather than a cause?",
       "choices": [
+        "Something that results from the event happening",
         "Something that helps bring the event about",
         "A long-term condition that builds up before the event",
-        "The trigger that sparks the event",
-        "Something that results from the event happening"
+        "The trigger that sparks the event"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "explanation": "A consequence is an outcome — something that happens because the event occurred. Causes (long-term conditions and short-term triggers) all come before the event; consequences come after.",
       "difficulty": "medium"
     },
@@ -244,11 +244,11 @@
       "stem": "Which of these would be the strongest argument that an event was historically significant?",
       "choices": [
         "It is mentioned in a lot of textbooks",
-        "It happened a very long time ago",
         "It affected large numbers of people deeply, and its effects lasted and still shape the world today",
+        "It happened a very long time ago",
         "It involved a famous king or queen"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Significance is judged by the depth, scale and durability of an event's effects, not by fame or age. An obscure event that transformed millions of lives is more significant than a famous one that changed little.",
       "difficulty": "medium"
     },
@@ -271,10 +271,10 @@
       "choices": [
         "300 years",
         "400 years",
-        "500 years",
-        "600 years"
+        "600 years",
+        "500 years"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "From 400 BCE to 1 BCE is 399 years, then 100 years to reach 100 CE — 499 years in total, usually rounded to 500. The common mistake is simply adding 400 + 100 without remembering there is no year zero; the key insight is that BCE counts down to 1 and CE counts up from 1.",
       "difficulty": "hard"
     },
@@ -282,12 +282,12 @@
       "id": "hist-yr7-intro-history-skills-q13",
       "stem": "A film about ancient Egypt shows a builder wearing a wristwatch. What is the watch an example of?",
       "choices": [
-        "A primary source",
         "An anachronism — something placed in the wrong time period",
+        "A primary source",
         "A secondary source",
         "A turning point"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "An anachronism is something shown or described in a period before or after it actually existed. Wristwatches were invented thousands of years after the pyramids were built.",
       "difficulty": "easy"
     },
@@ -296,11 +296,11 @@
       "stem": "A diary claims that \"everyone in the city celebrated the new king's coronation.\" What should a historian do before accepting this claim as accurate?",
       "choices": [
         "Accept it, because diaries are primary sources and primary sources are always reliable",
-        "Reject it completely, because diaries are always biased",
         "Cross-reference it with other independent sources, since one person's claim about 'everyone' cannot be checked from the diary alone",
+        "Reject it completely, because diaries are always biased",
         "Assume it is true because it is very old"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "A single source, however valuable, records one viewpoint. Cross-referencing against other independent evidence — official records, other accounts, material evidence — is how historians test whether a sweeping claim holds up.",
       "difficulty": "hard"
     },
@@ -309,11 +309,11 @@
       "stem": "Which of these steps is part of how historians construct a historical narrative?",
       "choices": [
         "Including every single fact that is known about the past",
-        "Selecting and arranging evidence to answer a chosen question, and offering an interpretation",
         "Copying out primary sources without comment",
+        "Selecting and arranging evidence to answer a chosen question, and offering an interpretation",
         "Inventing details to make the story more exciting"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Historians cannot include everything, so they select evidence relevant to their question, arrange it into an account, and interpret its meaning. Invented details would make the work fiction, not history.",
       "difficulty": "easy"
     }

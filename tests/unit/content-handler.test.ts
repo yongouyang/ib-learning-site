@@ -491,9 +491,31 @@ describe('content API — mixed custom exams', () => {
     expect(body.writtenQuestions.reduce((sum, question) => sum + question.marks, 0)).toBe(14);
   });
 
+  it('serves three public written questions for each newly supported maths topic', async () => {
+    const topicIds = [
+      'math-yr7-negative-numbers',
+      'math-yr7-factors-multiples',
+      'math-yr7-rounding-estimation',
+      'math-yr7-decimals',
+      'math-yr7-number-bases',
+      'math-yr7-money-finance',
+    ];
+    const response = await handleContentGet(
+      get(`/api/content/public/custom-test/seed/5/all/${topicIds.join(',')}/mixed`),
+      deps(new InMemoryContentStorage())
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json() as { writtenQuestions: { id: string; topicId: string }[] };
+    expect(body.writtenQuestions).toHaveLength(18);
+    for (const topicId of topicIds) {
+      expect(body.writtenQuestions.filter((question) => question.topicId === topicId)).toHaveLength(3);
+    }
+    expect(body.writtenQuestions.every((question) => question.id.startsWith('math-y7-custom-written-'))).toBe(true);
+  });
+
   it('rejects mixed mode when no selected topic has a written section', async () => {
     const response = await handleContentGet(
-      get('/api/content/public/custom-test/seed/5/all/math-yr7-decimals/mixed'),
+      get('/api/content/public/custom-test/seed/5/all/math-yr7-substitution/mixed'),
       deps(new InMemoryContentStorage())
     );
     expect(response.status).toBe(404);

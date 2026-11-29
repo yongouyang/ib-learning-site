@@ -127,11 +127,11 @@
       "stem": "In the feudal system, who stood at the top of the hierarchy and in theory owned all the land?",
       "choices": [
         "The Pope",
-        "The king",
         "The richest merchant",
+        "The king",
         "The knights"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The king was at the apex of feudal society. He granted land (fiefs) to his tenants-in-chief in return for loyalty and military service, and all other grants of land flowed down from him.",
       "difficulty": "easy"
     },
@@ -141,10 +141,10 @@
       "choices": [
         "Nothing — peasants owned their land outright",
         "Military service as knights in the lord's army",
-        "Several days of unpaid labour each week on the lord's land, plus rents and fees",
-        "A tenth of their income to the lord instead of the Church"
+        "A tenth of their income to the lord instead of the Church",
+        "Several days of unpaid labour each week on the lord's land, plus rents and fees"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Peasants, especially serfs, owed labour service on the lord's demesne as well as rents and manorial fees. The tithe (a tenth) went to the Church, not the lord, and military service was the knight's obligation.",
       "difficulty": "medium"
     },
@@ -152,12 +152,12 @@
       "id": "hist-yr7-medieval-europe-q3",
       "stem": "The earliest Norman castles, built quickly after 1066, were:",
       "choices": [
-        "Concentric stone castles with rings of walls",
         "Motte-and-bailey castles of timber and earth",
+        "Concentric stone castles with rings of walls",
         "Brick palaces with large windows",
         "Iron fortresses built by cannon foundries"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The Normans needed fortifications fast, and motte-and-bailey castles — a wooden tower on an earth mound with a fenced courtyard — could be raised in weeks. Stone keeps and concentric designs came later.",
       "difficulty": "easy"
     },
@@ -180,10 +180,10 @@
       "choices": [
         "The Church had no role outside Sunday services",
         "Only monks and nuns paid any attention to religion",
-        "The Church ran the feudal system on behalf of the king",
-        "Everyone paid the tithe, the Church controlled baptism, marriage and burial, and belief in heaven and hell shaped daily behaviour"
+        "Everyone paid the tithe, the Church controlled baptism, marriage and burial, and belief in heaven and hell shaped daily behaviour",
+        "The Church ran the feudal system on behalf of the king"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "The Church touched everyone: it taxed all households through the tithe, marked every stage of life with sacraments, ran schools and hospitals, and its teachings about the afterlife gave it authority over minds as well as money.",
       "difficulty": "medium"
     },
@@ -191,12 +191,12 @@
       "id": "hist-yr7-medieval-europe-q6",
       "stem": "A tithe was:",
       "choices": [
-        "A tax of one-tenth of produce or income paid to the Church",
         "A fine imposed by the manor court",
         "A coin used to pay knights",
-        "A tenth of a knight's land"
+        "A tenth of a knight's land",
+        "A tax of one-tenth of produce or income paid to the Church"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "The tithe was the Church's tax — one-tenth of everything a household produced or earned. It was widely resented, especially by the poor, because everyone paid the same proportion.",
       "difficulty": "easy"
     },
@@ -204,12 +204,12 @@
       "id": "hist-yr7-medieval-europe-q7",
       "stem": "What was the main purpose of a craft guild in a medieval town?",
       "choices": [
+        "To control who could practise a trade, maintain quality and prices, and train apprentices",
         "To organise crusades to the Holy Land",
         "To collect the poll tax for the king",
-        "To run the local monastery",
-        "To control who could practise a trade, maintain quality and prices, and train apprentices"
+        "To run the local monastery"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "explanation": "Guilds regulated their craft: only guild members could trade, apprentices were trained over years to become journeymen and masters, and the guild enforced quality standards and supported members in hardship.",
       "difficulty": "medium"
     },
@@ -244,11 +244,11 @@
       "stem": "What was the immediate trigger of the Peasants' Revolt in 1381?",
       "choices": [
         "The outbreak of the Black Death",
-        "Attempts to collect a new poll tax that fell on every adult",
         "The Norman Conquest",
-        "A bad harvest and famine"
+        "A bad harvest and famine",
+        "Attempts to collect a new poll tax that fell on every adult"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The revolt began in Essex and Kent when collectors tried to enforce the third poll tax — a flat tax on every adult that hit the poor hardest. Deeper causes included the Statute of Labourers and resentment of serfdom, but the poll tax sparked the rising.",
       "difficulty": "medium"
     },
@@ -283,11 +283,11 @@
       "stem": "Which list shows castle development in the correct chronological order?",
       "choices": [
         "Concentric stone castle → motte-and-bailey castle → stone keep",
-        "Motte-and-bailey castle → stone keep → concentric castle",
         "Stone keep → motte-and-bailey castle → concentric castle",
+        "Motte-and-bailey castle → stone keep → concentric castle",
         "Concentric castle → stone keep → motte-and-bailey castle"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Timber motte-and-bailey castles came first (from 1066), followed by stone keeps in the twelfth century, then concentric castles with multiple rings of walls in the thirteenth — each design answering new siege tactics.",
       "difficulty": "medium"
     },
@@ -308,12 +308,12 @@
       "id": "hist-yr7-medieval-europe-q15",
       "stem": "Why did medieval people say \"town air makes you free\"?",
       "choices": [
-        "Towns had cleaner air than the countryside",
         "A serf who lived in a town for a year and a day could legally claim freedom from his lord",
+        "Towns had cleaner air than the countryside",
         "Town dwellers did not have to pay any taxes",
         "Only free people were allowed to breathe in towns"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Towns stood partly outside the manorial system: custom held that a runaway serf who lived in a town for a year and a day without being claimed became legally free. This made towns magnets for ambitious peasants.",
       "difficulty": "medium"
     }

@@ -127,11 +127,11 @@
       "stem": "Which branch of geography studies natural features such as rivers, mountains and weather?",
       "choices": [
         "Human geography",
-        "Physical geography",
         "Economic geography",
-        "Historical geography"
+        "Historical geography",
+        "Physical geography"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Physical geography is the study of natural features and processes. Human geography studies people and their activities, so the river itself is physical — although how people use the river would be human geography.",
       "difficulty": "easy"
     },
@@ -139,12 +139,12 @@
       "id": "geo-yr7-what-is-geography-q2",
       "stem": "On an OS map, what are 'eastings'?",
       "choices": [
-        "Horizontal grid lines whose numbers increase northwards",
         "Vertical grid lines whose numbers increase eastwards",
+        "Horizontal grid lines whose numbers increase northwards",
         "Symbols showing buildings",
         "Lines joining points of equal height"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Eastings are the vertical grid lines, numbered so values increase as you go east. Horizontal lines increasing northwards are northings, and lines of equal height are contours.",
       "difficulty": "easy"
     },
@@ -179,11 +179,11 @@
       "stem": "Which is the correct rule for giving any grid reference?",
       "choices": [
         "Read the northing first, then the easting",
-        "Read the easting first, then the northing ('along the corridor, then up the stairs')",
         "Always start from the top-right corner of the square",
-        "Read whichever number is larger first"
+        "Read whichever number is larger first",
+        "Read the easting first, then the northing ('along the corridor, then up the stairs')"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Grid references always give the easting (along the bottom) before the northing (up the side). Reversing them points to a completely different square.",
       "difficulty": "easy"
     },
@@ -205,11 +205,11 @@
       "stem": "What is the compass direction exactly halfway between North and East?",
       "choices": [
         "North-West",
-        "South-East",
         "North-East",
+        "South-East",
         "East-North-East"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The ordinal point between North and East is North-East (NE). North-West lies between North and West, and East-North-East is a 16-point direction just north of East.",
       "difficulty": "easy"
     },
@@ -231,11 +231,11 @@
       "stem": "Why must you always consult the key (legend) before reading an unfamiliar map?",
       "choices": [
         "The key shows the map's copyright date",
-        "The key explains what each symbol and colour on the map means",
         "The key lists the names of all streets",
-        "The key tells you which direction is north"
+        "The key tells you which direction is north",
+        "The key explains what each symbol and colour on the map means"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Maps communicate through symbols rather than words, and symbols can vary between map series. The key is the only reliable guide to what each symbol, line and colour represents.",
       "difficulty": "medium"
     },
@@ -243,12 +243,12 @@
       "id": "geo-yr7-what-is-geography-q10",
       "stem": "On an OS map, contours are packed very close together down one side of a hill and far apart on the other. What does this tell you?",
       "choices": [
-        "The close-contour side is a gentle slope and the far-apart side is steep",
         "The close-contour side is steep and the far-apart side is gentle",
+        "The close-contour side is a gentle slope and the far-apart side is steep",
         "The hill is higher on the side with more contours",
         "Both sides are equally steep"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Close contours mean height changes quickly over a short horizontal distance — a steep slope. Widely spaced contours mean height changes slowly — a gentle slope.",
       "difficulty": "medium"
     },
@@ -257,11 +257,11 @@
       "stem": "A walker wants to measure the length of a winding footpath on a 1:25 000 map. What is the best method?",
       "choices": [
         "Measure the straight-line distance with a ruler and multiply by 25 000",
-        "Count the number of grid squares the path crosses",
         "Lay string along the path, straighten it, measure its length and convert using the scale",
+        "Count the number of grid squares the path crosses",
         "Estimate it from the contour pattern alone"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "A ruler only measures straight lines, so it badly underestimates a winding route. Laying string (or a paper strip) along the path and then measuring it straight captures every bend before converting with the scale.",
       "difficulty": "medium"
     },
@@ -270,11 +270,11 @@
       "stem": "Two maps cover the same area. Map A is 1:25 000 and Map B is 1:50 000. Which statement is correct?",
       "choices": [
         "Map B shows more detail because its scale number is bigger",
-        "Map A shows more detail and 4 cm on it equals 1 km on the ground",
         "Both maps show identical detail",
+        "Map A shows more detail and 4 cm on it equals 1 km on the ground",
         "Map A shows less detail because 1 cm represents a shorter distance"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "A 1:25 000 map is a larger scale — each centimetre represents only 250 m, so features are drawn bigger and in more detail. On it 4 cm = 1 km, whereas 2 cm = 1 km on a 1:50 000 map.",
       "difficulty": "hard"
     },
@@ -283,11 +283,11 @@
       "stem": "You stand at a spot height marked 214 m. The next contour line you cross heading uphill is labelled 220 m. On a map with 10 m contour intervals, what is the height of the previous contour you crossed?",
       "choices": [
         "200 m",
-        "210 m",
         "204 m",
-        "219 m"
+        "219 m",
+        "210 m"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "With 10 m intervals the contour below 220 m is 210 m. The spot height of 214 m sits between the 210 m and 220 m contours, which is consistent.",
       "difficulty": "hard"
     },
@@ -295,12 +295,12 @@
       "id": "geo-yr7-what-is-geography-q14",
       "stem": "A 6-figure grid reference ends in the digits ...4 ...5 (e.g. 124565). Where within its 1 km grid square is the location?",
       "choices": [
-        "At the bottom-left corner of the square",
         "Near the centre of the square",
+        "At the bottom-left corner of the square",
         "At the top-right corner of the square",
         "On the eastern edge of the square"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "A third digit of 4 and a sixth digit of 5 place the point about halfway across (east) and halfway up (north) the grid square — close to its centre.",
       "difficulty": "hard"
     },
@@ -308,12 +308,12 @@
       "id": "geo-yr7-what-is-geography-q15",
       "stem": "A valley crosses a hillside on an OS map. Which contour pattern correctly shows the valley?",
       "choices": [
-        "Contours form V-shapes pointing uphill, towards higher land",
         "Contours form V-shapes pointing downhill, towards lower land",
+        "Contours form V-shapes pointing uphill, towards higher land",
         "Contours form perfect circles",
         "Contours stop completely at the valley floor"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Where a stream cuts a valley, each contour bends into a V that points uphill (up-valley, towards higher ground). Contours that jut downhill form a spur or ridge instead — the classic 'V points up the valley' rule.",
       "difficulty": "hard"
     }

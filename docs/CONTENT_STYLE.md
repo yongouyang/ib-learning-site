@@ -93,8 +93,9 @@ Aim for roughly 30% easy / 40% medium / 30% hard per topic.
 
 **Vary which choice is correct in multiple-choice banks.** Spread the correct option across all four positions — aim for
 roughly 4/4/4/3 over a 15-question topic. `audit:content` rejects a bank of 12 or more multiple-choice questions
-whose correct answers all occupy one position; typed-answer banks are exempt. The DP Math AA batch shipped 54/39/26/16 (i.e. a
-third of the corpus answering "A") before the positions were rotated.
+whose correct answers all occupy one position. Year 7 banks are stricter: each position must appear at least twice,
+no position may exceed 45%, and a same-skill variant group may not repeat a position. Typed-answer banks are exempt.
+The DP Math AA batch shipped 54/39/26/16 (i.e. a third of the corpus answering "A") before positions were rotated.
 
 **Re-derive every numeric key by hand before merge.** The AI answer-key audit is not fit for
 computational questions — it fails the arithmetic and then flags a correct key (measured 2026-09-19,
@@ -129,7 +130,7 @@ Free-response sets live in `src/content/data/papers/<courseId>/<courseId>-set-<n
 
 - **Original questions only.** Past-paper-*style* is the goal; never copy or adapt real exam questions (legal constraint).
 - Set shape: `{ id, courseId, title, durationMinutes?, questions[] }`; 6–10 questions, **exactly 20 marks** total, ≥ 5 distinct topics per set, difficulty ramped easy → hard (tag every question; the MC rubric applies).
-- Each question: `{ id: "<courseId>-set-<n>-q<i>", topicId?, stem, marks, markscheme, modelAnswer, difficulty }`. `topicId` is optional for ordinary papers and required on any question offered in a mixed custom exam; it must exactly match the topic's reviewed JSON id.
+- Each question: `{ id: "<courseId>-set-<n>-q<i>", topicId?, stem, marks, markscheme, modelAnswer, difficulty }`. `topicId` is required on every KS3 paper question (`*-ks3` courses plus `math-y7`/`math-y8`/`math-y9`) and on any question offered in a mixed custom exam; otherwise it is optional. It must exactly match the topic's reviewed JSON id, and `validate:content` rejects missing or unknown KS3 tags.
 - **`marks` must equal `markscheme.length`** — one tickable point per mark (schema-enforced).
 - **Markscheme style**: short point per mark, prefixed by type — `M1`/`M2` method, `A1`/`A2` accuracy (depends on the method mark), `B1`/`B2` independent fact or content point. Points must be independently awardable (no double-counting; every essential step covered). Keep each point ≥ 8 characters.
 - **Model answers** are fully worked (≥ 40 characters) and must be re-derived for correctness before merge; every quotation referenced by a markscheme point must appear verbatim in the stimulus.
@@ -138,8 +139,10 @@ Free-response sets live in `src/content/data/papers/<courseId>/<courseId>-set-<n
 
 Public custom-exam alternatives live separately in `src/content/data/custom-tests/<courseId>.json`.
 They reuse the free-response question schema and M/A/B markscheme rules, require a reviewed `topicId`
-on every question, and have no 20-mark total because the client selects one question per topic. They
-must never import premium sets 2+ into the public custom-test response.
+on every question, and have no 20-mark total because the client selects one question per topic. Supported
+Year 7 maths topic ids live in `MIXED_EXAM_TOPIC_IDS` (`src/lib/custom-test.ts`); each supported topic needs
+three public written candidates so history-based selection can avoid immediate repeats. Custom banks must
+never import premium sets 2+ into the public custom-test response.
 
 ## LaTeX
 

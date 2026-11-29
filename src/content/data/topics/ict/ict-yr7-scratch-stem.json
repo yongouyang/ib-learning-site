@@ -140,11 +140,11 @@
       "stem": "In Scratch, what is a sprite?",
       "choices": [
         "The background image of the stage",
-        "A character or object with its own scripts, costumes and sounds",
         "A type of loop block",
+        "A character or object with its own scripts, costumes and sounds",
         "The tool for drawing shapes"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Sprites are the actors of a project — each can carry its own code, looks and sounds. The background belongs to the stage, not to a sprite.",
       "difficulty": "easy"
     },
@@ -154,10 +154,10 @@
       "choices": [
         "forever",
         "broadcast start",
-        "when green flag clicked",
-        "go to x: 0 y: 0"
+        "go to x: 0 y: 0",
+        "when green flag clicked"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "when green flag clicked is the standard event hat block that triggers a script when the green flag starts the project. forever is a loop and go to is a motion block — neither can start a script.",
       "difficulty": "easy"
     },
@@ -165,12 +165,12 @@
       "id": "ict-yr7-scratch-stem-q4",
       "stem": "What does the script repeat 10 { move 5 steps } do?",
       "choices": [
-        "Moves the sprite 5 steps once",
         "Moves the sprite 50 steps in total, in ten bursts of 5",
+        "Moves the sprite 5 steps once",
         "Moves the sprite 10 steps in total",
         "Repeats forever until the sprite is clicked"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The repeat block runs its contents exactly 10 times, and 10 × 5 steps = 50 steps altogether. A repeat with a number always ends; only forever keeps going.",
       "difficulty": "easy"
     },
@@ -192,11 +192,11 @@
       "stem": "A sprite is pointing right (direction 90°) at position x = 30, y = 0. After move 10 steps, what is its position?",
       "choices": [
         "x = 30, y = 10",
-        "x = 40, y = 0",
         "x = 20, y = 0",
+        "x = 40, y = 0",
         "x = 30, y = -10"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "move steps travels in the direction the sprite faces. Facing right means x increases by 10 while y stays the same, so the sprite arrives at x = 40, y = 0.",
       "difficulty": "medium"
     },
@@ -205,11 +205,11 @@
       "stem": "What does a broadcast message let you do?",
       "choices": [
         "Send your project to a friend over the internet",
-        "Coordinate sprites: one script broadcasts a message and every matching when I receive script responds",
         "Print the project on paper",
-        "Record sound for a sprite"
+        "Record sound for a sprite",
+        "Coordinate sprites: one script broadcasts a message and every matching when I receive script responds"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Broadcasting is Scratch's announcement system: the broadcast block sends a named message, and any sprite listening for that exact message runs its script — ideal for scene changes and resets.",
       "difficulty": "medium"
     },
@@ -217,12 +217,12 @@
       "id": "ict-yr7-scratch-stem-q8",
       "stem": "A script reads: if touching star then change score by 1, else play sound Oops. What happens when the sprite is NOT touching the star?",
       "choices": [
-        "The score increases by 1",
         "The Oops sound plays",
+        "The score increases by 1",
         "The sprite disappears",
         "Nothing at all can happen"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "An if … then … else block always runs exactly one branch: the then part when the condition is true, the else part when it is false. Not touching the star makes the condition false, so the else branch plays the sound.",
       "difficulty": "medium"
     },
@@ -230,12 +230,12 @@
       "id": "ict-yr7-scratch-stem-q9",
       "stem": "What is the difference between repeat 10 and repeat until touching finish line?",
       "choices": [
-        "repeat 10 runs a fixed number of times; repeat until keeps looping until its condition becomes true",
         "repeat 10 is faster than repeat until",
+        "repeat 10 runs a fixed number of times; repeat until keeps looping until its condition becomes true",
         "repeat until runs exactly ten times",
         "There is no difference — they are interchangeable"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "A counted repeat ends after a set number of passes, which you know in advance. repeat until ends when something happens — so the number of repetitions depends on events, such as how long the racer takes to reach the line.",
       "difficulty": "medium"
     },
@@ -244,11 +244,11 @@
       "stem": "Which sensing condition is the best choice for detecting that a racing-car sprite has hit a wall drawn in red?",
       "choices": [
         "key space pressed?",
-        "touching color red?",
         "mouse down?",
+        "touching color red?",
         "ask and wait"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "touching color …? checks whether the sprite overlaps pixels of a chosen colour, which suits drawn walls and tracks. The other options sense key presses, mouse clicks and typed answers — none detect collisions.",
       "difficulty": "medium"
     },
@@ -257,11 +257,11 @@
       "stem": "A sprite at x = 200 points right and runs move 100 steps. What happens, and why does it matter for a game?",
       "choices": [
         "It stops at x = 240 because sprites can never leave the stage",
-        "It moves to x = 300 — beyond the right edge (x = 240) — so it is mostly or fully out of view and the game may need to handle that",
         "It wraps around to the left edge automatically",
-        "It moves up instead because the stage is only 240 wide"
+        "It moves up instead because the stage is only 240 wide",
+        "It moves to x = 300 — beyond the right edge (x = 240) — so it is mostly or fully out of view and the game may need to handle that"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Scratch lets coordinates go past the stage edges, so x becomes 300 and the sprite slides out of sight. Games must check for edges — with if on edge bounce or coordinate tests — rather than assuming sprites stay visible.",
       "difficulty": "hard"
     },
@@ -269,12 +269,12 @@
       "id": "ict-yr7-scratch-stem-q12",
       "stem": "How many steps in total does this script move? repeat 3 { repeat 4 { move 10 steps } }",
       "choices": [
+        "120",
         "12",
         "70",
-        "120",
         "34"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The inner loop moves 4 × 10 = 40 steps on each pass, and the outer loop runs it 3 times, giving 3 × 40 = 120 steps. Multiplying nested repeats (3 × 4 × 10) is the quick way to trace them.",
       "difficulty": "hard"
     },
@@ -282,12 +282,12 @@
       "id": "ict-yr7-scratch-stem-q13",
       "stem": "A catch game should add 1 point every time the cat touches a fish, but the score never rises above 1. The script is: forever { if touching fish then { say Gotcha! } } change score by 1. What is the bug?",
       "choices": [
-        "The change score by 1 block sits outside the if block (and after the forever loop), so it does not run when the cat touches the fish",
         "Score variables cannot go above 1 in Scratch",
+        "The change score by 1 block sits outside the if block (and after the forever loop), so it does not run when the cat touches the fish",
         "The fish sprite needs a broadcast before the score can change",
         "say Gotcha! deletes the score variable"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Blocks attached after a forever loop never run, and even inside the loop the change must be within the if so it happens only on contact. Moving change score by 1 inside the if touching fish branch fixes it.",
       "difficulty": "hard"
     },
@@ -296,11 +296,11 @@
       "stem": "A Makey Makey-style board lets a Scratch piano play a note when you touch a banana. How does touching fruit press a key?",
       "choices": [
         "The banana sends a wireless signal to the computer",
-        "Your body and the conductive banana complete a tiny electrical circuit between two clips, and the board reports that closed circuit to the computer as a key press",
         "The board photographs your hand and guesses which note you want",
+        "Your body and the conductive banana complete a tiny electrical circuit between two clips, and the board reports that closed circuit to the computer as a key press",
         "The fruit's sweetness powers the circuit"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The board watches for a closed circuit between an input clip and the earth clip. Slightly conductive objects — fruit, foil, graphite — plus your body complete that loop when touched, and the board translates it into a normal key press Scratch can sense.",
       "difficulty": "hard"
     },
@@ -309,11 +309,11 @@
       "stem": "Why is a test table (what I did / what I expected / what happened) better than just playing your project and hoping it works?",
       "choices": [
         "It makes the project run faster",
-        "It forces you to test on purpose, compare expected with actual behaviour, and record bugs so you can fix them one at a time",
         "Teachers require one for every project",
-        "It automatically fixes the bugs it finds"
+        "It automatically fixes the bugs it finds",
+        "It forces you to test on purpose, compare expected with actual behaviour, and record bugs so you can fix them one at a time"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Systematic testing means deciding in advance what should happen, so surprises are visible and logged rather than missed. Recording each failure lets you fix one bug at a time and re-test — the iteration cycle at the heart of every engineering project.",
       "difficulty": "hard"
     }

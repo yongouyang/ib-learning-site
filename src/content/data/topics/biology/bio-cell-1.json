@@ -157,11 +157,11 @@
       "stem": "Which organelle produces energy through aerobic respiration?",
       "choices": [
         "Nucleus",
-        "Chloroplast",
         "Mitochondria",
+        "Chloroplast",
         "Ribosome"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Mitochondria carry out aerobic respiration to produce ATP, the energy currency of the cell.",
       "difficulty": "easy"
     },
@@ -171,10 +171,10 @@
       "choices": [
         "Cell membrane",
         "Nucleus",
-        "Mitochondria",
-        "Cell wall"
+        "Cell wall",
+        "Mitochondria"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "Plant cells have a rigid cellulose cell wall outside the cell membrane for structural support. Animal cells only have a cell membrane.",
       "difficulty": "easy"
     },
@@ -183,11 +183,11 @@
       "stem": "Where do new cells come from according to cell theory?",
       "choices": [
         "Nutrients in the environment",
-        "Pre-existing cells through division",
         "Spontaneous generation from non-living matter",
-        "DNA assembling itself in the cytoplasm"
+        "DNA assembling itself in the cytoplasm",
+        "Pre-existing cells through division"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "A core principle of cell theory: all cells arise from pre-existing cells through cell division.",
       "difficulty": "easy"
     },
@@ -195,12 +195,12 @@
       "id": "bio-cell-1-q4",
       "stem": "What is the function of the cell membrane?",
       "choices": [
+        "Control what substances enter and exit the cell",
         "Make proteins",
         "Produce energy",
-        "Control what substances enter and exit the cell",
         "Store genetic information"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The cell membrane is selectively permeable — it controls the movement of substances into and out of the cell.",
       "difficulty": "easy"
     },
@@ -209,11 +209,11 @@
       "stem": "What is a key difference between prokaryotic and eukaryotic cells?",
       "choices": [
         "Prokaryotes are always larger than eukaryotes",
-        "Eukaryotes have no genetic material",
         "Prokaryotes lack a membrane-bound nucleus",
+        "Eukaryotes have no genetic material",
         "Eukaryotes always have a cell wall"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Prokaryotic cells (bacteria) have no membrane-bound nucleus — their DNA floats freely in the cytoplasm.",
       "difficulty": "easy"
     },
@@ -236,10 +236,10 @@
       "choices": [
         "Biconcave disc shape to absorb oxygen",
         "Many chloroplasts for photosynthesis",
-        "A tail (flagellum) for swimming towards the egg",
-        "Rigid cell wall for protection"
+        "Rigid cell wall for protection",
+        "A tail (flagellum) for swimming towards the egg"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "The sperm cell has a long tail (flagellum) and many mitochondria in the midpiece to provide energy for swimming towards the egg.",
       "difficulty": "easy"
     },
@@ -261,11 +261,11 @@
       "stem": "Perfume molecules spread from one corner of a room until you can smell them everywhere. Which process does this illustrate?",
       "choices": [
         "Osmosis",
-        "Active transport",
         "Diffusion",
+        "Active transport",
         "Photosynthesis"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Diffusion is the net movement of particles from high to low concentration. Perfume molecules spread out through the air by diffusion.",
       "difficulty": "medium"
     },
@@ -274,11 +274,11 @@
       "stem": "What would happen to an animal cell placed in pure (distilled) water?",
       "choices": [
         "It would shrink and shrivel",
-        "It would swell and possibly burst",
         "Nothing — water cannot cross the membrane",
+        "It would swell and possibly burst",
         "It would become turgid like a plant cell"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Water moves into the cell by osmosis (from the dilute outside to the more concentrated cytoplasm). Without a cell wall, the animal cell may burst (lyse).",
       "difficulty": "hard"
     },
@@ -288,10 +288,10 @@
       "choices": [
         "Mitochondria",
         "Chloroplast",
-        "Ribosome",
-        "Vacuole"
+        "Vacuole",
+        "Ribosome"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Ribosomes are the sites of protein synthesis, reading mRNA instructions and linking amino acids together.",
       "difficulty": "easy"
     },
@@ -299,12 +299,12 @@
       "id": "bio-cell-1-q12",
       "stem": "Why is the palisade cell well-suited for photosynthesis?",
       "choices": [
-        "It has a large surface area for absorbing water",
         "It is packed with chloroplasts and located near the top of the leaf to catch maximum light",
+        "It has a large surface area for absorbing water",
         "It has a long tail for movement",
         "It has no nucleus to make space for chlorophyll"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Palisade cells are tightly packed in the upper leaf layer and contain many chloroplasts, maximising light absorption for photosynthesis.",
       "difficulty": "easy"
     },
@@ -313,11 +313,11 @@
       "stem": "A scientist wants to see the detailed internal structure of a mitochondrion. Which type of microscope should they use?",
       "choices": [
         "Light microscope",
-        "Hand lens",
         "Electron microscope",
+        "Hand lens",
         "Dissecting microscope"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Electron microscopes have much higher resolution and magnification (up to ×2,000,000), allowing scientists to see ultrastructure like the cristae inside mitochondria.",
       "difficulty": "medium"
     },
@@ -326,11 +326,11 @@
       "stem": "Which of the following is a unicellular organism?",
       "choices": [
         "Mushroom",
-        "Amoeba",
         "Oak tree",
+        "Amoeba",
         "Earthworm"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "An amoeba is a single-celled (unicellular) organism. All its life processes — feeding, respiration, reproduction — happen within one cell.",
       "difficulty": "easy"
     },
@@ -339,11 +339,11 @@
       "stem": "A plant cell is placed in a concentrated salt solution. What will happen?",
       "choices": [
         "The cell will swell and become turgid",
-        "The cell membrane will pull away from the cell wall (plasmolysis)",
         "Nothing — plant cells are unaffected by osmosis",
-        "The cell will divide rapidly"
+        "The cell will divide rapidly",
+        "The cell membrane will pull away from the cell wall (plasmolysis)"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Water leaves the cell by osmosis (moving towards the concentrated salt solution outside). The vacuole shrinks and the cell membrane pulls away from the cell wall — this is called plasmolysis.",
       "difficulty": "hard"
     }

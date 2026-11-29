@@ -86,6 +86,8 @@ const MIN_HARD_GROUPS = 3;
 // Phase 4: free-response papers.
 const MIN_MODEL_ANSWER_LENGTH = 40;
 const MIN_MARKSCHEME_POINT_LENGTH = 8;
+const YEAR7_MIN_ANSWERS_PER_POSITION = 2;
+const YEAR7_MAX_ANSWER_POSITION_SHARE = 0.45;
 
 function location(topic: AuditTopic, kind?: string, id?: string): string {
   const base = `${topic.subjectId}/${topic.id}`;
@@ -427,6 +429,8 @@ export function auditContent(input: AuditInput): AuditResult {
   for (const topic of topics) {
     const multipleChoiceQuestions = topic.questions.filter((q) => q.choices.length === 4);
     if (multipleChoiceQuestions.length < 12) continue;
+    const counts = [0, 0, 0, 0];
+    for (const question of multipleChoiceQuestions) counts[question.correctIndex] += 1;
     const positions = new Set(multipleChoiceQuestions.map((q) => q.correctIndex));
     if (positions.size === 1) {
       const [position] = positions;
@@ -436,6 +440,38 @@ export function auditContent(input: AuditInput): AuditResult {
         location: location(topic),
         message: `All ${multipleChoiceQuestions.length} correct answers use option ${String.fromCharCode(65 + position)}; rotate the choices across all four positions`,
       });
+    } else if (
+      (topic.year === 7 || topic.id.includes("-yr7-")) &&
+      (counts.some((count) => count < YEAR7_MIN_ANSWERS_PER_POSITION) ||
+        Math.max(...counts) / multipleChoiceQuestions.length > YEAR7_MAX_ANSWER_POSITION_SHARE)
+    ) {
+      issues.push({
+        type: "answer_position",
+        severity: "warning",
+        location: location(topic),
+        message: `Year 7 answer positions A/B/C/D are ${counts.join("/")}; use each option at least ${YEAR7_MIN_ANSWERS_PER_POSITION} times with no option above ${YEAR7_MAX_ANSWER_POSITION_SHARE * 100}%`,
+      });
+    }
+
+    if (topic.year === 7 || topic.id.includes("-yr7-")) {
+      const variantGroups = new Map<string, number[]>();
+      for (const question of multipleChoiceQuestions) {
+        if (question.variantOf === undefined) continue;
+        const group = variantGroups.get(question.variantOf) ?? [];
+        group.push(question.correctIndex);
+        variantGroups.set(question.variantOf, group);
+      }
+      const fixedGroups = [...variantGroups.entries()].filter(([, group]) =>
+        group.length > 1 && new Set(group).size !== group.length
+      );
+      if (fixedGroups.length > 0) {
+        issues.push({
+          type: "answer_position",
+          severity: "warning",
+          location: location(topic),
+          message: `${fixedGroups.length} Year 7 variant group(s) repeat an answer position; rotate positions within each same-skill group: ${fixedGroups.map(([id]) => id).join(", ")}`,
+        });
+      }
     }
   }
 

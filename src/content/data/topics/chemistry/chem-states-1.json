@@ -157,11 +157,11 @@
       "stem": "Why can gases be compressed but solids cannot?",
       "choices": [
         "Gas particles are softer",
-        "Gas particles are far apart with empty space between them; solid particles are already touching",
         "Gas particles are smaller",
+        "Gas particles are far apart with empty space between them; solid particles are already touching",
         "Solids resist all forces"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "In gases, particles have large spaces between them — they can be pushed closer together. In solids, particles are already in contact.",
       "difficulty": "easy",
       "variantOf": "particle-model"
@@ -199,11 +199,11 @@
       "stem": "Ammonia (NH₃, Mᵣ=17) and HCl (Mᵣ=36.5) diffuse from opposite ends of a tube. Where does the white ring form?",
       "choices": [
         "Exactly in the middle",
-        "Closer to the HCl end — NH₃ is lighter and diffuses faster",
         "Closer to the NH₃ end — HCl is heavier and faster",
-        "At both ends simultaneously"
+        "At both ends simultaneously",
+        "Closer to the HCl end — NH₃ is lighter and diffuses faster"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Lighter particles diffuse faster. NH₃ travels further in the same time, so the white NH₄Cl ring forms nearer to the HCl source.",
       "difficulty": "hard",
       "variantOf": "diffusion-particle-mass"
@@ -212,12 +212,12 @@
       "id": "chem-states-1-q5",
       "stem": "A sealed syringe of air at 100 kPa and 50 cm³ is compressed to 25 cm³. What is the new pressure? (Assume constant temperature.)",
       "choices": [
+        "200 kPa",
         "50 kPa",
         "100 kPa",
-        "200 kPa",
         "400 kPa"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Boyle's Law: P₁V₁ = P₂V₂. 100 × 50 = P₂ × 25. P₂ = 200 kPa. Halve the volume → double the pressure.",
       "difficulty": "medium",
       "variantOf": "boyles-law-calculation"
@@ -241,11 +241,11 @@
       "stem": "Water boils at a lower temperature at high altitude. Why?",
       "choices": [
         "Water is purer at high altitude",
-        "Atmospheric pressure is lower, so water's vapour pressure equals external pressure at a lower temperature",
         "The air is colder, cooling the water",
+        "Atmospheric pressure is lower, so water's vapour pressure equals external pressure at a lower temperature",
         "Gravity is weaker, so water boils faster"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Boiling occurs when vapour pressure = external pressure. At altitude, there's less air above you → lower pressure → boiling occurs below 100°C.",
       "difficulty": "hard",
       "variantOf": "boiling-point-pressure"
@@ -255,11 +255,11 @@
       "stem": "Impurities in a substance typically:",
       "choices": [
         "Raise the melting point and lower the boiling point",
-        "Lower the melting point and raise the boiling point",
         "Have no effect on melting or boiling",
-        "Lower both melting and boiling points"
+        "Lower both melting and boiling points",
+        "Lower the melting point and raise the boiling point"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Impurities disrupt the crystal structure (lower melting point) and make it harder for particles to escape (raise boiling point). E.g., salt on icy roads.",
       "difficulty": "easy",
       "variantOf": "impurities-melting-boiling"
@@ -297,11 +297,11 @@
       "stem": "Why does a car tyre pressure increase after a long motorway journey?",
       "choices": [
         "Air leaks into the tyre from the road",
-        "Friction heats the tyre → air inside gets hotter → particles move faster → more frequent and forceful collisions with tyre walls → higher pressure",
         "The tyre stretches, making more space",
+        "Friction heats the tyre → air inside gets hotter → particles move faster → more frequent and forceful collisions with tyre walls → higher pressure",
         "The rubber contracts, squeezing the air"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Increased temperature → increased kinetic energy of gas particles → more collisions (frequency and force) → higher pressure at constant volume.",
       "difficulty": "hard",
       "variantOf": "gas-pressure-application"
@@ -311,11 +311,11 @@
       "stem": "Which statement about the particle model is a LIMITATION?",
       "choices": [
         "It explains why solids have fixed shapes",
-        "It represents all particles as identical solid spheres and ignores intermolecular forces and particle size",
         "It shows that gases can be compressed",
-        "It correctly predicts that liquids flow"
+        "It correctly predicts that liquids flow",
+        "It represents all particles as identical solid spheres and ignores intermolecular forces and particle size"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The model assumes all particles are identical spheres with no forces between them (or simple forces). Reality: different shapes, sizes, and complex intermolecular forces.",
       "difficulty": "easy",
       "variantOf": "particle-model"
@@ -324,12 +324,12 @@
       "id": "chem-states-1-q13",
       "stem": "On a heating curve, which plateau is typically LONGER and why?",
       "choices": [
-        "Melting — particles need more time to rearrange",
         "Boiling — separating particles completely (liquid → gas) requires much more energy than just loosening them (solid → liquid)",
+        "Melting — particles need more time to rearrange",
         "Neither — they are always equal",
         "The first plateau — the solid is coldest"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Latent heat of vaporisation > latent heat of fusion. Completely freeing particles from each other (boiling) requires more energy than just freeing them from fixed positions (melting).",
       "difficulty": "hard",
       "variantOf": "latent-heat-comparison"
@@ -367,11 +367,11 @@
       "stem": "Water vapour in the air forms droplets on the outside of a cold glass. What is this change of state called?",
       "choices": [
         "Evaporation",
-        "Condensation — gas to liquid",
         "Freezing",
-        "Sublimation"
+        "Sublimation",
+        "Condensation — gas to liquid"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Condensation is the change from gas to liquid. Water vapour loses energy on contact with the cold surface and turns back into liquid droplets.",
       "difficulty": "easy",
       "variantOf": "state-change-definitions"
@@ -380,12 +380,12 @@
       "id": "chem-states-1-q17",
       "stem": "Why is salt spread on roads in icy weather?",
       "choices": [
-        "Salt raises the freezing point of water",
         "Salt lowers the freezing point of water, so ice melts even below 0°C",
+        "Salt raises the freezing point of water",
         "Salt absorbs the ice like a sponge",
         "Salt warms up the road surface"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Dissolved salt is an impurity: it lowers water's freezing point, so ice turns back into liquid even when the air is a few degrees below 0°C.",
       "difficulty": "easy",
       "variantOf": "impurities-melting-boiling"
@@ -394,12 +394,12 @@
       "id": "chem-states-1-q18",
       "stem": "Why is diffusion much faster in gases than in liquids?",
       "choices": [
-        "Gas particles are smaller than liquid particles",
         "Gas particles move faster and have more space to travel through",
+        "Gas particles are smaller than liquid particles",
         "Liquids cannot diffuse at all",
         "Gas particles attract each other more strongly"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Gas particles move rapidly with large gaps between them, so they spread through the available space quickly. Liquid particles are close together and move more slowly, so diffusion is slower.",
       "difficulty": "easy",
       "variantOf": "diffusion-rate-factors"
@@ -409,11 +409,11 @@
       "stem": "On a cooling curve, the temperature stays constant while a liquid freezes, even though the substance keeps losing heat to the surroundings. Why?",
       "choices": [
         "The substance stops losing energy during freezing",
-        "Energy is released as particles form intermolecular bonds — this balances the heat lost, so the temperature does not fall",
         "The thermometer cannot measure below room temperature",
+        "Energy is released as particles form intermolecular bonds — this balances the heat lost, so the temperature does not fall",
         "Freezing gives the particles extra kinetic energy"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Freezing is the reverse of melting: as bonds form between particles, latent heat is given out. This released energy replaces the heat lost to the surroundings, holding the temperature at the freezing point until all the liquid has solidified.",
       "difficulty": "medium",
       "variantOf": "latent-heat-plateau"
@@ -423,11 +423,11 @@
       "stem": "A sealed syringe contains gas at 150 kPa and 40 cm³. The gas slowly expands to 60 cm³ at constant temperature. What is the new pressure?",
       "choices": [
         "90 kPa",
-        "100 kPa",
         "150 kPa",
-        "225 kPa"
+        "225 kPa",
+        "100 kPa"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Boyle's Law: P₁V₁ = P₂V₂. 150 × 40 = P₂ × 60, so P₂ = 6000 ÷ 60 = 100 kPa. Larger volume → particles hit the walls less often → lower pressure.",
       "difficulty": "medium",
       "variantOf": "boyles-law-calculation"
@@ -436,12 +436,12 @@
       "id": "chem-states-1-q21",
       "stem": "A damp cloth wrapped around a water bottle helps keep the water cool on a hot day. Why?",
       "choices": [
-        "The cloth blocks all heat from reaching the bottle",
         "Water evaporating from the cloth removes the fastest-moving particles, lowering the average kinetic energy of the water left behind",
+        "The cloth blocks all heat from reaching the bottle",
         "The cloth releases cold air as it dries",
         "Evaporation adds energy to the bottle"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Evaporation is a cooling process: the most energetic particles escape from the damp cloth's surface, so the water left in the cloth has a lower average kinetic energy. Heat then flows from the bottle into the cooler cloth.",
       "difficulty": "medium",
       "variantOf": "evaporation-cooling"
@@ -465,11 +465,11 @@
       "stem": "Which statement about evaporation is correct?",
       "choices": [
         "It happens only at the boiling point",
-        "It happens at any temperature, but only at the liquid's surface",
         "It produces bubbles throughout the liquid",
+        "It happens at any temperature, but only at the liquid's surface",
         "It occurs only in pure water"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Evaporation occurs at all temperatures because the fastest particles at the surface can always escape. Bubbles forming throughout the liquid describe boiling, which happens only at the boiling point.",
       "difficulty": "medium",
       "variantOf": "evaporation-vs-boiling"
@@ -479,11 +479,11 @@
       "stem": "A pan of water is heated until bubbles of gas form throughout the liquid and rise to the surface. The temperature stays at 100°C. This process is best described as:",
       "choices": [
         "Evaporation, because gas is leaving the liquid",
-        "Boiling, because it happens throughout the liquid at a constant, specific temperature",
         "Condensation, because gas is moving upwards",
-        "Sublimation, because no temperature change occurs"
+        "Sublimation, because no temperature change occurs",
+        "Boiling, because it happens throughout the liquid at a constant, specific temperature"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Boiling takes place throughout the whole liquid — bubbles form within it — at one specific temperature. Evaporation happens only at the surface and at any temperature.",
       "difficulty": "medium",
       "variantOf": "evaporation-vs-boiling"
@@ -492,12 +492,12 @@
       "id": "chem-states-1-q25",
       "stem": "At the same temperature, which of these gases diffuses fastest?",
       "choices": [
+        "Ammonia (NH₃, Mᵣ=17)",
         "Carbon dioxide (CO₂, Mᵣ=44)",
         "Oxygen (O₂, Mᵣ=32)",
-        "Ammonia (NH₃, Mᵣ=17)",
         "Chlorine (Cl₂, Mᵣ=71)"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "At a given temperature, lighter particles move faster on average, so the gas with the lowest Mᵣ diffuses fastest. NH₃ (Mᵣ=17) is the lightest gas listed.",
       "difficulty": "hard",
       "variantOf": "diffusion-particle-mass"
@@ -520,12 +520,12 @@
       "id": "chem-states-1-q27",
       "stem": "A weather balloon is only partly filled with helium at launch. As it rises, the balloon swells and may eventually burst. Why?",
       "choices": [
-        "The helium heats up and its particles multiply",
         "External air pressure falls with altitude, so the higher pressure inside the balloon pushes the walls outwards until the rubber fails",
+        "The helium heats up and its particles multiply",
         "UV radiation weakens the helium particles",
         "Gravity pulls harder on the balloon at high altitude"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Atmospheric pressure decreases with altitude. With less external pressure balancing it, the internal gas pressure expands the balloon; the volume grows until the material can stretch no further and the balloon bursts.",
       "difficulty": "hard",
       "variantOf": "gas-pressure-application"
@@ -535,11 +535,11 @@
       "stem": "Steam at 100°C causes much worse burns than boiling water at 100°C. Why?",
       "choices": [
         "Steam particles are larger than water particles",
-        "Steam releases a large amount of latent heat when it condenses on the skin, before the resulting water even begins to cool",
         "Steam is at a higher temperature than boiling water",
-        "Boiling water evaporates before it touches the skin"
+        "Boiling water evaporates before it touches the skin",
+        "Steam releases a large amount of latent heat when it condenses on the skin, before the resulting water even begins to cool"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Condensing steam gives out the latent heat of vaporisation — the same large quantity of energy that makes boiling the longer plateau on a heating curve. The skin absorbs this energy first, then more heat as the condensed water cools from 100°C.",
       "difficulty": "hard",
       "variantOf": "latent-heat-comparison"
@@ -549,8 +549,24 @@
     {
       "generator": "chem-gas-pressure",
       "params": {
-        "pressures": [50, 100, 150, 200, 250, 300],
-        "volumes": [20, 25, 30, 40, 50, 60, 80, 100]
+        "pressures": [
+          50,
+          100,
+          150,
+          200,
+          250,
+          300
+        ],
+        "volumes": [
+          20,
+          25,
+          30,
+          40,
+          50,
+          60,
+          80,
+          100
+        ]
       }
     }
   ]

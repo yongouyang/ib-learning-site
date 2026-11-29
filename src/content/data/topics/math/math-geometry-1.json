@@ -127,11 +127,11 @@
       "stem": "Two angles sit on a straight line. One angle is $(2x + 20)^\\circ$ and the other is $(3x - 10)^\\circ$. Find $x$.",
       "choices": [
         "$30$",
-        "$34$",
         "$40$",
+        "$34$",
         "$50$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Angles on a straight line add to $180^\\circ$, so $(2x + 20) + (3x - 10) = 180$. This gives $5x + 10 = 180$, so $5x = 170$ and $x = 34$.",
       "difficulty": "hard",
       "variantOf": "straight-line-angle-algebra"
@@ -140,12 +140,12 @@
       "id": "math-geometry-1-geo-q2",
       "stem": "Three angles meet at a point: $95^\\circ$, $110^\\circ$ and $(3x + 5)^\\circ$. Find $x$.",
       "choices": [
-        "$40$",
         "$50$",
+        "$40$",
         "$55$",
         "$60$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Angles around a point add to $360^\\circ$. So $95 + 110 + 3x + 5 = 360$, giving $210 + 3x = 360$, $3x = 150$, and $x = 50$.",
       "difficulty": "hard",
       "variantOf": "around-point-angle-algebra"
@@ -409,11 +409,11 @@
       "stem": "An isosceles triangle has a vertex angle of $40^\\circ$. What is the size of each base angle?",
       "choices": [
         "$140^\\circ$",
-        "$40^\\circ$",
         "$70^\\circ$",
+        "$40^\\circ$",
         "$110^\\circ$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The two base angles are equal. Their total is $180 - 40 = 140^\\circ$, so each base angle is $140 \\div 2 = 70^\\circ$. Choice A forgets to halve.",
       "difficulty": "medium",
       "variantOf": "isosceles-base-angle"
@@ -481,10 +481,10 @@
       "choices": [
         "$45\\text{ cm}^2$",
         "$48\\text{ cm}^2$",
-        "$72\\text{ cm}^2$",
-        "$54\\text{ cm}^2$"
+        "$54\\text{ cm}^2$",
+        "$72\\text{ cm}^2$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "Rectangle area $= 9 \\times 5 = 45\\text{ cm}^2$. Square area $= 3 \\times 3 = 9\\text{ cm}^2$. Total area $= 45 + 9 = 54\\text{ cm}^2$. Choice B adds the side length $3$ instead of its area.",
       "difficulty": "medium",
       "variantOf": "compound-shape-area"
@@ -495,10 +495,10 @@
       "choices": [
         "$4\\text{ cm}$",
         "$12\\text{ cm}$",
-        "$8\\text{ cm}$",
-        "$16\\text{ cm}$"
+        "$16\\text{ cm}$",
+        "$8\\text{ cm}$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Using $A = \\dfrac{1}{2}bh$, we have $36 = \\dfrac{1}{2} \\times 9 \\times h = 4.5h$. Therefore $h = 36 \\div 4.5 = 8\\text{ cm}$. Choice A divides by $9$ without doubling the area first.",
       "difficulty": "medium",
       "variantOf": "triangle-height-from-area"
@@ -521,12 +521,12 @@
       "id": "math-geometry-1-geo-q29",
       "stem": "A rectangular garden is $60\\text{ m}$ long and $40\\text{ m}$ wide. A path $3\\text{ m}$ wide runs all the way around the inside edge. What is the area of the path?",
       "choices": [
-        "$564\\text{ m}^2$",
         "$600\\text{ m}^2$",
+        "$564\\text{ m}^2$",
         "$291\\text{ m}^2$",
         "$402\\text{ m}^2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Total area $= 60 \\times 40 = 2\\,400\\text{ m}^2$. Inner dimensions are $60 - 6 = 54\\text{ m}$ and $40 - 6 = 34\\text{ m}$, so inner area $= 54 \\times 34 = 1\\,836\\text{ m}^2$. Path area $= 2\\,400 - 1\\,836 = 564\\text{ m}^2$. Choice C subtracts the path width only once from each side.",
       "difficulty": "hard",
       "calculator": true,

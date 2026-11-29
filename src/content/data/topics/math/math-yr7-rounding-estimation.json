@@ -126,12 +126,12 @@
       "id": "math-yr7-rounding-estimation-re-q1",
       "stem": "Round $47$ to the nearest $10$.",
       "choices": [
+        "$50$",
         "$40$",
         "$45$",
-        "$50$",
         "$48$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The digit to the right of the tens place is $7$, which is $5$ or more, so round up from $40$ to $50$.",
       "difficulty": "easy"
     },
@@ -153,11 +153,11 @@
       "stem": "Write $8.149$ correct to $2$ decimal places.",
       "choices": [
         "$8.14$",
-        "$8.15$",
         "$8.1$",
+        "$8.15$",
         "$8.2$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The third decimal digit is $9$, so the hundredths digit $4$ rounds up to $5$, giving $8.15$.",
       "difficulty": "medium"
     },
@@ -165,12 +165,12 @@
       "id": "math-yr7-rounding-estimation-re-q4",
       "stem": "Round $0.00562$ to $2$ significant figures.",
       "choices": [
-        "$0.0056$",
         "$0.006$",
         "$0.0057$",
-        "$0.00562$"
+        "$0.00562$",
+        "$0.0056$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "The first two significant digits are $5$ and $6$, and the next digit $2$ is less than $5$, so round down to $0.0056$.",
       "difficulty": "hard"
     },
@@ -192,11 +192,11 @@
       "stem": "A number rounded to the nearest $100$ is $3\\,700$. Which of these could be the original number?",
       "choices": [
         "$3\\,649$",
-        "$3\\,650$",
         "$3\\,749$",
+        "$3\\,650$",
         "$3\\,751$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Numbers from $3\\,650$ up to (but not including) $3\\,750$ round to $3\\,700$, so $3\\,749$ is the only valid choice.",
       "difficulty": "hard"
     },
@@ -217,12 +217,12 @@
       "id": "math-yr7-rounding-estimation-re-q8",
       "stem": "Write $9.995$ correct to $2$ decimal places.",
       "choices": [
-        "$10.00$",
         "$9.99$",
         "$10.0$",
-        "$10$"
+        "$10$",
+        "$10.00$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "The third decimal digit is $5$, so rounding up causes a chain of carries; the answer must show two decimal places: $10.00$.",
       "difficulty": "hard"
     },
@@ -244,11 +244,11 @@
       "stem": "A minibus seats $8$ people. How many minibuses are needed for $23$ people?",
       "choices": [
         "$2$",
-        "$2.875$",
         "$3$",
+        "$2.875$",
         "$23$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "$23 \\div 8 = 2.875$, but $2$ buses would leave $7$ people behind, so round up to $3$ buses.",
       "difficulty": "medium"
     },
@@ -256,12 +256,12 @@
       "id": "math-yr7-rounding-estimation-re-q11",
       "stem": "A book costs £12. What is the greatest number of books you can buy with £50?",
       "choices": [
-        "$4$",
         "$5$",
         "$4.16$",
+        "$4$",
         "$6$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$50 \\div 12 = 4.16\\ldots$; $5$ books would cost £60, which is too much, so round down to $4$.",
       "difficulty": "medium"
     },
@@ -270,11 +270,11 @@
       "stem": "A rectangular floor is $4.2$ m by $3.8$ m. One tile covers $1$ m$^2$. How many tiles are needed?",
       "choices": [
         "$15$",
-        "$16$",
         "$15.96$",
-        "$20$"
+        "$20$",
+        "$16$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The area is $4.2 \\times 3.8 = 15.96$ m$^2$; $15$ tiles would leave a gap, so round up to $16$.",
       "difficulty": "hard"
     },
@@ -309,11 +309,11 @@
       "stem": "Zara estimates $78 \\times 62$ by rounding each number to the nearest $10$. Which statement is true?",
       "choices": [
         "The exact answer is exactly $4\\,800$.",
-        "The exact answer is about $4\\,800$.",
         "The estimate is larger than the exact answer.",
+        "The exact answer is about $4\\,800$.",
         "The exact answer is about $3\\,600$."
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Rounding gives $80 \\times 60 = 4\\,800$; the exact answer is $4\\,836$, which is about $4\\,800$.",
       "difficulty": "medium"
     }

@@ -139,12 +139,12 @@
       "id": "math-statistics-1-stat-q2",
       "stem": "A school has 150 boys and 100 girls. A stratified sample of 50 students is taken. How many girls should be in the sample?",
       "choices": [
-        "20",
         "25",
         "30",
-        "40"
+        "40",
+        "20"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "$\\dfrac{100}{150+100} = \\dfrac{100}{250} = 0.4$. The sample should contain $50 \\times 0.4 = 20$ girls.",
       "difficulty": "hard"
     },
@@ -152,12 +152,12 @@
       "id": "math-statistics-1-stat-q3",
       "stem": "Find the mean of $14, 18, 22, 26$.",
       "choices": [
-        "18",
         "20",
+        "18",
         "22",
         "24"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The sum is $14 + 18 + 22 + 26 = 80$. There are 4 values, so the mean is $80 \\div 4 = 20$.",
       "difficulty": "easy"
     },
@@ -179,11 +179,11 @@
       "stem": "For the data set $8, 11, 11, 15, 19, 11, 14$, what are the mode and the range?",
       "choices": [
         "Mode $= 11$, range $= 8$",
-        "Mode $= 11$, range $= 11$",
         "Mode $= 15$, range $= 11$",
+        "Mode $= 11$, range $= 11$",
         "Mode $= 11$, range $= 19$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The value 11 appears three times, so the mode is 11. The range is maximum − minimum $= 19 - 8 = 11$.",
       "difficulty": "medium"
     },
@@ -193,10 +193,10 @@
       "choices": [
         "$16$ minutes",
         "$17$ minutes",
-        "$18$ minutes",
-        "$19$ minutes"
+        "$19$ minutes",
+        "$18$ minutes"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Midpoints are 5, 15, 25 and 35. $\\sum f \\times m = 4(5) + 8(15) + 6(25) + 2(35) = 20 + 120 + 150 + 70 = 360$. Estimated mean $= 360 \\div 20 = 18$ minutes.",
       "difficulty": "hard"
     },
@@ -204,12 +204,12 @@
       "id": "math-statistics-1-stat-q7",
       "stem": "For the ordered data set $5, 8, 12, 15, 18, 21, 24, 28, 31, 35$, what is the interquartile range?",
       "choices": [
-        "$12$",
         "$16$",
+        "$12$",
         "$20$",
         "$23$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The lower half is $5, 8, 12, 15, 18$, so $Q_1 = 12$. The upper half is $21, 24, 28, 31, 35$, so $Q_3 = 28$. The interquartile range is $Q_3 - Q_1 = 28 - 12 = 16$.",
       "difficulty": "hard"
     },
@@ -230,12 +230,12 @@
       "id": "math-statistics-1-stat-q9",
       "stem": "A survey of 40 students recorded how they travel to school. The table shows 22 walk and 18 cycle. What is the probability that a randomly chosen student cycles?",
       "choices": [
-        "$\\dfrac{9}{20}$",
         "$\\dfrac{11}{20}$",
         "$\\dfrac{18}{22}$",
+        "$\\dfrac{9}{20}$",
         "$\\dfrac{8}{40}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$\\dfrac{18}{40}$ students cycle. Simplifying by dividing numerator and denominator by 2 gives $\\dfrac{9}{20}$.",
       "difficulty": "medium"
     },
@@ -245,10 +245,10 @@
       "choices": [
         "35",
         "45",
-        "52",
-        "60"
+        "60",
+        "52"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Expected frequency $= P(\\text{event}) \\times \\text{number of trials} = 0.35 \\times 150 = 52.5$, which rounds to about 52 sixes.",
       "difficulty": "medium",
       "calculator": true
@@ -257,12 +257,12 @@
       "id": "math-statistics-1-stat-q11",
       "stem": "The probability that a team wins a match is $0.65$. What is the probability that the team does not win?",
       "choices": [
-        "$0.25$",
         "$0.35$",
+        "$0.25$",
         "$0.45$",
         "$1.65$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Using the complement rule: $P(\\text{not win}) = 1 - P(\\text{win}) = 1 - 0.65 = 0.35$.",
       "difficulty": "easy"
     },
@@ -284,11 +284,11 @@
       "stem": "A bar chart shows monthly sales for two shops. The vertical axis starts at $4000$ instead of $0$. Shop X has sales of $4200$ and Shop Y has sales of $4500$. Why is this graph misleading?",
       "choices": [
         "The bars are different colours.",
-        "The vertical axis does not start at zero, so the difference looks larger than it is.",
         "The months are not labelled.",
+        "The vertical axis does not start at zero, so the difference looks larger than it is.",
         "The bars should be horizontal."
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Starting the vertical axis above zero exaggerates the difference between bar heights. Here the actual difference is only $300$, but the bars may appear several times taller.",
       "difficulty": "medium"
     },
@@ -297,11 +297,11 @@
       "stem": "A scatter graph shows the outside temperature and the number of ice creams sold at a café. The points slope upwards from left to right. What does this show?",
       "choices": [
         "There is no correlation.",
-        "There is a positive correlation.",
         "There is a negative correlation.",
-        "Temperature causes people to buy ice cream."
+        "Temperature causes people to buy ice cream.",
+        "There is a positive correlation."
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "An upward trend means that as temperature increases, ice cream sales tend to increase too. This is a positive correlation. It does not prove causation on its own.",
       "difficulty": "easy"
     },
@@ -309,12 +309,12 @@
       "id": "math-statistics-1-stat-q15",
       "stem": "Two shops sell the same type of phone. Over a month, Shop A has a mean daily profit of \\$420 and a range of \\$380. Shop B has a mean daily profit of \\$410 and a range of \\$60. Which statement is true?",
       "choices": [
-        "Shop A has a higher average profit and more consistent profits.",
         "Shop B has a lower average profit and more consistent profits.",
+        "Shop A has a higher average profit and more consistent profits.",
         "Shop A and Shop B have the same average profit.",
         "The range tells us the most common daily profit."
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Shop B's mean is lower (\\$410 < \\$420), but its range is much smaller (\\$60 < \\$380), so Shop B's daily profits are more consistent. The range measures spread, not the most common value.",
       "difficulty": "hard"
     }

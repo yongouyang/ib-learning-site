@@ -128,10 +128,10 @@
       "choices": [
         "Reflection",
         "Rotation",
-        "Translation",
-        "Enlargement"
+        "Enlargement",
+        "Translation"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "A translation moves every point of a shape by the same vector, so the shape keeps its size, shape, and orientation.",
       "difficulty": "easy",
       "variantOf": "transformation-identification"
@@ -140,12 +140,12 @@
       "id": "math-yr7-transformations-trans-q2",
       "stem": "Point $(4,5)$ is reflected in the $y$-axis. What are the new coordinates?",
       "choices": [
-        "$(-4,5)$",
         "$(4,-5)$",
+        "$(-4,5)$",
         "$(-4,-5)$",
         "$(5,4)$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Reflecting in the $y$-axis changes the sign of the $x$-coordinate: $(x,y) \\to (-x,y)$. So $(4,5) \\to (-4,5)$.",
       "difficulty": "medium",
       "variantOf": "reflection-in-axis"
@@ -154,12 +154,12 @@
       "id": "math-yr7-transformations-trans-q3",
       "stem": "Point $(2,1)$ is rotated $90^\\circ$ clockwise around $(0,0)$. What are the new coordinates?",
       "choices": [
-        "$(1,-2)$",
         "$(-1,2)$",
+        "$(1,-2)$",
         "$(-2,-1)$",
         "$(2,-1)$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The rule for $90^\\circ$ clockwise is $(x,y) \\to (y,-x)$. Applying it to $(2,1)$ gives $(1,-2)$.",
       "difficulty": "hard",
       "variantOf": "rotation-90-origin"
@@ -196,12 +196,12 @@
       "id": "math-yr7-transformations-trans-q6",
       "stem": "Point $(8,2)$ is enlarged by scale factor $\\dfrac{1}{2}$ about $(0,0)$. What is the image?",
       "choices": [
-        "$(16,4)$",
         "$(4,1)$",
+        "$(16,4)$",
         "$(8,1)$",
         "$(4,2)$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "A scale factor between $0$ and $1$ makes the image smaller. Multiply each coordinate by $\\dfrac{1}{2}$: $(8 \\times \\dfrac{1}{2}, 2 \\times \\dfrac{1}{2}) = (4,1)$.",
       "difficulty": "medium",
       "variantOf": "enlargement-about-origin"
@@ -408,10 +408,10 @@
       "choices": [
         "Reflection",
         "Rotation",
-        "Translation",
-        "Enlargement"
+        "Enlargement",
+        "Translation"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "The billboard is the same shape but a different size, so the sketch has been enlarged. The other three transformations keep the size unchanged.",
       "difficulty": "easy",
       "variantOf": "size-changing-transformation"
@@ -518,12 +518,12 @@
       "id": "math-yr7-transformations-trans-q29",
       "stem": "A triangle is rotated $90^\\circ$ about a point. How is the image related to the original?",
       "choices": [
-        "Similar but not congruent",
         "Congruent",
+        "Similar but not congruent",
         "Neither similar nor congruent",
         "Enlarged"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Rotation preserves every side length and angle, so the image is exactly the same shape and size — congruent to the original.",
       "difficulty": "easy",
       "variantOf": "congruent-image"

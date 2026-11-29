@@ -98,6 +98,23 @@ test('avoids completed written questions when the next mixed exam has the same c
   expect(secondIds.some((id) => id.startsWith('math-y7-custom-written-'))).toBe(true);
 });
 
+test('offers a mixed exam with new written questions for decimals', async ({ page }) => {
+  await page.goto('/custom-test');
+  await page.getByLabel('Year group or course').selectOption('7');
+  await page.getByRole('checkbox', { name: /^Decimals / }).check();
+  await page.getByLabel('Multiple-choice questions', { exact: true }).selectOption('5');
+  await expect(page.getByLabel('Question type')).toBeEnabled();
+  await page.getByLabel('Question type').selectOption('mixed');
+  await page.getByRole('button', { name: 'Start my test' }).click();
+
+  await completeQuiz(page);
+  await page.getByRole('button', { name: 'Continue to written section' }).click();
+  await expect(page.getByRole('heading', { name: /Written section/ })).toBeVisible();
+  await page.getByLabel('Your answer').fill('I aligned the decimal places and calculated the result.');
+  await page.getByRole('button', { name: /Submit & Review/ }).click();
+  await expect(page.getByText('Model answer')).toBeVisible();
+});
+
 test('Build a Test exits reset a mixed exam from the written section and results', async ({ page }) => {
   const startMixedExam = async () => {
     await page.getByRole('button', { name: 'Start my test' }).click();

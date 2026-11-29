@@ -153,11 +153,11 @@
       "stem": "Who unified China in 221 BCE and took the title of First Emperor?",
       "choices": [
         "Confucius",
-        "Qin Shi Huang",
         "Bi Sheng",
-        "Marco Polo"
+        "Marco Polo",
+        "Qin Shi Huang"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Qin Shi Huang, king of the state of Qin, defeated his rivals and proclaimed himself First Emperor in 221 BCE. Confucius was a philosopher, Bi Sheng invented movable type, and Marco Polo was a medieval European traveller.",
       "difficulty": "easy"
     },
@@ -193,10 +193,10 @@
       "choices": [
         "China was ruled by foreigners who brought gold",
         "China fought no wars during this period",
-        "The Great Wall was completed during these dynasties",
-        "Cities grew enormous, trade and the economy boomed, and culture, printing and technology flourished"
+        "Cities grew enormous, trade and the economy boomed, and culture, printing and technology flourished",
+        "The Great Wall was completed during these dynasties"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "The Tang capital Chang'an may have been the world's largest city; the Song saw paper money, a population over 100 million, booming maritime trade and great poetry and painting — a flourishing of prosperity and culture that historians call a golden age.",
       "difficulty": "medium"
     },
@@ -204,12 +204,12 @@
       "id": "hist-yr7-medieval-china-q7",
       "stem": "How did the civil service examinations change Chinese government?",
       "choices": [
-        "They allowed officials to be chosen for talent and learning rather than noble birth",
         "They abolished the position of emperor",
         "They tested soldiers' skill at archery",
-        "They were only open to foreign merchants"
+        "They were only open to foreign merchants",
+        "They allowed officials to be chosen for talent and learning rather than noble birth"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Examinations on the Confucian classics selected scholar-officials on merit, at least in theory opening government service to talented men from ordinary families and creating one of history's earliest professional civil services.",
       "difficulty": "medium"
     },
@@ -217,12 +217,12 @@
       "id": "hist-yr7-medieval-china-q8",
       "stem": "Which Chinese invention did Bi Sheng create around 1040?",
       "choices": [
+        "Movable-type printing",
         "Paper",
         "The magnetic compass",
-        "Movable-type printing",
         "Porcelain"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Bi Sheng invented movable type using fired clay characters around 1040 — about 400 years before Gutenberg's press in Europe. Paper came much earlier, under the Han dynasty.",
       "difficulty": "easy"
     },
@@ -257,11 +257,11 @@
       "stem": "A historian claims that Chinese inventions 'changed the whole world, not just China'. Which pairing of invention and consequence best supports this?",
       "choices": [
         "Compass → made the Great Wall easier to build",
-        "Printing → books and ideas spread widely; gunpowder → transformed warfare and ended the age of castles; compass → enabled ocean exploration",
         "Paper → used only inside China for imperial records",
-        "Porcelain → used to build ships"
+        "Porcelain → used to build ships",
+        "Printing → books and ideas spread widely; gunpowder → transformed warfare and ended the age of castles; compass → enabled ocean exploration"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Printing, gunpowder and the compass all spread beyond China with transformative effects: mass-produced books spread knowledge, gunpowder weapons reshaped war and politics, and the compass opened the oceans to navigation — evidence for global significance.",
       "difficulty": "hard"
     },
@@ -269,12 +269,12 @@
       "id": "hist-yr7-medieval-china-q12",
       "stem": "The Great Wall failed to stop the Mongols from conquering China in the thirteenth century. What does this suggest about the wall's significance?",
       "choices": [
-        "The wall had no purpose at all and was never defended",
         "Walls alone cannot guarantee security — the wall was also a symbol of power and a controller of trade, and determined enemies could bribe, bypass or outlast it",
+        "The wall had no purpose at all and was never defended",
         "The Mongols used gunpowder to destroy the entire wall",
         "The wall was built after the Mongol conquest"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Fortifications shape warfare but rarely decide it alone. The wall channelled trade, signalled imperial power and deterred small raids, yet determined invaders with patience or allies inside could defeat it — significance and effectiveness are not the same thing.",
       "difficulty": "hard"
     },
@@ -282,12 +282,12 @@
       "id": "hist-yr7-medieval-china-q13",
       "stem": "Which statement about the Terracotta Army is correct?",
       "choices": [
-        "It was built to guard the tomb of the First Emperor and was rediscovered by farmers in 1974",
         "It was an army of living soldiers painted to look like clay",
+        "It was built to guard the tomb of the First Emperor and was rediscovered by farmers in 1974",
         "It was built by the Ming dynasty to defend the Great Wall",
         "It has been known and studied continuously since 221 BCE"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The army of over 8,000 life-sized clay figures was buried near Xi'an to protect Qin Shi Huang in the afterlife, then forgotten for more than 2,000 years until farmers digging a well rediscovered it in 1974.",
       "difficulty": "easy"
     },
@@ -297,10 +297,10 @@
       "choices": [
         "Chinese peasants paid no taxes of any kind",
         "China had no emperors, so peasants ruled themselves",
-        "European peasants were all slaves with no land",
-        "China's long periods of peace, advanced farming (including fast-ripening rice), cheap printed books and exam system offered prosperity and opportunities Europe could not yet match"
+        "China's long periods of peace, advanced farming (including fast-ripening rice), cheap printed books and exam system offered prosperity and opportunities Europe could not yet match",
+        "European peasants were all slaves with no land"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "Song China combined relative peace, high-yield agriculture, a huge commercial economy and social mobility through examinations. Taxes certainly existed, but overall living standards in medieval China were among the highest in the world.",
       "difficulty": "hard"
     },
@@ -309,11 +309,11 @@
       "stem": "What does foot binding tell historians about women's position in elite Song society?",
       "choices": [
         "Women controlled the civil service examinations",
-        "Women's lives were restricted, and painful customs could become marks of status that families imposed on daughters",
         "Women were banned from living in cities",
-        "Women were the main traders on the Silk Road"
+        "Women were the main traders on the Silk Road",
+        "Women's lives were restricted, and painful customs could become marks of status that families imposed on daughters"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Foot binding — the tight binding of girls' feet to keep them small — spread among the elite from the Song era as a sign of status and marriageability. It shows how Confucian gender expectations confined women, and how customs can embody a society's values.",
       "difficulty": "hard"
     }

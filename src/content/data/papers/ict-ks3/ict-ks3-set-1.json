@@ -6,6 +6,7 @@
   "questions": [
     {
       "id": "ict-ks3-set-1-q1",
+      "topicId": "ict-yr7-python-basics",
       "stem": "(a) State what this Python line outputs: print(\"3\" + \"5\"). (b) Explain why the output is not 8.",
       "marks": 2,
       "markscheme": [
@@ -17,6 +18,7 @@
     },
     {
       "id": "ict-ks3-set-1-q2",
+      "topicId": "ict-yr7-web-html-css",
       "stem": "(a) Which HTML tag marks the main heading of a web page? (b) Where does the text inside the <title> tag appear?",
       "marks": 2,
       "markscheme": [
@@ -28,6 +30,7 @@
     },
     {
       "id": "ict-ks3-set-1-q3",
+      "topicId": "ict-yr9-understanding-ai",
       "stem": "(a) In machine learning, what is training data? (b) What makes a learning task 'supervised'?",
       "marks": 2,
       "markscheme": [
@@ -39,6 +42,7 @@
     },
     {
       "id": "ict-ks3-set-1-q4",
+      "topicId": "ict-yr7-spreadsheets",
       "stem": "In a spreadsheet, cell A1 contains 4 and cell B1 contains 6. (a) Calculate the value of the formula =A1+B1*2. (b) Calculate the value of =(A1+B1)*2. (c) Explain why the two formulas give different results.",
       "marks": 3,
       "markscheme": [
@@ -51,6 +55,7 @@
     },
     {
       "id": "ict-ks3-set-1-q5",
+      "topicId": "ict-yr8-python-next",
       "stem": "Trace this Python code and state exactly what it prints: total = 0, then a loop for i in range(2, 6): with the indented body total = total + i, then after the loop print(total).",
       "marks": 2,
       "markscheme": [
@@ -62,6 +67,7 @@
     },
     {
       "id": "ict-ks3-set-1-q6",
+      "topicId": "ict-yr7-scratch-stem",
       "stem": "A student designs an automatic greenhouse fan that switches on when the air gets too hot. Using the input-process-output model, describe each of the three stages of this system.",
       "marks": 3,
       "markscheme": [
@@ -74,6 +80,7 @@
     },
     {
       "id": "ict-ks3-set-1-q7",
+      "topicId": "ict-yr8-python-next",
       "stem": "Trace this Python code and state exactly what it prints: x = 1, then while x < 5: with the indented body print(x) and x = x + 2. Explain why the loop stops.",
       "marks": 3,
       "markscheme": [
@@ -86,6 +93,7 @@
     },
     {
       "id": "ict-ks3-set-1-q8",
+      "topicId": "ict-yr8-3d-design",
       "stem": "A student models a mug in 3D software, starting from a solid cylinder, and wants to 3D print the result. (a) Explain which Boolean operation hollows out the cylinder, and how. (b) Explain which Boolean operation attaches a separately modelled handle. (c) State why the finished model must be 'watertight' before printing.",
       "marks": 3,
       "markscheme": [

@@ -140,12 +140,12 @@
       "id": "math-yr7-decimals-dec-q2",
       "stem": "Which is larger: 0.4 or 0.39?",
       "choices": [
-        "0.4",
         "0.39",
+        "0.4",
         "Equal",
         "Cannot tell"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Write 0.4 as 0.40. Since 40 hundredths is greater than 39 hundredths, 0.4 > 0.39.",
       "difficulty": "easy",
       "variantOf": "compare-decimals"
@@ -393,12 +393,12 @@
       "id": "math-yr7-decimals-dec-q20",
       "stem": "Calculate 7.3 − 2.86.",
       "choices": [
-        "4.56",
         "4.44",
+        "4.56",
         "4.34",
         "5.44"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Write 7.3 as 7.30, then subtract with the decimal points aligned: 7.30 − 2.86 = 4.44.",
       "difficulty": "medium",
       "variantOf": "decimal-subtraction"
@@ -408,11 +408,11 @@
       "stem": "What is 0.472 × 100?",
       "choices": [
         "0.0472",
+        "47.2",
         "4.72",
-        "472",
-        "47.2"
+        "472"
       ],
-      "correctIndex": 3,
+      "correctIndex": 1,
       "explanation": "Multiplying by 100 moves every digit two place-value columns left, giving 0.472 × 100 = 47.2.",
       "difficulty": "easy",
       "variantOf": "multiply-power-ten"
@@ -464,11 +464,11 @@
       "stem": "Which decimal is equivalent to 11/25?",
       "choices": [
         "0.411",
-        "0.44",
         "0.25",
-        "0.114"
+        "0.114",
+        "0.44"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Multiply numerator and denominator by 4: 11/25 = 44/100 = 0.44.",
       "difficulty": "medium",
       "variantOf": "fraction-to-decimal"

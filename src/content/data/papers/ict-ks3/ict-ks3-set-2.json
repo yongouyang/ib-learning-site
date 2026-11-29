@@ -6,6 +6,7 @@
   "questions": [
     {
       "id": "ict-ks3-set-2-q1",
+      "topicId": "ict-yr7-scratch-stem",
       "stem": "(a) In Scratch, what is a sprite? (b) What does the block go to x: 0 y: 0 do?",
       "marks": 2,
       "markscheme": [
@@ -17,6 +18,7 @@
     },
     {
       "id": "ict-ks3-set-2-q2",
+      "topicId": "ict-yr9-video-production",
       "stem": "(a) In video production, what is a shot list? (b) What is the purpose of a wide (establishing) shot at the start of a scene?",
       "marks": 2,
       "markscheme": [
@@ -28,6 +30,7 @@
     },
     {
       "id": "ict-ks3-set-2-q3",
+      "topicId": "ict-yr7-image-editing",
       "stem": "For each case, name the best image file format and give one reason: (a) a photograph for a website, where small file size matters; (b) a club logo that needs a transparent background.",
       "marks": 2,
       "markscheme": [
@@ -39,6 +42,7 @@
     },
     {
       "id": "ict-ks3-set-2-q4",
+      "topicId": "ict-yr8-animation",
       "stem": "A stop-frame animation lasts 20 seconds and plays at 12 frames per second. (a) Calculate how many frames must be photographed. (b) Name the app feature that overlays a ghost of the previous frame on the live view, and explain how it helps the animator.",
       "marks": 3,
       "markscheme": [
@@ -51,6 +55,7 @@
     },
     {
       "id": "ict-ks3-set-2-q5",
+      "topicId": "ict-yr8-python-next",
       "stem": "A Python program contains scores = [12, 7, 19, 4]. (a) State the value of scores[2]. (b) State what happens when the program runs print(scores[4]), and why.",
       "marks": 2,
       "markscheme": [
@@ -62,6 +67,7 @@
     },
     {
       "id": "ict-ks3-set-2-q6",
+      "topicId": "ict-yr9-python-projects",
       "stem": "A quiz program saves high scores to a file. (a) Which file mode — \"r\", \"w\" or \"a\" — should be used to add a new score without erasing the old ones? (b) The program runs age = int(input(\"Age? \")) and a user types the word twelve. What error occurs? (c) Explain how try/except makes this input robust.",
       "marks": 3,
       "markscheme": [
@@ -74,6 +80,7 @@
     },
     {
       "id": "ict-ks3-set-2-q7",
+      "topicId": "ict-yr9-understanding-ai",
       "stem": "A company trains an AI hiring tool on ten years of its past recruitment decisions. The finished tool rejects CVs from one particular group far more often than others. (a) Explain the most likely cause. (b) Describe TWO things the company should do to fix the problem properly.",
       "marks": 3,
       "markscheme": [
@@ -86,6 +93,7 @@
     },
     {
       "id": "ict-ks3-set-2-q8",
+      "topicId": "ict-yr7-scratch-stem",
       "stem": "A Scratch script reads: when green flag clicked, set score to 0, then repeat 4 { change score by 2 }. (a) State the final value of score, showing how you traced it. (b) In another project, the block change score by 1 is attached immediately AFTER a forever loop instead of inside it. Explain why the score never changes.",
       "marks": 3,
       "markscheme": [

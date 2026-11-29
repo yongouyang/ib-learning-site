@@ -127,11 +127,11 @@
       "stem": "What must every spreadsheet formula begin with?",
       "choices": [
         "A plus sign (+)",
-        "An equals sign (=)",
         "A dollar sign",
+        "An equals sign (=)",
         "Speech marks (\")"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The equals sign tells the spreadsheet to calculate rather than display what you typed as text. Typing A1+B1 without it just shows the characters A1+B1.",
       "difficulty": "easy"
     },
@@ -141,10 +141,10 @@
       "choices": [
         "7D",
         "D:7",
-        "D7",
-        "7-D"
+        "7-D",
+        "D7"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Cell references are always written as the column letter followed by the row number, so column D and row 7 gives D7.",
       "difficulty": "easy"
     },
@@ -152,12 +152,12 @@
       "id": "ict-yr7-spreadsheets-q3",
       "stem": "Which function adds up all the numbers in the range A1:A15?",
       "choices": [
+        "SUM(A1:A15)",
         "TOTAL(A1:A15)",
         "ADD(A1:A15)",
-        "SUM(A1:A15)",
         "COUNT(A1:A15)"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "SUM is the built-in function for totalling a range. COUNT only counts how many cells contain numbers, and TOTAL and ADD are not spreadsheet functions.",
       "difficulty": "easy"
     },
@@ -179,11 +179,11 @@
       "stem": "Which chart type is usually best for showing how a value changes over time, such as temperature across a week?",
       "choices": [
         "Pie chart",
-        "Line chart",
         "Bar chart",
+        "Line chart",
         "Scatter graph"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Line charts join data points in time order, which emphasises the trend. Pie charts only show parts of a whole and bar charts compare separate categories.",
       "difficulty": "easy"
     },
@@ -192,11 +192,11 @@
       "stem": "Which formula correctly calculates the mean of the values in cells C1 to C5?",
       "choices": [
         "=C1+C2+C3+C4+C5/5",
-        "=AVERAGE(C1:C5)",
         "=MEAN(C1-C5)",
-        "=AVERAGE(C1+C5)"
+        "=AVERAGE(C1+C5)",
+        "=AVERAGE(C1:C5)"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "AVERAGE(C1:C5) sums the whole range and divides by the number of values. Option A divides only C5 by 5 because division happens before the additions.",
       "difficulty": "medium"
     },
@@ -204,12 +204,12 @@
       "id": "ict-yr7-spreadsheets-q7",
       "stem": "What does the formula =COUNTIF(B2:B30, \">50\") do?",
       "choices": [
-        "Adds up all values in B2:B30 that are greater than 50",
         "Counts how many cells in B2:B30 contain a value greater than 50",
+        "Adds up all values in B2:B30 that are greater than 50",
         "Counts all 29 cells in the range",
         "Highlights every value over 50 in red"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "COUNTIF counts matching cells — it never adds their values. The condition \">50\" must be in speech marks because it contains an operator.",
       "difficulty": "medium"
     },
@@ -230,12 +230,12 @@
       "id": "ict-yr7-spreadsheets-q9",
       "stem": "Cell D2 contains the formula =B2*＄C＄1. If it is copied down into D3, what does the formula in D3 become?",
       "choices": [
-        "=B3*＄C＄1",
         "=B3*C2",
         "=B2*＄C＄1",
+        "=B3*＄C＄1",
         "=＄B＄3*C1"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The relative reference B2 adjusts one row down to B3, but the dollar signs lock ＄C＄1 in place. This is exactly how you reuse one fixed input, like a tax rate, in many rows.",
       "difficulty": "hard"
     },
@@ -244,11 +244,11 @@
       "stem": "Why is it better to write =A1+B1 rather than typing the answer (for example =8) directly into the cell?",
       "choices": [
         "Formulas are displayed in a larger font",
-        "The result recalculates automatically whenever the values in A1 or B1 change",
         "Typed answers are always rounded incorrectly",
-        "Cell references use less memory than numbers"
+        "Cell references use less memory than numbers",
+        "The result recalculates automatically whenever the values in A1 or B1 change"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Referencing cells turns the sheet into a model: change an input and every dependent formula updates instantly. A typed answer is frozen and silently becomes wrong when data changes.",
       "difficulty": "medium"
     },
@@ -256,12 +256,12 @@
       "id": "ict-yr7-spreadsheets-q11",
       "stem": "In a budget model, total income is in cell B10 and the individual expenses are in cells C2 to C9. Which formula calculates the money left over?",
       "choices": [
-        "=SUM(B10:C9)",
         "=B10-SUM(C2:C9)",
+        "=SUM(B10:C9)",
         "=SUM(B10-C2:C9)",
         "=B10-COUNT(C2:C9)"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "You must total the expenses first with SUM(C2:C9), then subtract that total from the income in B10. SUM(B10:C9) would add the income to the expenses instead.",
       "difficulty": "hard"
     },
@@ -297,10 +297,10 @@
       "choices": [
         "When comparing twenty different categories",
         "When showing how a quantity changes over several months",
-        "When showing parts of a whole with only a few categories, such as how a class's votes split between three options",
-        "When showing the relationship between two measured variables"
+        "When showing the relationship between two measured variables",
+        "When showing parts of a whole with only a few categories, such as how a class's votes split between three options"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Pie charts show proportions that add up to 100% and stay readable only with a handful of slices. Trends over time need a line chart and relationships between variables need a scatter graph.",
       "difficulty": "medium"
     },
@@ -308,12 +308,12 @@
       "id": "ict-yr7-spreadsheets-q15",
       "stem": "A discount rate of 20% is stored in cell E1, and prices are listed in A2:A30. Which formula in B2 can be copied straight down to B30 to apply the discount to every price?",
       "choices": [
-        "=A2*E1",
         "=A2*(1-＄E＄1)",
+        "=A2*E1",
         "=＄A＄2*(1-E1)",
         "=A2*(1-E1)"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The price reference A2 must stay relative so it moves to A3, A4 … as the formula fills down, while the rate must be the absolute reference ＄E＄1 so every row uses the same discount cell. Option D fails because E1 drifts to E2, E3 when copied.",
       "difficulty": "hard"
     }

@@ -164,10 +164,10 @@
       "choices": [
         "$40\\text{ cm}^2$",
         "$13\\text{ cm}^2$",
-        "$20\\text{ cm}^2$",
-        "$26\\text{ cm}^2$"
+        "$26\\text{ cm}^2$",
+        "$20\\text{ cm}^2$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Area of a triangle $= \\dfrac{1}{2}bh = \\dfrac{1}{2} \\times 8 \\times 5 = 20\\text{ cm}^2$.",
       "difficulty": "medium"
     },
@@ -189,11 +189,11 @@
       "stem": "A triangle has an area of $24\\text{ cm}^2$ and a base of $8\\text{ cm}$. What is its perpendicular height?",
       "choices": [
         "$3\\text{ cm}$",
-        "$4\\text{ cm}$",
         "$6\\text{ cm}$",
+        "$4\\text{ cm}$",
         "$12\\text{ cm}$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Using $\\dfrac{1}{2} \\times 8 \\times h = 24$ gives $4h = 24$, so $h = 6\\text{ cm}$.",
       "difficulty": "hard"
     },
@@ -202,11 +202,11 @@
       "stem": "A square has a perimeter of $36\\text{ cm}$. What is the length of one side?",
       "choices": [
         "$6\\text{ cm}$",
-        "$9\\text{ cm}$",
         "$12\\text{ cm}$",
+        "$9\\text{ cm}$",
         "$18\\text{ cm}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "A square has four equal sides, so side length $= 36 \\div 4 = 9\\text{ cm}$.",
       "difficulty": "medium"
     },
@@ -216,10 +216,10 @@
       "choices": [
         "$\\text{cm}$",
         "$\\text{cm}^2$",
-        "$\\text{m}^2$",
-        "$\\text{m}$"
+        "$\\text{m}$",
+        "$\\text{m}^2$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Area is measured in square units. A classroom floor is large, so square metres are the best choice.",
       "difficulty": "easy"
     },
@@ -227,12 +227,12 @@
       "id": "math-yr7-area-perimeter-ap-q8",
       "stem": "An L-shaped compound figure is made from two rectangles: one $5\\text{ cm}$ by $4\\text{ cm}$ and another $3\\text{ cm}$ by $2\\text{ cm}$. What is the total area?",
       "choices": [
+        "$26\\text{ cm}^2$",
         "$14\\text{ cm}^2$",
         "$20\\text{ cm}^2$",
-        "$26\\text{ cm}^2$",
         "$30\\text{ cm}^2$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Area $= (5 \\times 4) + (3 \\times 2) = 20 + 6 = 26\\text{ cm}^2$. Add the areas of the simple parts.",
       "difficulty": "hard"
     },
@@ -267,11 +267,11 @@
       "stem": "What is the perimeter of a triangle with sides $7\\text{ cm}$, $10\\text{ cm}$ and $12\\text{ cm}$?",
       "choices": [
         "$19\\text{ cm}$",
-        "$29\\text{ cm}$",
         "$30\\text{ cm}$",
-        "$84\\text{ cm}$"
+        "$84\\text{ cm}$",
+        "$29\\text{ cm}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Perimeter $= 7 + 10 + 12 = 29\\text{ cm}$. Add every side once.",
       "difficulty": "easy"
     },
@@ -279,12 +279,12 @@
       "id": "math-yr7-area-perimeter-ap-q12",
       "stem": "A shape is made from a rectangle $8\\text{ cm}$ by $5\\text{ cm}$ with a triangle on top. The triangle has base $8\\text{ cm}$ and height $3\\text{ cm}$. What is the total area?",
       "choices": [
-        "$40\\text{ cm}^2$",
         "$52\\text{ cm}^2$",
+        "$40\\text{ cm}^2$",
         "$64\\text{ cm}^2$",
         "$44\\text{ cm}^2$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Rectangle area $= 8 \\times 5 = 40\\text{ cm}^2$. Triangle area $= \\dfrac{1}{2} \\times 8 \\times 3 = 12\\text{ cm}^2$. Total $= 40 + 12 = 52\\text{ cm}^2$.",
       "difficulty": "hard"
     },
@@ -293,11 +293,11 @@
       "stem": "How many $\\text{cm}^2$ are in $3\\text{ m}^2$?",
       "choices": [
         "$300\\text{ cm}^2$",
-        "$3\\,000\\text{ cm}^2$",
         "$30\\,000\\text{ cm}^2$",
+        "$3\\,000\\text{ cm}^2$",
         "$300\\,000\\text{ cm}^2$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "$1\\text{ m}^2 = 10\\,000\\text{ cm}^2$, so $3\\text{ m}^2 = 3 \\times 10\\,000 = 30\\,000\\text{ cm}^2$.",
       "difficulty": "hard"
     },
@@ -318,12 +318,12 @@
       "id": "math-yr7-area-perimeter-ap-q15",
       "stem": "A rectangular wall measures $6\\text{ m}$ by $4\\text{ m}$. Two identical doors, each $1.5\\text{ m}$ by $2\\text{ m}$, are not to be painted. What area must be painted?",
       "choices": [
-        "$18\\text{ m}^2$",
         "$20\\text{ m}^2$",
         "$21\\text{ m}^2$",
-        "$24\\text{ m}^2$"
+        "$24\\text{ m}^2$",
+        "$18\\text{ m}^2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Wall area $= 6 \\times 4 = 24\\text{ m}^2$. Two doors cover $2 \\times (1.5 \\times 2) = 6\\text{ m}^2$. Painted area $= 24 - 6 = 18\\text{ m}^2$.",
       "difficulty": "hard"
     }

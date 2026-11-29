@@ -126,6 +126,39 @@ describe("auditContent", () => {
     expect(rotated.issues.find((i) => i.type === "answer_position")).toBeUndefined();
   });
 
+  it("requires Year 7 banks to avoid sparse and near-majority answer positions", () => {
+    const questions = makeValidQuestions("math-yr7-audit", 12);
+    const positions = [0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3];
+    questions.forEach((question, index) => {
+      question.correctIndex = positions[index];
+    });
+    const topic = makeTopic({ id: "math-yr7-audit", subjectId: "math", questions });
+    const skewed = auditContent({ topics: [topic] });
+    expect(skewed.issues.find((i) => i.type === "answer_position")?.message).toContain("6/2/2/2");
+
+    questions.forEach((question, index) => {
+      question.correctIndex = index % 4;
+    });
+    const balanced = auditContent({ topics: [makeTopic({ id: "math-yr7-audit", subjectId: "math", questions })] });
+    expect(balanced.issues.find((i) => i.type === "answer_position")).toBeUndefined();
+  });
+
+  it("requires Year 7 same-skill variants to rotate answer positions", () => {
+    const questions = makeValidQuestions("math-yr7-groups", 12);
+    questions.forEach((question, index) => {
+      question.correctIndex = index % 4;
+    });
+    questions[0].variantOf = "shared-skill";
+    questions[4].variantOf = "shared-skill";
+    const topic = makeTopic({ id: "math-yr7-groups", subjectId: "math", questions });
+    const repeated = auditContent({ topics: [topic] });
+    expect(repeated.issues.find((i) => i.type === "answer_position")?.message).toContain("shared-skill");
+
+    questions[4].correctIndex = 1;
+    const rotated = auditContent({ topics: [makeTopic({ id: "math-yr7-groups", subjectId: "math", questions })] });
+    expect(rotated.issues.find((i) => i.type === "answer_position")).toBeUndefined();
+  });
+
   it("does not apply answer-position rotation to typed-answer banks", () => {
     const questions = makeValidQuestions("test-topic", 12).map((question) => ({
       ...question,

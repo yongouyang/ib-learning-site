@@ -127,11 +127,11 @@
       "stem": "\"Five more than a number $n$\" — write the expression.",
       "choices": [
         "$5n$",
-        "$n + 5$",
         "$n - 5$",
+        "$n + 5$",
         "$5 - n$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "\"More than\" means addition, so five more than $n$ is $n + 5$.",
       "difficulty": "easy"
     },
@@ -141,10 +141,10 @@
       "choices": [
         "14",
         "17",
-        "19",
-        "21"
+        "21",
+        "19"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Substitute $x = 4$: first multiply $3 \\times 4 = 12$, then add $7$ to get $19$.",
       "difficulty": "easy"
     },
@@ -152,12 +152,12 @@
       "id": "math-yr7-substitution-sub-q3",
       "stem": "If $a = 3$ and $b = 5$, what is $2a + 4b$?",
       "choices": [
-        "23",
         "26",
+        "23",
         "21",
         "30"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "$2a + 4b = 2(3) + 4(5) = 6 + 20 = 26$.",
       "difficulty": "medium"
     },
@@ -166,11 +166,11 @@
       "stem": "What is $y^2 + 3$ when $y = 4$?",
       "choices": [
         "11",
-        "16",
         "19",
+        "16",
         "64"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "$4^2 = 16$, then add $3$ to get $19$. The exponent applies only to $y$.",
       "difficulty": "medium"
     },
@@ -179,11 +179,11 @@
       "stem": "A taxi charges £3 plus £2 per mile. Which expression gives the cost of $m$ miles?",
       "choices": [
         "$3m + 2$",
-        "$2m + 3$",
         "$5m$",
+        "$2m + 3$",
         "$3 + 2 + m$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "£2 per mile is $2m$, and the fixed £3 fee is added, giving $2m + 3$.",
       "difficulty": "medium"
     },
@@ -191,12 +191,12 @@
       "id": "math-yr7-substitution-sub-q6",
       "stem": "Find the perimeter using $P = 2l + 2w$ when $l = 6\\text{ cm}$ and $w = 4\\text{ cm}$.",
       "choices": [
-        "$20\\text{ cm}$",
         "$24\\text{ cm}$",
         "$28\\text{ cm}$",
-        "$10\\text{ cm}$"
+        "$10\\text{ cm}$",
+        "$20\\text{ cm}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "$P = 2(6) + 2(4) = 12 + 8 = 20\\text{ cm}$.",
       "difficulty": "medium"
     },
@@ -204,12 +204,12 @@
       "id": "math-yr7-substitution-sub-q7",
       "stem": "Expand $5(x + 3)$.",
       "choices": [
+        "$5x + 15$",
         "$5x + 3$",
         "$5x + 8$",
-        "$5x + 15$",
         "$x + 15$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "$5 \\times x = 5x$ and $5 \\times 3 = 15$, so $5(x + 3) = 5x + 15$.",
       "difficulty": "easy"
     },
@@ -230,12 +230,12 @@
       "id": "math-yr7-substitution-sub-q9",
       "stem": "If $n = 10$, what is $2n^2$?",
       "choices": [
-        "200",
         "400",
         "40",
+        "200",
         "100"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$n^2 = 10^2 = 100$, then $2 \\times 100 = 200$. The exponent only applies to $n$.",
       "difficulty": "hard"
     },
@@ -243,12 +243,12 @@
       "id": "math-yr7-substitution-sub-q10",
       "stem": "A plumber charges £40 call-out plus £25 per hour. What is the cost for 3 hours?",
       "choices": [
-        "£115",
         "£75",
         "£95",
-        "£105"
+        "£105",
+        "£115"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Using $C = 25h + 40$ with $h = 3$ gives $25(3) + 40 = 75 + 40 = 115$, so the cost is £115.",
       "difficulty": "medium"
     },
@@ -256,12 +256,12 @@
       "id": "math-yr7-substitution-sub-q11",
       "stem": "A taxi charges £4 plus £3 per mile. How much does a 7-mile journey cost?",
       "choices": [
-        "£21",
         "£25",
+        "£21",
         "£28",
         "£31"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Cost is $3m + 4$. Substituting $m = 7$ gives $3(7) + 4 = 21 + 4 = 25$, so the cost is £25.",
       "difficulty": "medium"
     },
@@ -270,11 +270,11 @@
       "stem": "If $a = 4$ and $b = 2$, which expression gives the largest value?",
       "choices": [
         "$a + b$",
-        "$2a + b$",
         "$a^2 + b$",
+        "$2a + b$",
         "$a + b^2$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The values are $6$, $10$, $18$ and $8$ respectively, so $a^2 + b = 18$ is largest.",
       "difficulty": "hard"
     },
@@ -282,12 +282,12 @@
       "id": "math-yr7-substitution-sub-q13",
       "stem": "The area of a triangle is $A = \\dfrac{1}{2} \\times \\text{base} \\times \\text{height}$. Find the area when base $= 8\\text{ cm}$ and height $= 5\\text{ cm}$.",
       "choices": [
-        "$20\\text{ cm}^2$",
         "$40\\text{ cm}^2$",
         "$13\\text{ cm}^2$",
+        "$20\\text{ cm}^2$",
         "$26\\text{ cm}^2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$A = \\dfrac{1}{2} \\times 8 \\times 5 = 4 \\times 5 = 20\\text{ cm}^2$.",
       "difficulty": "medium"
     },
@@ -295,12 +295,12 @@
       "id": "math-yr7-substitution-sub-q14",
       "stem": "If $x = -3$, what is $2x - 5$?",
       "choices": [
-        "-11",
         "-1",
         "-6",
-        "1"
+        "1",
+        "-11"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Substitute with brackets: $2(-3) - 5 = -6 - 5 = -11$.",
       "difficulty": "hard"
     },
@@ -308,12 +308,12 @@
       "id": "math-yr7-substitution-sub-q15",
       "stem": "A phone plan costs £15 per month plus £0.10 per text. What is the total cost for 200 texts in one month?",
       "choices": [
-        "£15",
         "£35",
+        "£15",
         "£215",
         "£115"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Using $C = 15 + 0.1t$ with $t = 200$ gives $15 + 20 = 35$, so the cost is £35.",
       "difficulty": "medium"
     }

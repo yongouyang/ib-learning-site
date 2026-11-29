@@ -126,12 +126,12 @@
       "id": "math-yr7-algebraic-expressions-q1",
       "stem": "Simplify $3x + 7x$.",
       "choices": [
-        "$10x$",
         "$10x^2$",
         "$21x$",
-        "$21x^2$"
+        "$21x^2$",
+        "$10x$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "$3x$ and $7x$ are like terms. Add their coefficients: $3 + 7 = 10$, so the answer is $10x$. You do not add or multiply the powers.",
       "difficulty": "easy"
     },
@@ -139,12 +139,12 @@
       "id": "math-yr7-algebraic-expressions-q2",
       "stem": "Simplify $8a - 5a + 2a$.",
       "choices": [
-        "$1a$",
         "$5a$",
+        "$1a$",
         "$15a$",
         "$11a$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Combine the coefficients in order: $8 - 5 = 3$, then $3 + 2 = 5$. The result is $5a$.",
       "difficulty": "easy"
     },
@@ -179,11 +179,11 @@
       "stem": "Expand $2(x + 5)$.",
       "choices": [
         "$2x + 5$",
-        "$2x + 10$",
         "$x + 10$",
-        "$2x + 7$"
+        "$2x + 7$",
+        "$2x + 10$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Multiply both terms inside the bracket by $2$: $2 \\times x = 2x$ and $2 \\times 5 = 10$. The expanded form is $2x + 10$.",
       "difficulty": "easy"
     },
@@ -191,12 +191,12 @@
       "id": "math-yr7-algebraic-expressions-q6",
       "stem": "Expand $3(2x - 4)$.",
       "choices": [
+        "$6x - 12$",
         "$6x - 4$",
         "$5x - 12$",
-        "$6x - 12$",
         "$6x + 12$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "$3 \\times 2x = 6x$ and $3 \\times (-4) = -12$. So $3(2x - 4) = 6x - 12$.",
       "difficulty": "medium"
     },
@@ -205,11 +205,11 @@
       "stem": "Expand $-4(x + 3)$.",
       "choices": [
         "$-4x + 3$",
-        "$-4x + 12$",
         "$-4x - 12$",
+        "$-4x + 12$",
         "$4x - 12$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "$-4 \\times x = -4x$ and $-4 \\times 3 = -12$. The result is $-4x - 12$.",
       "difficulty": "medium"
     },
@@ -231,11 +231,11 @@
       "stem": "Simplify $5(2x + 1) - 3x$.",
       "choices": [
         "$7x + 1$",
-        "$7x + 5$",
         "$10x + 5$",
-        "$13x$"
+        "$13x$",
+        "$7x + 5$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "First expand $5(2x + 1) = 10x + 5$, then subtract $3x$: $10x + 5 - 3x = 7x + 5$.",
       "difficulty": "hard"
     },
@@ -243,12 +243,12 @@
       "id": "math-yr7-algebraic-expressions-q10",
       "stem": "Simplify $2(x + 4) + 3(x + 2)$.",
       "choices": [
-        "$5x + 6$",
         "$5x + 14$",
+        "$5x + 6$",
         "$6x + 8$",
         "$5x + 10$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Expand both brackets: $2x + 8 + 3x + 6$. Collect like terms: $2x + 3x = 5x$ and $8 + 6 = 14$, giving $5x + 14$.",
       "difficulty": "hard"
     },
@@ -256,12 +256,12 @@
       "id": "math-yr7-algebraic-expressions-q11",
       "stem": "Simplify $4(3x - 2) - 2(x - 5)$.",
       "choices": [
-        "$10x + 2$",
         "$10x - 2$",
+        "$10x + 2$",
         "$10x - 18$",
         "$6x + 2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Expand: $12x - 8 - 2x + 10$. Collect like terms: $12x - 2x = 10x$ and $-8 + 10 = 2$. The answer is $10x + 2$.",
       "difficulty": "hard"
     },
@@ -269,12 +269,12 @@
       "id": "math-yr7-algebraic-expressions-q12",
       "stem": "Which expression is equivalent to $x + x + x + x$?",
       "choices": [
-        "$4x$",
         "$x^4$",
         "$4x^4$",
+        "$4x$",
         "$4 + x$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Four lots of $x$ added together is the same as $4 \\times x$, which is written as $4x$. The exponent is not added.",
       "difficulty": "easy"
     },
@@ -308,12 +308,12 @@
       "id": "math-yr7-algebraic-expressions-q15",
       "stem": "Simplify $3x + 2y - x - y + 4x$.",
       "choices": [
-        "$6x + y$",
         "$7x + y$",
+        "$6x + y$",
         "$6x - y$",
         "$2x + 3y$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "$x$ terms: $3x - x + 4x = 6x$. $y$ terms: $2y - y = y$. The final answer is $6x + y$.",
       "difficulty": "medium"
     }

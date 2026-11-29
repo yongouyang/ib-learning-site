@@ -127,11 +127,11 @@
       "stem": "How many different digits does the binary system use?",
       "choices": [
         "1",
-        "2",
         "8",
+        "2",
         "10"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Binary is base 2, so it uses exactly two digits: $0$ and $1$. Base 10 is the system with ten digits.",
       "difficulty": "easy"
     },
@@ -140,11 +140,11 @@
       "stem": "What is a bit?",
       "choices": [
         "A group of eight binary digits",
-        "A single binary digit, $0$ or $1$",
         "The base-10 value of a binary number",
-        "The leftmost digit of any number"
+        "The leftmost digit of any number",
+        "A single binary digit, $0$ or $1$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "A bit is one binary digit (short for binary digit). Eight bits together make a byte, which is the first option.",
       "difficulty": "easy"
     },
@@ -152,12 +152,12 @@
       "id": "math-yr7-number-bases-q3",
       "stem": "Convert $1011_2$ to base 10.",
       "choices": [
-        "$9$",
         "$11$",
+        "$9$",
         "$13$",
         "$1011$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Place values $8, 4, 2, 1$ sit above $1, 0, 1, 1$, so $1011_2 = 8 + 0 + 2 + 1 = 11$.",
       "difficulty": "medium"
     },
@@ -166,11 +166,11 @@
       "stem": "Convert $11010_2$ to base 10.",
       "choices": [
         "$22$",
-        "$24$",
         "$26$",
+        "$24$",
         "$34$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The place values are $16, 8, 4, 2, 1$; the $1$s sit above $16$, $8$ and $2$, giving $16 + 8 + 2 = 26$.",
       "difficulty": "medium"
     },
@@ -178,12 +178,12 @@
       "id": "math-yr7-number-bases-q5",
       "stem": "Convert $25$ to binary.",
       "choices": [
-        "$11001_2$",
         "$10101_2$",
         "$11100_2$",
+        "$11001_2$",
         "$10011_2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$25 = 16 + 8 + 1$, so there are $1$s in the $16$, $8$ and $1$ places: $11001_2$. Checking: $11001_2 = 16 + 8 + 1 = 25$.",
       "difficulty": "medium"
     },
@@ -191,12 +191,12 @@
       "id": "math-yr7-number-bases-q6",
       "stem": "Convert $50$ to binary.",
       "choices": [
-        "$110010_2$",
         "$101010_2$",
         "$111010_2$",
-        "$110100_2$"
+        "$110100_2$",
+        "$110010_2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "$50 = 32 + 16 + 2$, giving $110010_2$. The distractors convert to $42$, $58$ and $52$ — check by adding the place values back.",
       "difficulty": "medium"
     },
@@ -204,12 +204,12 @@
       "id": "math-yr7-number-bases-q7",
       "stem": "In binary, the place values run $1, 2, 4, 8, 16, \\ldots$ from the right. What is the next place value after $16$?",
       "choices": [
+        "$32$",
         "$17$",
         "$20$",
-        "$32$",
         "$64$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Each binary place is double the one before it, so the place after $16$ is $2 \\times 16 = 32$.",
       "difficulty": "easy"
     },
@@ -244,11 +244,11 @@
       "stem": "In hexadecimal, what value does the digit $A$ represent?",
       "choices": [
         "$1$",
-        "$10$",
         "$11$",
-        "$16$"
+        "$16$",
+        "$10$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Hexadecimal continues past $9$ with letters: $A = 10$, $B = 11$, up to $F = 15$.",
       "difficulty": "easy"
     },
@@ -256,12 +256,12 @@
       "id": "math-yr7-number-bases-q11",
       "stem": "Convert $101101_2$ to base 10.",
       "choices": [
-        "$41$",
         "$45$",
+        "$41$",
         "$53$",
         "$37$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Six bits mean place values $32, 16, 8, 4, 2, 1$. The $1$s are above $32$, $8$, $4$ and $1$: $32 + 8 + 4 + 1 = 45$.",
       "difficulty": "hard"
     },
@@ -269,12 +269,12 @@
       "id": "math-yr7-number-bases-q12",
       "stem": "Convert $77$ to binary.",
       "choices": [
-        "$1001101_2$",
         "$1001011_2$",
+        "$1001101_2$",
         "$1011001_2$",
         "$1001110_2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "$77 = 64 + 8 + 4 + 1$, so the $64$, $8$, $4$ and $1$ places get a $1$: $1001101_2$. The other options convert to $75$, $89$ and $78$.",
       "difficulty": "hard"
     },
@@ -283,11 +283,11 @@
       "stem": "Which statement is always true about an odd number written in binary?",
       "choices": [
         "It ends in $0$",
-        "It ends in $1$",
         "It has an even number of digits",
+        "It ends in $1$",
         "It begins with $0$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Every binary place value except the units place is even, so a number is odd exactly when its units digit is $1$. For example, $13 = 1101_2$ ends in $1$.",
       "difficulty": "hard"
     },
@@ -296,11 +296,11 @@
       "stem": "The hexadecimal digit $B$ is written as which four-bit binary value?",
       "choices": [
         "$1010_2$",
-        "$1011_2$",
         "$1100_2$",
-        "$1110_2$"
+        "$1110_2$",
+        "$1011_2$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "$B = 11$, and one hex digit equals four bits: $11 = 8 + 2 + 1 = 1011_2$. Option A is $10$ (hex $A$) and $1100_2$ is $12$ (hex $C$).",
       "difficulty": "hard"
     },
@@ -308,17 +308,17 @@
       "id": "math-yr7-number-bases-q15",
       "stem": "Convert $1000000_2$ to base 10.",
       "choices": [
-        "$32$",
         "$64$",
+        "$32$",
         "$100$",
         "$128$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The single $1$ is in the seventh place from the right, worth $2^6 = 64$. Each extra zero on the right doubles the value: $1, 10_2 = 2, 100_2 = 4, \\ldots, 1000000_2 = 64$.",
       "difficulty": "medium"
     }
   ],
-  "templates":   [
+  "templates": [
     {
       "generator": "math-number-bases",
       "params": {

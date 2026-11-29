@@ -158,10 +158,10 @@
       "choices": [
         "Coal",
         "Natural gas",
-        "Wind",
-        "Uranium"
+        "Uranium",
+        "Wind"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Wind is renewable because moving air is naturally replenished. Coal, natural gas, and uranium are finite resources.",
       "difficulty": "easy",
       "variantOf": "resource-classification"
@@ -170,12 +170,12 @@
       "id": "phys-energy-resources-1-q2",
       "stem": "What is the main greenhouse gas released when fossil fuels are burned?",
       "choices": [
-        "Carbon dioxide",
         "Oxygen",
+        "Carbon dioxide",
         "Nitrogen",
         "Argon"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Burning fossil fuels releases carbon dioxide, the main greenhouse gas contributing to global warming.",
       "difficulty": "easy",
       "variantOf": "fossil-fuel-emissions"
@@ -198,12 +198,12 @@
       "id": "phys-energy-resources-1-q4",
       "stem": "What turns the turbine in a hydroelectric power station?",
       "choices": [
-        "Steam",
         "Moving water",
+        "Steam",
         "Wind",
         "Hot air"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "In hydroelectric power, flowing or falling water turns turbines connected to generators.",
       "difficulty": "easy",
       "variantOf": "turbine-driver"
@@ -213,11 +213,11 @@
       "stem": "Which energy resource relies on heat from beneath the Earth's surface?",
       "choices": [
         "Tidal",
-        "Solar",
         "Geothermal",
+        "Solar",
         "Biomass"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Geothermal power uses heat from underground rocks to produce steam or hot water for electricity generation.",
       "difficulty": "easy",
       "variantOf": "resource-classification"
@@ -436,12 +436,12 @@
       "id": "phys-energy-resources-1-q21",
       "stem": "A wind turbine takes in 500 MJ of kinetic energy from the wind and generates 150 MJ of electricity. What is its efficiency?",
       "choices": [
-        "30%",
         "70%",
         "15%",
+        "30%",
         "3%"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Efficiency = (150 ÷ 500) × 100% = 30%. The 70% option is the wasted share, 15% comes from dividing by 1000 instead of 500, and 3% is a decimal-place slip from 0.3.",
       "difficulty": "medium",
       "variantOf": "efficiency-calculation"
@@ -478,12 +478,12 @@
       "id": "phys-energy-resources-1-q24",
       "stem": "Which is a genuine environmental advantage of wind power over a coal-fired power station?",
       "choices": [
-        "Wind turbines are cheaper to build than a power station",
         "Wind power produces no carbon dioxide during operation and the fuel will never run out",
+        "Wind turbines are cheaper to build than a power station",
         "Wind farms can be built without using any land or materials",
         "Wind power is available at the same level all day, every day"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Wind generation releases no greenhouse gases and wind is naturally replenished. Wind farms still use land and materials, and wind is intermittent — it is not constant.",
       "difficulty": "medium",
       "variantOf": "renewable-advantage"
@@ -522,10 +522,10 @@
       "choices": [
         "Importing more of its natural gas from a single supplier",
         "Closing all of its renewable generation",
-        "Building fewer power stations to save money",
-        "Generating more electricity from its own resources, such as domestic wind and solar"
+        "Generating more electricity from its own resources, such as domestic wind and solar",
+        "Building fewer power stations to save money"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "Energy security means having reliable, affordable supplies without depending heavily on imports. Producing more electricity at home — including renewables — reduces that dependence.",
       "difficulty": "medium",
       "variantOf": "energy-security"

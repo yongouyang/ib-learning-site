@@ -165,11 +165,11 @@
       "stem": "How many different nets can fold into a cube?",
       "choices": [
         "$6$",
+        "$11$",
         "$8$",
-        "$10$",
-        "$11$"
+        "$10$"
       ],
-      "correctIndex": 3,
+      "correctIndex": 1,
       "explanation": "There are exactly 11 distinct arrangements of 6 squares that can be folded to form a cube.",
       "difficulty": "medium",
       "variantOf": "cube-net-facts"
@@ -305,11 +305,11 @@
       "stem": "How many rectangular faces does a triangular prism have?",
       "choices": [
         "$2$",
-        "$3$",
         "$4$",
-        "$5$"
+        "$5$",
+        "$3$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "A triangular prism has 2 triangular end faces and 3 rectangular side faces, one for each side of the triangle.",
       "difficulty": "medium",
       "variantOf": "solid-feature-count"

@@ -227,11 +227,11 @@
       "stem": "A solution has pH 6. Another has pH 4. How many times more acidic is pH 4?",
       "choices": [
         "2×",
-        "10×",
         "100×",
+        "10×",
         "1000×"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Each pH step = 10×. From pH 6 to pH 4 is 2 steps → 10 × 10 = 100× more acidic at pH 4.",
       "difficulty": "hard",
       "variantOf": "ph-log-scale"
@@ -324,12 +324,12 @@
       "id": "chem-acids-1-q13",
       "stem": "Antacid tablets often contain calcium carbonate (CaCO₃). How do they work?",
       "choices": [
-        "They kill bacteria in the stomach",
         "CaCO₃ neutralises excess HCl in the stomach: CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂",
+        "They kill bacteria in the stomach",
         "They absorb water in the stomach",
         "They increase acid production"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Antacids provide a mild base that neutralises stomach acid (HCl), raising pH and relieving the burning sensation of indigestion.",
       "difficulty": "medium",
       "variantOf": "everyday-neutralisation"
@@ -366,12 +366,12 @@
       "id": "chem-acids-1-q16",
       "stem": "A solution has a pH of 13. The solution is:",
       "choices": [
-        "A strong alkali",
         "A weak acid",
+        "A strong alkali",
         "Neutral",
         "A weak alkali"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "pH 13 is far above 7, so the solution is strongly alkaline. Compare: household bleach is around pH 12-13.",
       "difficulty": "easy",
       "variantOf": "ph-scale-meaning"
@@ -409,11 +409,11 @@
       "stem": "Dilute sulfuric acid is added to sodium carbonate. Which gas is given off?",
       "choices": [
         "Hydrogen",
-        "Oxygen",
         "Carbon dioxide — it turns limewater milky",
+        "Oxygen",
         "Sulfur dioxide"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Acid + carbonate → salt + water + carbon dioxide: H₂SO₄ + Na₂CO₃ → Na₂SO₄ + H₂O + CO₂↑. Hydrogen is only produced when an acid reacts with a metal.",
       "difficulty": "easy",
       "variantOf": "acid-carbonate-products"
@@ -507,11 +507,11 @@
       "stem": "A concentrated solution of ethanoic acid (weak) can have a lower pH than a very dilute solution of hydrochloric acid (strong). Why?",
       "choices": [
         "Weak acids contain more hydrogen atoms per molecule than strong acids",
-        "Strength is how fully an acid ionises, but pH depends on the total H⁺ concentration — a concentrated weak acid can supply more H⁺ than a very dilute strong acid",
         "Strong acids stop releasing H⁺ when they are diluted",
+        "Strength is how fully an acid ionises, but pH depends on the total H⁺ concentration — a concentrated weak acid can supply more H⁺ than a very dilute strong acid",
         "Diluting any acid always lowers its pH"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Strength and concentration are different ideas: HCl fully ionises (strong) but a very dilute sample contains few H⁺ ions per dm³; concentrated ethanoic acid ionises only partly, yet holds so many molecules that more H⁺ ends up in solution.",
       "difficulty": "hard",
       "variantOf": "strong-vs-weak-acids"
@@ -521,11 +521,11 @@
       "stem": "A recipe mixes baking soda (NaHCO₃) with buttermilk (which is acidic) instead of plain milk. The cake rises better because:",
       "choices": [
         "Buttermilk adds extra water so the batter spreads thinner",
-        "The acid in buttermilk reacts with NaHCO₃ to release extra CO₂ bubbles, which expand in the hot batter",
         "The acid stops the flour absorbing fat",
+        "The acid in buttermilk reacts with NaHCO₃ to release extra CO₂ bubbles, which expand in the hot batter",
         "NaHCO₃ only dissolves in acidic liquids"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Acid + hydrogencarbonate → salt + water + CO₂. The acidic buttermilk releases CO₂ from the NaHCO₃ before and during baking; the trapped gas bubbles expand on heating, so the cake rises more.",
       "difficulty": "hard",
       "variantOf": "hydrogencarbonate-co2"
@@ -536,7 +536,11 @@
       "generator": "chem-ph-ratio",
       "variantOf": "ph-log-scale",
       "params": {
-        "deltaPowers": [1, 2, 3],
+        "deltaPowers": [
+          1,
+          2,
+          3
+        ],
         "includeAlkaline": true
       }
     }

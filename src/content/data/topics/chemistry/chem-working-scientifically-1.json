@@ -168,12 +168,12 @@
       "id": "chem-working-scientifically-1-q4",
       "stem": "Which of these is a scientific prediction?",
       "choices": [
+        "If the temperature increases, the time for the reaction will decrease",
         "Chemical reactions happen when particles collide",
         "Thermometers should be read at eye level",
-        "If the temperature increases, the time for the reaction will decrease",
         "Rate of reaction is an interesting topic"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "A prediction states what you expect to happen to the dependent variable when the independent variable changes. \"Chemical reactions happen when particles collide\" is background science, not a prediction.",
       "difficulty": "hard",
       "variantOf": "identify-prediction"
@@ -184,10 +184,10 @@
       "choices": [
         "A list of the apparatus needed for an experiment",
         "The final statement of what the results showed",
-        "A guess that cannot be checked by an experiment",
-        "A testable idea, based on science, that explains how or why something happens"
+        "A testable idea, based on science, that explains how or why something happens",
+        "A guess that cannot be checked by an experiment"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "A hypothesis is an explanation grounded in scientific knowledge that can be tested experimentally — it is much more than an uncheckable guess.",
       "difficulty": "easy",
       "variantOf": "hypothesis-definition"
@@ -338,10 +338,10 @@
       "choices": [
         "The temperature of the water",
         "The time taken for the salt to dissolve",
-        "The volume of water used",
-        "The colour of the solution"
+        "The colour of the solution",
+        "The volume of water used"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Control variables are kept the same — here the volume of water (and the mass of salt). The temperature is the independent variable and the dissolving time is the dependent variable.",
       "difficulty": "medium",
       "variantOf": "identify-variables"
@@ -350,12 +350,12 @@
       "id": "chem-working-scientifically-1-q17",
       "stem": "In a fair test, a student keeps the volume of acid and the mass of magnesium the same in every repeat. Why is this done?",
       "choices": [
-        "So that any change in the results must be caused by the independent variable",
         "So that less equipment is needed",
         "So that the experiment can be finished sooner",
+        "So that any change in the results must be caused by the independent variable",
         "So that the results are easier to plot on a graph"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Keeping every other factor constant makes the test valid: only the independent variable can then be responsible for any change in the dependent variable.",
       "difficulty": "easy",
       "variantOf": "control-variables-purpose"
@@ -392,12 +392,12 @@
       "id": "chem-working-scientifically-1-q20",
       "stem": "Before writing a method, what should a student do FIRST when planning an investigation?",
       "choices": [
-        "Choose the colours for the graph of the results",
         "Decide what question the investigation will answer",
+        "Choose the colours for the graph of the results",
         "Calculate the mean of the repeat readings",
         "Write the evaluation of the method"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Every plan starts with the question to be answered — the variables, prediction, equipment and method all follow from it. Graphs, means and evaluations all come after the data has been collected.",
       "difficulty": "easy",
       "variantOf": "planning-first-step"
@@ -462,12 +462,12 @@
       "id": "chem-working-scientifically-1-q25",
       "stem": "Which set contains only categoric data?",
       "choices": [
-        "magnesium, zinc, iron",
         "$3$ g, $5$ g, $7$ g",
+        "magnesium, zinc, iron",
         "$15$ s, $25$ s, $35$ s",
         "$4$ drops, $8$ drops, $12$ drops"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Categoric data takes word values, such as the names of metals. Masses and times are continuous numbers, and a count of drops is discrete — numeric, but not categoric.",
       "difficulty": "hard",
       "variantOf": "categoric-data"

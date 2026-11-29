@@ -126,12 +126,12 @@
       "id": "math-yr7-equations-eq-q1",
       "stem": "Solve $x + 9 = 15$.",
       "choices": [
-        "$x = 6$",
         "$x = 24$",
         "$x = 5$",
-        "$x = -6$"
+        "$x = -6$",
+        "$x = 6$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Subtract 9 from both sides: $x = 15 - 9 = 6$. Check: $6 + 9 = 15$ ✓.",
       "difficulty": "easy",
       "variantOf": "solve-one-step-add-sub"
@@ -140,12 +140,12 @@
       "id": "math-yr7-equations-eq-q2",
       "stem": "Solve $y - 8 = 13$.",
       "choices": [
-        "$y = 5$",
         "$y = 21$",
+        "$y = 5$",
         "$y = -5$",
         "$y = 104$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Add 8 to both sides: $y = 13 + 8 = 21$. Check: $21 - 8 = 13$ ✓.",
       "difficulty": "easy",
       "variantOf": "solve-one-step-add-sub"
@@ -154,12 +154,12 @@
       "id": "math-yr7-equations-eq-q3",
       "stem": "Solve $6n = 42$.",
       "choices": [
-        "$n = 7$",
         "$n = 6$",
+        "$n = 7$",
         "$n = 8$",
         "$n = 36$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Divide both sides by 6: $n = 42 \\div 6 = 7$. Check: $6 \\times 7 = 42$ ✓.",
       "difficulty": "easy",
       "variantOf": "solve-one-step-mult-div"
@@ -183,11 +183,11 @@
       "stem": "Solve $2x + 7 = 19$.",
       "choices": [
         "$x = 13$",
-        "$x = 6$",
         "$x = 5$",
-        "$x = 9.5$"
+        "$x = 9.5$",
+        "$x = 6$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Subtract 7: $2x = 12$, then divide by 2: $x = 6$. Check: $2(6) + 7 = 19$ ✓.",
       "difficulty": "medium",
       "variantOf": "solve-two-step-equation"
@@ -196,12 +196,12 @@
       "id": "math-yr7-equations-eq-q6",
       "stem": "Solve $5y - 9 = 26$.",
       "choices": [
-        "$y = 3.4$",
         "$y = 7$",
+        "$y = 3.4$",
         "$y = 17$",
         "$y = 35$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Add 9: $5y = 35$, then divide by 5: $y = 7$. Check: $5(7) - 9 = 26$ ✓.",
       "difficulty": "medium",
       "variantOf": "solve-two-step-equation"
@@ -210,12 +210,12 @@
       "id": "math-yr7-equations-eq-q7",
       "stem": "Solve $\\dfrac{x}{3} + 4 = 9$.",
       "choices": [
-        "$x = 15$",
         "$x = 39$",
+        "$x = 15$",
         "$x = 9$",
         "$x = 1.67$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Subtract 4: $\\dfrac{x}{3} = 5$, then multiply by 3: $x = 15$. Check: $\\dfrac{15}{3} + 4 = 9$ ✓.",
       "difficulty": "medium",
       "variantOf": "solve-two-step-fraction"
@@ -225,11 +225,11 @@
       "stem": "Solve $18 = 4 + 2x$.",
       "choices": [
         "$x = 11$",
-        "$x = 7$",
         "$x = 9$",
+        "$x = 7$",
         "$x = 14$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Subtract 4: $14 = 2x$, then divide by 2: $x = 7$. Check: $4 + 2(7) = 18$ ✓.",
       "difficulty": "medium",
       "variantOf": "solve-two-step-equation"
@@ -240,10 +240,10 @@
       "choices": [
         "$x = 10$",
         "$x = 8$",
-        "$x = 6$",
-        "$x = 4$"
+        "$x = 4$",
+        "$x = 6$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Expand: $3x + 6 = 24$. Subtract 6: $3x = 18$, then divide by 3: $x = 6$. Check: $3(6 + 2) = 24$ ✓.",
       "difficulty": "hard",
       "variantOf": "solve-brackets"
@@ -267,11 +267,11 @@
       "stem": "I think of a number, multiply it by 5 and then subtract 3. The answer is 32. What is the number?",
       "choices": [
         "$5$",
-        "$6$",
         "$7$",
+        "$6$",
         "$8$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Let the number be $n$. Then $5n - 3 = 32$. Add 3: $5n = 35$, then divide by 5: $n = 7$. Check: $5(7) - 3 = 32$ ✓.",
       "difficulty": "medium",
       "variantOf": "word-problem-think-of-number"
@@ -280,12 +280,12 @@
       "id": "math-yr7-equations-eq-q12",
       "stem": "The perimeter of a rectangle is $34$ cm. Its length is $11$ cm. Find the width using $P = 2l + 2w$.",
       "choices": [
-        "$6$ cm",
         "$7$ cm",
         "$12$ cm",
+        "$6$ cm",
         "$23$ cm"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$34 = 2(11) + 2w$ → $34 = 22 + 2w$ → $12 = 2w$ → $w = 6$ cm. Check: $2(11) + 2(6) = 34$ ✓.",
       "difficulty": "hard",
       "variantOf": "word-problem-perimeter"
@@ -295,11 +295,11 @@
       "stem": "A cinema ticket costs ＄8 and a popcorn costs ＄$p$. Maya buys 3 tickets and 2 popcorns for ＄38. Which equation finds $p$?",
       "choices": [
         "$3p + 2(8) = 38$",
-        "$3(8) + 2p = 38$",
         "$8p + 3 = 38$",
-        "$3 + 2p = 38$"
+        "$3 + 2p = 38$",
+        "$3(8) + 2p = 38$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Three tickets cost $3 \\times 8$ and two popcorns cost $2p$, so $3(8) + 2p = 38$. Solving gives $24 + 2p = 38$ → $2p = 14$ → $p = 7$.",
       "difficulty": "medium",
       "variantOf": "form-equation-from-context"
@@ -322,12 +322,12 @@
       "id": "math-yr7-equations-eq-q15",
       "stem": "A taxi charges a ＄4 fixed fee plus ＄2 per kilometre. Jaden's fare costs ＄22. How many kilometres did he travel?",
       "choices": [
-        "$9$ km",
         "$11$ km",
+        "$9$ km",
         "$13$ km",
         "$18$ km"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Let $d$ be the distance in km. Then $4 + 2d = 22$. Subtract 4: $2d = 18$, then divide by 2: $d = 9$ km. Check: $4 + 2(9) = 22$ ✓.",
       "difficulty": "medium",
       "variantOf": "word-problem-linear-cost"
@@ -336,12 +336,12 @@
       "id": "math-yr7-equations-eq-q16",
       "stem": "Solve $m + 14 = 23$.",
       "choices": [
-        "$m = 9$",
         "$m = 37$",
         "$m = 8$",
+        "$m = 9$",
         "$m = -9$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Subtract 14 from both sides: $m = 23 - 14 = 9$. Check: $9 + 14 = 23$ ✓. ($m = 37$ comes from adding instead of subtracting.)",
       "difficulty": "easy",
       "variantOf": "solve-one-step-add-sub"
@@ -351,11 +351,11 @@
       "stem": "Solve $\\dfrac{t}{6} = 7$.",
       "choices": [
         "$t = 13$",
-        "$t = 42$",
         "$t = \\dfrac{7}{6}$",
-        "$t = 36$"
+        "$t = 36$",
+        "$t = 42$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Multiply both sides by 6: $t = 7 \\times 6 = 42$. Check: $\\dfrac{42}{6} = 7$ ✓. ($t = \\dfrac{7}{6}$ comes from dividing instead of multiplying.)",
       "difficulty": "easy",
       "variantOf": "solve-one-step-mult-div"
@@ -378,12 +378,12 @@
       "id": "math-yr7-equations-eq-q19",
       "stem": "Solve $4(x - 3) = 28$.",
       "choices": [
-        "$x = 10$",
         "$x = 4$",
+        "$x = 10$",
         "$x = 6.25$",
         "$x = 31$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Expand: $4x - 12 = 28$. Add 12: $4x = 40$, then divide by 4: $x = 10$. Check: $4(10 - 3) = 4 \\times 7 = 28$ ✓. ($x = 4$ comes from dividing by 4 but then subtracting 3 again.)",
       "difficulty": "hard",
       "variantOf": "solve-brackets"
@@ -392,12 +392,12 @@
       "id": "math-yr7-equations-eq-q20",
       "stem": "Solve $11 - 3x = 2$.",
       "choices": [
-        "$x = 3$",
         "$x = -3$",
         "$x = \\dfrac{13}{3}$",
+        "$x = 3$",
         "$x = -\\dfrac{13}{3}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Subtract 11: $-3x = -9$, then divide by $-3$: $x = 3$. Check: $11 - 3(3) = 11 - 9 = 2$ ✓. ($x = -3$ is the classic sign slip when dividing two negatives.)",
       "difficulty": "hard",
       "variantOf": "solve-negative-coefficient"
@@ -407,11 +407,11 @@
       "stem": "I think of a number, multiply it by 3 and then add 8. The answer is 29. What is the number?",
       "choices": [
         "$6$",
-        "$7$",
         "$8$",
-        "$21$"
+        "$21$",
+        "$7$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Let the number be $n$. Then $3n + 8 = 29$. Subtract 8: $3n = 21$, then divide by 3: $n = 7$. Check: $3(7) + 8 = 29$ ✓. ($n = 21$ comes from forgetting to divide by 3.)",
       "difficulty": "medium",
       "variantOf": "word-problem-think-of-number"
@@ -434,12 +434,12 @@
       "id": "math-yr7-equations-eq-q23",
       "stem": "A notebook costs ＄3 and a pen costs ＄$p$. Lila buys 4 pens and 1 notebook for ＄15. Which equation finds $p$?",
       "choices": [
-        "$4p + 3 = 15$",
         "$3p + 4 = 15$",
+        "$4p + 3 = 15$",
         "$4(p + 3) = 15$",
         "$p + 4(3) = 15$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Four pens cost $4p$ and one notebook costs ＄3, so $4p + 3 = 15$. Solving gives $4p = 12$ → $p = 3$. ($3p + 4 = 15$ swaps the price and the quantity.)",
       "difficulty": "medium",
       "variantOf": "form-equation-from-context"
@@ -448,12 +448,12 @@
       "id": "math-yr7-equations-eq-q24",
       "stem": "The equation $bx = 28$ has solution $x = 4$. What is the value of $b$?",
       "choices": [
-        "$7$",
         "$24$",
         "$32$",
+        "$7$",
         "$112$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Substitute $x = 4$: $b \\times 4 = 28$. Divide by 4: $b = 7$. Check: $7 \\times 4 = 28$ ✓. ($b = 112$ comes from multiplying $28 \\times 4$ instead of dividing.)",
       "difficulty": "medium",
       "variantOf": "find-coefficient-from-solution"
@@ -462,12 +462,12 @@
       "id": "math-yr7-equations-eq-q25",
       "stem": "A gym charges a ＄10 joining fee plus ＄5 per class. Priya pays ＄45 in total. How many classes did she attend?",
       "choices": [
-        "$7$",
         "$9$",
         "$11$",
-        "$35$"
+        "$35$",
+        "$7$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Let $c$ be the number of classes. Then $10 + 5c = 45$. Subtract 10: $5c = 35$, then divide by 5: $c = 7$. Check: $10 + 5(7) = 45$ ✓. ($c = 9$ comes from dividing $45$ by $5$ without removing the joining fee first.)",
       "difficulty": "medium",
       "variantOf": "word-problem-linear-cost"
@@ -490,12 +490,12 @@
       "id": "math-yr7-equations-eq-q27",
       "stem": "A student claims that $x = 3$ is the solution of $4x - 5 = 9$. Which check is correct?",
       "choices": [
-        "$4(3) - 5 = 7 \\neq 9$, so $x = 3$ is not a solution",
         "$4(3) - 5 = 7$, so $x = 3$ is a solution",
+        "$4(3) - 5 = 7 \\neq 9$, so $x = 3$ is not a solution",
         "$4(9) - 5 = 31$, so $x = 9$ is the correct value",
         "$3 - 5 = -2 \\neq 9$, so $x = 3$ is not a solution"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Substitute $x = 3$ into the left-hand side: $4(3) - 5 = 12 - 5 = 7$, which is not $9$, so $x = 3$ is not a solution. (The actual solution is $x = 3.5$, since $4(3.5) - 5 = 9$.)",
       "difficulty": "easy",
       "variantOf": "check-solution-by-substitution"
@@ -506,9 +506,31 @@
       "generator": "math-linear-equation",
       "variantOf": "solve-two-step-equation",
       "params": {
-        "a": [2, 3, 4, 5, 6],
-        "b": [1, 2, 3, 5, 7, 9],
-        "x": [2, 3, 4, 5, 6, 7, 8, 9]
+        "a": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "b": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9
+        ],
+        "x": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
       }
     }
   ]

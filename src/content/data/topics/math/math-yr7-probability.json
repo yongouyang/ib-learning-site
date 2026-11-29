@@ -126,12 +126,12 @@
       "id": "math-yr7-probability-prob-q1",
       "stem": "Which value represents an impossible event?",
       "choices": [
-        "0",
         "0.5",
         "1",
-        "0.1"
+        "0.1",
+        "0"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "A probability of 0 means the event can never happen. A probability of 1 means it is certain.",
       "difficulty": "easy"
     },
@@ -139,12 +139,12 @@
       "id": "math-yr7-probability-prob-q2",
       "stem": "A bag contains 3 red and 7 blue marbles. What is $P(\\text{red})$?",
       "choices": [
-        "$\\dfrac{3}{7}$",
         "$\\dfrac{3}{10}$",
+        "$\\dfrac{3}{7}$",
         "$\\dfrac{7}{10}$",
         "$\\dfrac{10}{3}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "There are 3 red marbles out of 10 marbles in total, so $P(\\text{red})=\\dfrac{3}{10}$.",
       "difficulty": "easy"
     },
@@ -178,12 +178,12 @@
       "id": "math-yr7-probability-prob-q5",
       "stem": "A letter is chosen at random from the word MATH. What is $P(\\text{M})$?",
       "choices": [
-        "$\\dfrac{1}{4}$",
         "$\\dfrac{1}{3}$",
         "$\\dfrac{1}{2}$",
-        "$\\dfrac{1}{5}$"
+        "$\\dfrac{1}{5}$",
+        "$\\dfrac{1}{4}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "There are 4 letters in MATH and one M, so the probability is $\\dfrac{1}{4}$.",
       "difficulty": "easy"
     },
@@ -191,12 +191,12 @@
       "id": "math-yr7-probability-prob-q6",
       "stem": "Two fair coins are flipped. How many possible outcomes are in the sample space?",
       "choices": [
+        "4",
         "2",
         "3",
-        "4",
         "8"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The sample space is HH, HT, TH, TT, which gives 4 equally likely outcomes.",
       "difficulty": "medium"
     },
@@ -205,11 +205,11 @@
       "stem": "Two fair coins are flipped. What is $P(\\text{at least one tail})$?",
       "choices": [
         "$\\dfrac{1}{4}$",
-        "$\\dfrac{1}{2}$",
         "$\\dfrac{3}{4}$",
+        "$\\dfrac{1}{2}$",
         "1"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "HT, TH and TT all contain at least one tail. That is 3 out of 4 outcomes, so $P=\\dfrac{3}{4}$.",
       "difficulty": "hard"
     },
@@ -218,11 +218,11 @@
       "stem": "A spinner has four equal sections: red, blue, green and yellow. What is $P(\\text{red or yellow})$?",
       "choices": [
         "$\\dfrac{1}{4}$",
-        "$\\dfrac{1}{2}$",
         "$\\dfrac{3}{4}$",
+        "$\\dfrac{1}{2}$",
         "1"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Two of the four equal sections are red or yellow, so $P=\\dfrac{2}{4}=\\dfrac{1}{2}$.",
       "difficulty": "medium"
     },
@@ -232,10 +232,10 @@
       "choices": [
         "0.75",
         "$\\dfrac{1}{2}$",
-        "1.2",
-        "0"
+        "0",
+        "1.2"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Probabilities must be between 0 and 1 inclusive. 1.2 is greater than 1, so it cannot be a probability.",
       "difficulty": "easy"
     },
@@ -270,11 +270,11 @@
       "stem": "A class has 12 girls and 18 boys. One student is chosen at random. What is $P(\\text{girl})$?",
       "choices": [
         "$\\dfrac{12}{18}$",
-        "$\\dfrac{2}{5}$",
         "$\\dfrac{3}{5}$",
+        "$\\dfrac{2}{5}$",
         "$\\dfrac{1}{2}$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "There are 30 students in total. $P(\\text{girl})=\\dfrac{12}{30}=\\dfrac{2}{5}$.",
       "difficulty": "medium"
     },
@@ -282,12 +282,12 @@
       "id": "math-yr7-probability-prob-q13",
       "stem": "A spinner is divided into 5 equal sections: red, red, blue, green and yellow. What is $P(\\text{red})$?",
       "choices": [
-        "$\\dfrac{2}{5}$",
         "$\\dfrac{1}{5}$",
         "$\\dfrac{1}{4}$",
-        "$\\dfrac{3}{5}$"
+        "$\\dfrac{3}{5}$",
+        "$\\dfrac{2}{5}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "There are 5 equal sections and 2 are red, so $P(\\text{red})=\\dfrac{2}{5}$.",
       "difficulty": "easy"
     },
@@ -295,12 +295,12 @@
       "id": "math-yr7-probability-prob-q14",
       "stem": "A fair six-sided die is rolled 120 times. How many sixes would you expect?",
       "choices": [
-        "10",
         "20",
+        "10",
         "30",
         "40"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The theoretical probability of a six is $\\dfrac{1}{6}$. Expected number $=120\\times\\dfrac{1}{6}=20$.",
       "difficulty": "medium"
     },
@@ -308,12 +308,12 @@
       "id": "math-yr7-probability-prob-q15",
       "stem": "Tom has a bag of 20 sweets: 8 strawberry, 7 lemon and 5 orange. He picks one sweet at random. What is $P(\\text{not orange})$?",
       "choices": [
-        "$\\dfrac{3}{4}$",
         "$\\dfrac{5}{20}$",
+        "$\\dfrac{3}{4}$",
         "$\\dfrac{11}{20}$",
         "$\\dfrac{7}{20}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "There are 5 orange sweets, so 15 are not orange. $P(\\text{not orange})=\\dfrac{15}{20}=\\dfrac{3}{4}$.",
       "difficulty": "hard"
     }

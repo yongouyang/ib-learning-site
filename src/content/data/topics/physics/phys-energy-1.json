@@ -169,12 +169,12 @@
       "id": "phys-energy-1-q2",
       "stem": "Lamp: 100 J in, 20 J light out. Efficiency?",
       "choices": [
-        "80%",
         "20%",
+        "80%",
         "5%",
         "120%"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "20/100 × 100 = 20%. 80 J is wasted as heat.",
       "difficulty": "medium",
       "variantOf": "energy-accounting"
@@ -183,12 +183,12 @@
       "id": "phys-energy-1-q3",
       "stem": "Falling ball: energy transformation?",
       "choices": [
+        "GPE → KE (lost height = gained speed)",
         "KE → GPE",
         "Chemical → KE",
-        "GPE → KE (lost height = gained speed)",
         "Thermal → KE"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Gravitational potential → kinetic as height decreases and speed increases.",
       "difficulty": "easy",
       "variantOf": "energy-transformation"
@@ -211,12 +211,12 @@
       "id": "phys-energy-1-q5",
       "stem": "10 kg box lifted 3 m. GPE? (g=10)",
       "choices": [
+        "300 J",
         "30 J",
         "130 J",
-        "300 J",
         "1000 J"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "GPE = mgh = 10×10×3 = 300 J.",
       "difficulty": "medium",
       "variantOf": "energy-store-calculation"
@@ -254,11 +254,11 @@
       "stem": "Why does a metal spoon feel colder than a wooden one at same temperature?",
       "choices": [
         "Metal is at lower temperature",
-        "Metal conducts heat away from your hand faster (better conductor)",
         "Wood generates heat",
+        "Metal conducts heat away from your hand faster (better conductor)",
         "Metal has lower specific heat capacity"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Both are at room temp. Metal's high thermal conductivity rapidly transfers heat from your warm hand → feels cold.",
       "difficulty": "medium",
       "variantOf": "conduction-explanation"
@@ -269,10 +269,10 @@
       "choices": [
         "Shiny white",
         "Shiny silver",
-        "Dark and matt (absorbs most; also best emitter)",
-        "Transparent"
+        "Transparent",
+        "Dark and matt (absorbs most; also best emitter)"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Dark, matt surfaces absorb well AND emit well. Shiny, light surfaces reflect radiation.",
       "difficulty": "easy",
       "variantOf": "thermal-transfer-recall"
@@ -281,12 +281,12 @@
       "id": "phys-energy-1-q10",
       "stem": "Advantage of renewable over non-renewable?",
       "choices": [
-        "Always cheaper",
         "Will not run out — replenished naturally",
+        "Always cheaper",
         "Always more powerful",
         "Requires no technology"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Renewables are replenished. Non-renewables (fossil fuels, nuclear) are finite.",
       "difficulty": "easy",
       "variantOf": "renewable-vs-nonrenewable"
@@ -310,11 +310,11 @@
       "stem": "Sankey diagram: input 800 J, useful 200 J. Width of wasted arrow?",
       "choices": [
         "200 J equivalent",
-        "600 J equivalent (800−200)",
         "800 J equivalent",
+        "600 J equivalent (800−200)",
         "Cannot determine"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Input = useful + wasted. 800 = 200 + wasted → wasted = 600 J.",
       "difficulty": "medium",
       "variantOf": "energy-accounting"
@@ -324,11 +324,11 @@
       "stem": "A 2 kg mass moving at 6 m/s. Speed doubles to 12 m/s. KE increases by:",
       "choices": [
         "×2",
-        "×4 — KE ∝ v². 6²=36; 12²=144. 144/36=4.",
         "×6",
-        "×8"
+        "×8",
+        "×4 — KE ∝ v². 6²=36; 12²=144. 144/36=4."
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "KE = ½mv². When v doubles, KE quadruples (2²=4). This is why high-speed crashes are so destructive.",
       "difficulty": "hard",
       "variantOf": "ke-speed-scaling"
@@ -337,12 +337,12 @@
       "id": "phys-energy-1-q14",
       "stem": "Why is water used as a coolant in car engines?",
       "choices": [
-        "Water is cheap",
         "Water has a high specific heat capacity — absorbs lots of heat with small temperature rise",
+        "Water is cheap",
         "Water boils at 100°C",
         "Water is a good electrical conductor"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "High c means water can absorb large amounts of waste heat from the engine without its temperature rising dangerously.",
       "difficulty": "medium",
       "variantOf": "shc-explanation"
@@ -352,11 +352,11 @@
       "stem": "Which is NOT a way to reduce heat loss from a house?",
       "choices": [
         "Loft insulation (traps air)",
-        "Double glazing (air gap)",
         "Opening all windows — increases convection heat loss",
+        "Double glazing (air gap)",
         "Cavity wall insulation"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Opening windows increases heat loss by convection (warm air escapes). All other options reduce heat transfer.",
       "difficulty": "easy",
       "variantOf": "insulation-methods"
@@ -365,12 +365,12 @@
       "id": "phys-energy-1-q16",
       "stem": "A stretched rubber band is released and flies across the room. Main energy transfer?",
       "choices": [
-        "Elastic potential → kinetic",
         "Kinetic → gravitational potential",
         "Chemical → thermal",
+        "Elastic potential → kinetic",
         "Thermal → kinetic"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The stretched band stores elastic potential energy, which is transferred to kinetic energy of motion when released.",
       "difficulty": "easy",
       "variantOf": "energy-transformation"
@@ -380,11 +380,11 @@
       "stem": "A swinging pendulum gradually slows and stops. What happened to its energy?",
       "choices": [
         "It was destroyed by friction",
-        "It was transferred to the surroundings as thermal energy (dissipated)",
         "It turned back into force",
-        "It is stored permanently in the string"
+        "It is stored permanently in the string",
+        "It was transferred to the surroundings as thermal energy (dissipated)"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Energy is never destroyed; air resistance and friction dissipate it as thermal energy to the surroundings.",
       "difficulty": "easy",
       "variantOf": "conservation-law"
@@ -394,11 +394,11 @@
       "stem": "Which of these is a NON-renewable energy resource?",
       "choices": [
         "Wind",
-        "Solar",
         "Natural gas — a finite fossil fuel",
+        "Solar",
         "Hydroelectric"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Natural gas is a fossil fuel that will run out; wind, solar and hydro are replenished on a human timescale.",
       "difficulty": "easy",
       "variantOf": "renewable-vs-nonrenewable"
@@ -407,12 +407,12 @@
       "id": "phys-energy-1-q19",
       "stem": "Which change reduces heat loss from a house?",
       "choices": [
-        "Fitting thicker loft insulation — traps air, a poor conductor",
         "Opening windows on cold days",
         "Replacing thick curtains with thin ones",
+        "Fitting thicker loft insulation — traps air, a poor conductor",
         "Removing draught excluders from doors"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Trapped air is a poor conductor, so loft insulation slows conduction of heat through the roof. The other options all increase heat loss.",
       "difficulty": "easy",
       "variantOf": "insulation-methods"
@@ -435,12 +435,12 @@
       "id": "phys-energy-1-q21",
       "stem": "Why do coastal regions usually have milder climates than inland regions?",
       "choices": [
-        "Sea water has a high specific heat capacity — it heats up and cools down slowly",
         "The sea reflects all incoming sunlight",
         "Land cannot store any thermal energy",
-        "Waves generate heat at the coast"
+        "Waves generate heat at the coast",
+        "Sea water has a high specific heat capacity — it heats up and cools down slowly"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Water's high c means the sea absorbs and releases large amounts of energy with only small temperature changes, moderating coastal temperatures.",
       "difficulty": "medium",
       "variantOf": "shc-explanation"
@@ -449,12 +449,12 @@
       "id": "phys-energy-1-q22",
       "stem": "Crane lifts a 300 N crate 4 m in 6 s. Power?",
       "choices": [
-        "200 W",
         "50 W",
         "1200 W",
-        "7200 W"
+        "7200 W",
+        "200 W"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "W = Fd = 300×4 = 1200 J. P = W/t = 1200/6 = 200 W. (50 W forgets the distance; 1200 W forgets the time.)",
       "difficulty": "hard",
       "variantOf": "power-calculation"
@@ -463,12 +463,12 @@
       "id": "phys-energy-1-q23",
       "stem": "2 kg water heated from 25°C to 45°C. Energy? (c=4200)",
       "choices": [
-        "168,000 J",
         "84,000 J",
         "42,000 J",
-        "336,000 J"
+        "336,000 J",
+        "168,000 J"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Δθ = 45−25 = 20°C. ΔE = mcΔθ = 2×4200×20 = 168,000 J.",
       "difficulty": "hard",
       "variantOf": "specific-heat-calculation"
@@ -478,11 +478,11 @@
       "stem": "A car triples its speed from 10 m/s to 30 m/s. Its kinetic energy increases by:",
       "choices": [
         "×3",
-        "×9 — KE ∝ v². 10²=100; 30²=900. 900/100=9.",
         "×6",
+        "×9 — KE ∝ v². 10²=100; 30²=900. 900/100=9.",
         "×27"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "KE = ½mv². Tripling v multiplies KE by 3² = 9 — a key reason high-speed collisions are far more destructive.",
       "difficulty": "hard",
       "variantOf": "ke-speed-scaling"

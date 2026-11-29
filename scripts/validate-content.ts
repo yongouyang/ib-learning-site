@@ -209,6 +209,22 @@ export function checkCustomTestBank(
   });
 }
 
+export function checkPaperTopicIds(
+  paper: { courseId: string; questions: { id: string; topicId?: string }[] },
+  knownTopicIds: ReadonlySet<string>,
+): string[] {
+  const required = paper.courseId.includes('ks3') || /^math-y[789]$/.test(paper.courseId);
+  return paper.questions.flatMap((question) => {
+    if (!question.topicId) {
+      return required ? [`${question.id}: topicId is required for a KS3 paper question`] : [];
+    }
+    if (!knownTopicIds.has(question.topicId)) {
+      return [`${question.id}: unknown topicId "${question.topicId}"`];
+    }
+    return [];
+  });
+}
+
 export function checkControlChars(value: unknown, pathStr = '', hits: string[] = []): string[] {
   if (typeof value === 'string') {
     for (let i = 0; i < value.length; i++) {
@@ -331,9 +347,22 @@ function validateTopics() {
   }
 }
 
+function loadKnownTopicIds(): Set<string> {
+  const knownTopicIds = new Set<string>();
+  for (const subjectDir of fs.readdirSync(TOPICS_DIR)) {
+    const subjectPath = path.join(TOPICS_DIR, subjectDir);
+    for (const file of fs.readdirSync(subjectPath).filter((name) => name.endsWith('.json') && name !== ORDER_FILE)) {
+      const topic = topicSchema.parse(JSON.parse(fs.readFileSync(path.join(subjectPath, file), 'utf8')));
+      knownTopicIds.add(topic.id);
+    }
+  }
+  return knownTopicIds;
+}
+
 // Phase 4: free-response practice sets in data/papers/<courseId>/<set-id>.json.
 function validatePapers() {
   if (!fs.existsSync(PAPERS_DIR)) return;
+  const knownTopicIds = loadKnownTopicIds();
 
   const courseDirs = fs.readdirSync(PAPERS_DIR).filter((name) => {
     const full = path.join(PAPERS_DIR, name);
@@ -395,6 +424,7 @@ function validatePapers() {
       if (badPrefixes.length > 0) {
         errors.push(...badPrefixes.slice(0, 5));
       }
+      errors.push(...checkPaperTopicIds(paper, knownTopicIds));
 
       if (errors.length > 0) {
         failures.push({ file: relative(filePath), errors });
@@ -407,14 +437,7 @@ function validatePapers() {
 
 function validateCustomTestBanks() {
   if (!fs.existsSync(CUSTOM_TESTS_DIR)) return;
-  const knownTopicIds = new Set<string>();
-  for (const subjectDir of fs.readdirSync(TOPICS_DIR)) {
-    const subjectPath = path.join(TOPICS_DIR, subjectDir);
-    for (const file of fs.readdirSync(subjectPath).filter((name) => name.endsWith('.json') && name !== ORDER_FILE)) {
-      const topic = topicSchema.parse(JSON.parse(fs.readFileSync(path.join(subjectPath, file), 'utf8')));
-      knownTopicIds.add(topic.id);
-    }
-  }
+  const knownTopicIds = loadKnownTopicIds();
 
   for (const file of fs.readdirSync(CUSTOM_TESTS_DIR).filter((name) => name.endsWith('.json'))) {
     const filePath = path.join(CUSTOM_TESTS_DIR, file);

@@ -127,11 +127,11 @@
       "stem": "Which process in the water cycle turns liquid water from the sea into water vapour?",
       "choices": [
         "Condensation",
-        "Precipitation",
         "Evaporation",
+        "Precipitation",
         "Infiltration"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Evaporation is powered by the Sun's heat, turning liquid water into vapour. Condensation is the reverse (vapour to droplets), precipitation is water falling to the ground, and infiltration is soaking into soil.",
       "difficulty": "easy"
     },
@@ -140,11 +140,11 @@
       "stem": "What is the boundary between two drainage basins called?",
       "choices": [
         "A confluence",
-        "A watershed",
         "A tributary",
+        "A watershed",
         "A floodplain"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The watershed is the line of high ground separating two basins — rain falling on either side drains into different rivers. A confluence is where two rivers meet, and a tributary is a smaller stream joining the main river.",
       "difficulty": "easy"
     },
@@ -165,12 +165,12 @@
       "id": "geo-yr7-rivers-landforms-q4",
       "stem": "Why does a river deposit sediment on the inside of a meander bend?",
       "choices": [
-        "The water is deeper there and cannot hold sediment",
         "The water flows slowest on the inside of the bend, so it loses energy and drops its load",
+        "The water is deeper there and cannot hold sediment",
         "The inner bank is made of sticky clay",
         "Deposition only happens at the river's mouth"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The fastest current swings to the outside of a bend, leaving slow, shallow water on the inside. Slow water has less energy, so sediment is deposited, building a gentle slip-off slope.",
       "difficulty": "medium"
     },
@@ -179,11 +179,11 @@
       "stem": "Which feature is most characteristic of a river's upper course?",
       "choices": [
         "A wide, flat floodplain",
-        "A delta",
         "A V-shaped valley",
+        "A delta",
         "An oxbow lake"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "In the upper course, rapid vertical erosion combined with weathering on the slopes creates steep-sided V-shaped valleys. Floodplains, deltas and oxbow lakes form in the middle and lower courses.",
       "difficulty": "easy"
     },
@@ -192,11 +192,11 @@
       "stem": "How does a waterfall retreat upstream over time?",
       "choices": [
         "The river dries up each summer and refills further upstream",
-        "Soft rock below the hard cap is eroded, the overhang collapses, and this undercutting repeats",
         "The hard rock dissolves evenly across the whole ledge",
+        "Soft rock below the hard cap is eroded, the overhang collapses, and this undercutting repeats",
         "Earthquakes push the waterfall backwards"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The softer rock layer is worn away faster, undercutting the resistant cap rock. The unsupported overhang eventually collapses into the plunge pool, and the process repeats, moving the waterfall upstream and leaving a gorge.",
       "difficulty": "medium"
     },
@@ -205,11 +205,11 @@
       "stem": "Which sequence correctly describes the formation of an oxbow lake?",
       "choices": [
         "Deposition on the outer bank → the meander straightens → the lake drains away",
-        "Erosion narrows the meander neck → the river breaks through in a flood → deposition seals off the old loop",
         "A dam is built → the valley floods → the river changes course",
-        "The river dries up → sediment fills the channel → a lake forms downstream"
+        "The river dries up → sediment fills the channel → a lake forms downstream",
+        "Erosion narrows the meander neck → the river breaks through in a flood → deposition seals off the old loop"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Continued erosion on the outer banks narrows the meander neck. The river eventually cuts through it (often during a flood) and takes the straighter course; deposition then blocks the old loop, leaving an oxbow lake.",
       "difficulty": "medium"
     },
@@ -217,12 +217,12 @@
       "id": "geo-yr7-rivers-landforms-q8",
       "stem": "Levees are raised natural banks along a river's lower course. How do they form?",
       "choices": [
-        "People pile up earth to protect farms",
         "When floodwater spills over the banks it slows suddenly, dropping its heaviest sediment closest to the channel",
+        "People pile up earth to protect farms",
         "The river erodes the land on either side, leaving the banks higher",
         "Wind blows sand onto the river banks"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "As floodwater leaves the channel it loses energy abruptly, so the coarsest, heaviest material is deposited right at the channel edge. Repeated floods build these deposits up into natural embankments called levees.",
       "difficulty": "medium"
     },
@@ -245,10 +245,10 @@
       "choices": [
         "Building a concrete flood wall through a town",
         "Straightening and deepening the channel",
-        "Constructing a dam and reservoir upstream",
-        "Planting trees in the upper basin and allowing floodplains to flood safely"
+        "Planting trees in the upper basin and allowing floodplains to flood safely",
+        "Constructing a dam and reservoir upstream"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "Soft engineering works with natural processes — trees intercept rainfall and washlands store floodwater. Dams, flood walls and channel straightening are hard engineering: artificial structures that control the river directly.",
       "difficulty": "medium"
     },
@@ -257,11 +257,11 @@
       "stem": "What is a delta?",
       "choices": [
         "A steep gorge cut by a waterfall",
-        "A fan of low-lying land formed where a river deposits sediment faster than the sea or a lake can remove it",
         "The highest point of the watershed",
-        "A curve cut off from a meander"
+        "A curve cut off from a meander",
+        "A fan of low-lying land formed where a river deposits sediment faster than the sea or a lake can remove it"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "At the mouth, a river slows sharply and deposits its load. If deposition outpaces removal by tides and currents, sediment builds up into a delta, split by branching channels called distributaries.",
       "difficulty": "easy"
     },
@@ -269,12 +269,12 @@
       "id": "geo-yr7-rivers-landforms-q12",
       "stem": "Two identical rainstorms fall on two drainage basins. Basin A has steep slopes and clay soil; Basin B has gentle slopes and sandy soil. Which basin is more likely to flood, and why?",
       "choices": [
-        "Basin B — sand lets water flow too freely",
         "Basin A — steep slopes and impermeable clay produce rapid surface runoff, so water reaches the river quickly",
+        "Basin B — sand lets water flow too freely",
         "Both are equally likely — the same rain fell",
         "Basin B — gentle slopes mean water cannot drain away"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Steep slopes speed up runoff and clay is impermeable, so little rain infiltrates — most water races into the river, causing a high, fast peak discharge. Sandy soil and gentle slopes let water soak in and arrive slowly.",
       "difficulty": "hard"
     },
@@ -283,11 +283,11 @@
       "stem": "A river transports a load of boulders, pebbles, sand and silt. If the river's velocity gradually decreases along its course, in what order will the material be deposited?",
       "choices": [
         "Silt first, then sand, then pebbles, then boulders",
-        "All sizes are deposited at the same time",
         "Boulders first, then pebbles, then sand, then silt",
+        "All sizes are deposited at the same time",
         "Pebbles first, then boulders, then silt, then sand"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Deposition follows energy: the heaviest, largest particles need the most energy to move and are dropped first as velocity falls. Fine silt can be carried in suspension even by slow water, so it travels furthest.",
       "difficulty": "hard"
     },
@@ -296,11 +296,11 @@
       "stem": "A town council must choose between building a high concrete flood wall and restoring upstream wetlands and woodlands. Which statement best compares the two options?",
       "choices": [
         "The wall is soft engineering and cheaper; the wetland is hard engineering and expensive",
-        "The wall protects the existing town immediately but can pass the flood problem downstream; the wetland is cheaper and sustainable but protects by slowing and storing water naturally",
         "Both are hard engineering options with identical effects",
+        "The wall protects the existing town immediately but can pass the flood problem downstream; the wetland is cheaper and sustainable but protects by slowing and storing water naturally",
         "The wetland protects only the town; the wall protects the whole basin"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Hard engineering gives immediate, targeted protection to what already exists but is expensive and can push floodwater faster downstream. Soft engineering reduces flood risk across the basin naturally, is cheaper long-term and adds wildlife benefits, but needs land and time to work.",
       "difficulty": "hard"
     },
@@ -309,11 +309,11 @@
       "stem": "Conservationists argue that draining a marsh to create farmland is a costly mistake. Which argument supports their view most strongly?",
       "choices": [
         "Marshes are always beautiful and should never be changed",
-        "The marsh stores floodwater, filters pollutants and supports rare wildlife — services that are expensive to replace with artificial alternatives",
         "Farmland is worthless compared with any natural habitat",
-        "Draining marshes increases rainfall in the surrounding region"
+        "Draining marshes increases rainfall in the surrounding region",
+        "The marsh stores floodwater, filters pollutants and supports rare wildlife — services that are expensive to replace with artificial alternatives"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Wetlands provide free ecosystem services: flood storage, natural water filtration, carbon storage and habitat for wildlife. Replacing these with reservoirs, treatment plants and flood defences costs far more than protecting the marsh.",
       "difficulty": "hard"
     }

@@ -126,12 +126,12 @@
       "id": "ict-yr7-python-basics-q1",
       "stem": "What does `print(2 + 3)` output?",
       "choices": [
-        "2 + 3",
         "5",
+        "2 + 3",
         "\"5\"",
         "23"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "With no speech marks, 2 + 3 is arithmetic, so Python calculates it and prints the result 5. Wrapping it in quotes would print the characters 2 + 3 instead.",
       "difficulty": "easy"
     },
@@ -167,10 +167,10 @@
       "choices": [
         "2nd_score",
         "total-score",
-        "playerName",
-        "my score"
+        "my score",
+        "playerName"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Variable names may contain letters, digits and underscores only: they cannot start with a digit (2nd_score) or contain hyphens or spaces. playerName is valid.",
       "difficulty": "easy"
     },
@@ -178,12 +178,12 @@
       "id": "ict-yr7-python-basics-q5",
       "stem": "What does `print(\"7\" + \"7\")` output?",
       "choices": [
-        "14",
         "77",
+        "14",
         "7 7",
         "An error, because you cannot add numbers"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The speech marks make both values strings, and + on strings means concatenation — joining them end to end — so the output is the text 77, not the number 14.",
       "difficulty": "medium"
     },
@@ -192,11 +192,11 @@
       "stem": "What is the value of `17 % 5`?",
       "choices": [
         "3",
-        "3.4",
         "2",
+        "3.4",
         "0"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The % operator gives the remainder after division: 5 goes into 17 three times (15) with 2 left over, so 17 % 5 is 2. The 3 would be the answer to 17 // 5 (floor division).",
       "difficulty": "medium"
     },
@@ -205,11 +205,11 @@
       "stem": "What does the expression `int(\"3\") + 2` evaluate to?",
       "choices": [
         "\"32\"",
-        "5",
         "\"5\"",
+        "5",
         "A TypeError"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "int(\"3\") converts the string to the integer 3, and 3 + 2 is ordinary addition giving the integer 5. Without the conversion, \"3\" + 2 would raise a TypeError.",
       "difficulty": "medium"
     },
@@ -218,11 +218,11 @@
       "stem": "score holds 45. What does this code print? `if score >= 50: print(\"Pass\")` followed by `else: print(\"Try again\")`",
       "choices": [
         "Pass",
-        "Try again",
         "Nothing — 45 is neither",
-        "An error message"
+        "An error message",
+        "Try again"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The condition 45 >= 50 is false, so the if branch is skipped and the else branch runs, printing Try again. The else block is the catch-all for when every earlier condition fails.",
       "difficulty": "medium"
     },
@@ -230,12 +230,12 @@
       "id": "ict-yr7-python-basics-q9",
       "stem": "What is the difference between `=` and `==` in Python?",
       "choices": [
-        "They mean the same thing; either can be used anywhere",
         "= assigns a value to a variable; == compares two values for equality",
+        "They mean the same thing; either can be used anywhere",
         "= compares values; == assigns values",
         "== is only used inside print()"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "A single equals assigns: score = 10 stores 10 in score. A double equals compares: score == 10 asks whether score currently holds 10, giving true or false — which is what if and while conditions need.",
       "difficulty": "medium"
     },
@@ -257,11 +257,11 @@
       "stem": "This code reports a SyntaxError: `if score > 10` on one line, then an indented `print(\"Well done\")` on the next. What is missing?",
       "choices": [
         "Speech marks around score",
-        "A colon at the end of the if line",
         "Brackets around score > 10",
+        "A colon at the end of the if line",
         "An else block is always required"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Every if, elif, else and while header must end with a colon to introduce the indented block. Writing if score > 10: fixes the error; brackets around the condition are optional in Python.",
       "difficulty": "hard"
     },
@@ -269,12 +269,12 @@
       "id": "ict-yr7-python-basics-q12",
       "stem": "`age = input(\"Age? \")` followed by `print(age + 1)` raises a TypeError. Why?",
       "choices": [
-        "input() must be converted to an integer with int() before arithmetic, because it returns a string",
         "print() cannot display numbers",
         "age is not a legal variable name",
-        "The prompt must not contain a question mark"
+        "The prompt must not contain a question mark",
+        "input() must be converted to an integer with int() before arithmetic, because it returns a string"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "input() returns a string, and Python refuses to add a string and an integer. The fix is age = int(input(\"Age? \")) so the typed text becomes a number before the addition.",
       "difficulty": "hard"
     },
@@ -282,12 +282,12 @@
       "id": "ict-yr7-python-basics-q13",
       "stem": "Why does this loop never stop? `x = 1`, then `while x > 0:` with body `print(x)` and `x = x + 1`",
       "choices": [
-        "print() resets x to zero each time",
         "x starts at 1 and only ever increases, so the condition x > 0 stays true forever",
+        "print() resets x to zero each time",
         "while loops always run forever by design",
         "The indentation of the body is wrong"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The update moves x in the wrong direction: starting at 1 and adding 1 each pass means x is always greater than 0. Either count down (x = x - 1) or change the condition so it can eventually become false.",
       "difficulty": "hard"
     },
@@ -295,12 +295,12 @@
       "id": "ict-yr7-python-basics-q14",
       "stem": "What does this code print? `n = 3`, then `while n > 0:` with body `print(n)` and `n = n - 1`",
       "choices": [
-        "3, 2, 1",
         "3, 2, 1, 0",
+        "3, 2, 1",
         "1, 2, 3",
         "3, 3, 3 forever"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The body prints before subtracting, so it prints 3, then 2, then 1. After printing 1, n becomes 0, the condition 0 > 0 is false, and the loop stops — 0 is never printed.",
       "difficulty": "hard"
     },
@@ -309,11 +309,11 @@
       "stem": "A grade checker checks `if score >= 50: print(\"Pass\")` first, then `elif score >= 70: print(\"Distinction\")`. A student scores 80 but only sees \"Pass\". Why?",
       "choices": [
         "elif can only be used with numbers below 70",
-        "Only the first true branch runs: 80 >= 50 is true, so the elif is never checked — the Distinction test must come first",
         "The score variable must be a float for elif to work",
+        "Only the first true branch runs: 80 >= 50 is true, so the elif is never checked — the Distinction test must come first",
         "else must be present for elif to run"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Python checks branches in order and stops at the first true one. Since 80 satisfies score >= 50, the Pass branch runs and Distinction is unreachable. Order conditions from most to least specific.",
       "difficulty": "hard"
     }

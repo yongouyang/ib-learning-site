@@ -150,11 +150,11 @@
       "stem": "What is the 'gutter' in a graphic novel?",
       "choices": [
         "The margin where the page number is printed",
-        "The space between panels, which the reader fills in imaginatively",
         "The title banner at the top of each page",
+        "The space between panels, which the reader fills in imaginatively",
         "The final panel of each chapter"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The gutter is the gap between panels; readers perform 'closure' by mentally constructing what happened between the images.",
       "difficulty": "easy"
     },
@@ -163,11 +163,11 @@
       "stem": "Panel 1 shows a character throwing a stone. Panel 2 shows a window shattering. What has the reader just done?",
       "choices": [
         "Spotted a printing error",
-        "Performed closure — imagined the stone's flight across the gutter",
         "Read a sound effect",
-        "Misread the page order"
+        "Misread the page order",
+        "Performed closure — imagined the stone's flight across the gutter"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The flight is never drawn; the reader supplies it between panels — the act of closure that makes comics reading active.",
       "difficulty": "medium"
     },
@@ -175,12 +175,12 @@
       "id": "eng-yr7-graphic-novels-q4",
       "stem": "Why might an artist use one huge panel for a single moment?",
       "choices": [
-        "To save time drawing",
         "To slow the reader down and signal that this moment matters",
+        "To save time drawing",
         "To fill up the book faster",
         "Because the dialogue would not fit in a small panel"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Panel size controls pace: a large panel freezes time and gives the moment weight, while rows of small panels speed the reader up.",
       "difficulty": "medium"
     },
@@ -214,12 +214,12 @@
       "id": "eng-yr7-graphic-novels-q7",
       "stem": "How can graphic novels show a character whispering without using the word 'whispered'?",
       "choices": [
-        "Tiny letters in a small, faint balloon",
         "A panel with no balloon at all",
         "Drawing the character twice in one panel",
-        "Using a huge red sound effect"
+        "Using a huge red sound effect",
+        "Tiny letters in a small, faint balloon"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Lettering is a visual performance of voice — small, faint type makes the reader 'hear' quietness without being told.",
       "difficulty": "medium"
     },
@@ -227,12 +227,12 @@
       "id": "eng-yr7-graphic-novels-q8",
       "stem": "Sixteen small panels show a character slowly reaching for a door handle. What effect does this create?",
       "choices": [
-        "It makes the action feel extremely fast",
         "It stretches a few seconds across a page, slowing time and building suspense",
+        "It makes the action feel extremely fast",
         "It shows that sixteen different things happen at once",
         "It proves the artist ran out of ideas"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Moment-to-moment panels act like slow motion: the more panels per second of story, the slower and more tense time feels.",
       "difficulty": "medium"
     },
@@ -241,11 +241,11 @@
       "stem": "When adapting prose to panels, what usually happens to a passage of description like 'The forest was dark and cold'?",
       "choices": [
         "It is copied word-for-word into a speech balloon",
-        "It is always cut entirely",
         "It becomes image — the artwork shows what the adjectives described",
+        "It is always cut entirely",
         "It is moved to the back of the book as an appendix"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "In adaptation, images carry what prose describes; words are reserved for voices, thoughts and what pictures cannot show.",
       "difficulty": "medium"
     },
@@ -254,11 +254,11 @@
       "stem": "A character says 'I'm fine' in a speech balloon, but the panel shows them tiny at the bottom of a huge dark page, turned away. What is the artist doing?",
       "choices": [
         "Making a mistake — words and pictures should always match",
-        "Creating deliberate contradiction, where the image reveals the truth the words hide",
         "Showing the character is literally shrinking",
+        "Creating deliberate contradiction, where the image reveals the truth the words hide",
         "Saving space on the page"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Word–image contradiction is a sophisticated tool: the small, isolated figure exposes the character's real feelings against their claim.",
       "difficulty": "hard"
     },
@@ -267,11 +267,11 @@
       "stem": "An image spills outside its panel border during a story's most chaotic moment. This most likely signals:",
       "choices": [
         "A printing error",
-        "Something explosive or uncontrollable breaking through",
         "The end of the book",
-        "A flashback to the past"
+        "A flashback to the past",
+        "Something explosive or uncontrollable breaking through"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Breaking the panel border breaks the story's visual rules — artists use it when events overwhelm order and control.",
       "difficulty": "hard"
     },
@@ -279,12 +279,12 @@
       "id": "eng-yr7-graphic-novels-q12",
       "stem": "What can pictures in a graphic novel add that words alone usually cannot?",
       "choices": [
-        "Nothing — the pictures are just decoration",
         "Instant mood, unspoken emotion and what a narrator won't admit",
+        "Nothing — the pictures are just decoration",
         "The author's opinions about politics",
         "Longer and more complex sentences"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Images communicate atmosphere and hidden feeling immediately, and can contradict or undermine the words — a layer prose lacks.",
       "difficulty": "medium"
     },
@@ -306,11 +306,11 @@
       "stem": "A red scarf appears in the background of twelve different scenes across a graphic novel. The best critical response is to:",
       "choices": [
         "Ignore it — background details don't matter",
-        "Treat it as a possible visual motif and track what it connects to",
         "Assume the artist only owns one red pen",
+        "Treat it as a possible visual motif and track what it connects to",
         "Conclude the book is about fashion"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Recurring images in a crafted form are rarely accidental; tracking a motif often reveals a symbol tied to a character or theme.",
       "difficulty": "hard"
     },
@@ -319,11 +319,11 @@
       "stem": "Which of these shows someone reading a graphic novel critically rather than just looking at it?",
       "choices": [
         "Finishing the whole book in five minutes",
-        "Noticing that a low camera angle makes a villain look powerful and asking why the artist chose it",
         "Reading only the speech balloons and skipping the pictures",
-        "Counting how many panels each page has"
+        "Counting how many panels each page has",
+        "Noticing that a low camera angle makes a villain look powerful and asking why the artist chose it"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Critical reading connects a visual choice (angle, size, colour) to its effect and purpose — 'why was it drawn this way?' — rather than merely registering what is shown.",
       "difficulty": "hard"
     }

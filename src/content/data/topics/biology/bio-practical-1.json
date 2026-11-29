@@ -157,11 +157,11 @@
       "stem": "A student investigates how temperature affects the rate of enzyme activity. What is the independent variable?",
       "choices": [
         "The rate of enzyme activity",
-        "Temperature",
         "The type of enzyme used",
+        "Temperature",
         "The volume of the reaction mixture"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The independent variable is what the student deliberately changes — in this case, the temperature. The rate of enzyme activity is the dependent variable (what is being measured).",
       "difficulty": "easy"
     },
@@ -171,10 +171,10 @@
       "choices": [
         "×40",
         "×50",
-        "×400",
-        "×4000"
+        "×4000",
+        "×400"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Total magnification = eyepiece × objective = 10 × 40 = ×400.",
       "difficulty": "medium"
     },
@@ -182,12 +182,12 @@
       "id": "bio-practical-1-q3",
       "stem": "Why should you NEVER use the coarse focus knob when using a high-power (×40) objective lens?",
       "choices": [
-        "The coarse focus knob does not work at high power",
         "The lens is too close to the slide — using the coarse focus could drive the lens into and crack the slide",
+        "The coarse focus knob does not work at high power",
         "The coarse focus knob is only for the eyepiece",
         "High-power objectives do not need focusing"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "At high power, the objective lens is very close to the slide (working distance of ~0.5 mm). The coarse focus knob moves the stage large distances — it is easy to crash the lens into the slide, breaking both.",
       "difficulty": "easy"
     },
@@ -221,12 +221,12 @@
       "id": "bio-practical-1-q6",
       "stem": "A student draws a plant cell and labels it with pen, adds shaded areas, and sketches arrows. Why would this lose marks?",
       "choices": [
-        "Biological drawings should be in pencil with clean lines, no shading/colouring, and labels on straight ruled lines — not arrows",
         "The drawing is not artistic enough",
         "Plant cells should be drawn in colour",
-        "Drawings are never used in biology"
+        "Drawings are never used in biology",
+        "Biological drawings should be in pencil with clean lines, no shading/colouring, and labels on straight ruled lines — not arrows"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Biological drawing conventions require: pencil only, clear continuous lines, no shading/colouring/sketching, and horizontal ruled label lines (no arrows). These rules ensure drawings are clear, reproducible scientific records.",
       "difficulty": "easy"
     },
@@ -234,12 +234,12 @@
       "id": "bio-practical-1-q7",
       "stem": "Five measurements of a plant's height over 2 weeks: 10 cm, 12 cm, 11 cm, 35 cm, 10 cm. What is the most appropriate way to handle the anomalous result?",
       "choices": [
-        "Ignore it silently and calculate the mean of the remaining four values",
         "Identify 35 cm as anomalous, exclude it from the mean calculation, note its exclusion, and suggest a reason (e.g., measurement or recording error)",
+        "Ignore it silently and calculate the mean of the remaining four values",
         "Include it — all data must be used regardless",
         "Change 35 cm to 13 cm to fit the pattern"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "An anomalous result should be transparently identified, excluded from the mean, and the exclusion should be explained with a plausible reason. Never alter data to fit expectations — this is scientific fraud.",
       "difficulty": "medium"
     },
@@ -248,11 +248,11 @@
       "stem": "What type of graph is most appropriate for data on the number of students with each blood type (A, B, AB, O)?",
       "choices": [
         "Line graph",
-        "Scatter graph",
         "Bar chart",
+        "Scatter graph",
         "Histogram"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Blood type is categorical data. Bar charts (with gaps between bars) display categorical independent variables. Line graphs are for continuous data; histograms are for grouped continuous data.",
       "difficulty": "medium"
     },
@@ -261,11 +261,11 @@
       "stem": "Why is it important to include a scale bar rather than just a magnification number on a biological drawing?",
       "choices": [
         "Scale bars look more professional",
-        "A scale bar remains accurate if the image is enlarged or reduced (photocopied, projected); a magnification number becomes incorrect if the image size changes",
         "Magnification numbers are difficult to calculate",
+        "A scale bar remains accurate if the image is enlarged or reduced (photocopied, projected); a magnification number becomes incorrect if the image size changes",
         "Scale bars are easier to draw"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "If a drawing labelled '×400' is photocopied at 200%, the actual magnification is now ×800 — the label is wrong. A scale bar represents an actual length and scales proportionally with the image, remaining accurate.",
       "difficulty": "hard"
     },
@@ -273,12 +273,12 @@
       "id": "bio-practical-1-q10",
       "stem": "A student's conclusion states: 'My results prove my hypothesis was correct.' What is the issue with this statement?",
       "choices": [
-        "Results support or refute a hypothesis; they never 'prove' it — future experiments could produce different results or alternative explanations",
         "Hypotheses are never correct",
         "The student should not have a hypothesis",
-        "Only professional scientists can draw conclusions"
+        "Only professional scientists can draw conclusions",
+        "Results support or refute a hypothesis; they never 'prove' it — future experiments could produce different results or alternative explanations"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Science is provisional — conclusions are always open to revision with new evidence. Use 'support' not 'prove'. One experiment provides evidence, not absolute proof.",
       "difficulty": "medium"
     },
@@ -286,12 +286,12 @@
       "id": "bio-practical-1-q11",
       "stem": "A balance consistently reads 2.3 g too low for every measurement. This is an example of:",
       "choices": [
-        "Random error — it varies unpredictably",
         "Systematic error — a consistent bias in all measurements affecting accuracy",
+        "Random error — it varies unpredictably",
         "Human error — the student is reading incorrectly",
         "No error — balances are always perfectly accurate"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "A systematic error affects all measurements equally in one direction. The measurements may be precise (consistent) but they are inaccurate (offset from the true value). Recalibrating the balance would fix this.",
       "difficulty": "hard"
     },
@@ -299,12 +299,12 @@
       "id": "bio-practical-1-q12",
       "stem": "When is a line graph more appropriate than a bar chart?",
       "choices": [
-        "When the independent variable is continuous numerical data (e.g., temperature, concentration, time)",
         "When the independent variable is categorical (e.g., type of disinfectant)",
+        "When the independent variable is continuous numerical data (e.g., temperature, concentration, time)",
         "When you have fewer than 5 data points",
         "Line graphs are always better"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Line graphs show trends and relationships between two continuous numerical variables. Bar charts are for categorical or discrete independent variables with no intermediate values between categories.",
       "difficulty": "easy"
     },
@@ -326,11 +326,11 @@
       "stem": "A student finds a 'line of best fit' that does not pass through the origin (0,0) even though 0 light intensity means 0 photosynthesis. What should they do?",
       "choices": [
         "Force the line through the origin to make it look correct",
-        "Draw the line where the data points suggest it should go, and evaluate why the data may show a non-zero intercept — consider systematic errors or experimental limitations",
         "Ignore the discrepancy — the origin does not matter",
-        "Remove the data points near the origin"
+        "Remove the data points near the origin",
+        "Draw the line where the data points suggest it should go, and evaluate why the data may show a non-zero intercept — consider systematic errors or experimental limitations"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "A line of best fit should follow the actual data, not preconceived expectations. If it does not pass through the origin where theory predicts it should, this is a finding to discuss in the evaluation — not something to hide or force.",
       "difficulty": "hard"
     },
@@ -338,12 +338,12 @@
       "id": "bio-practical-1-q15",
       "stem": "Why are 3 repeat measurements better than a single measurement?",
       "choices": [
-        "More data impresses the teacher",
         "Repeats allow you to calculate a mean, identify anomalous results, and assess precision (via range) — increasing reliability of conclusions",
+        "More data impresses the teacher",
         "Three is a magic number in biology",
         "Repeats eliminate all sources of error"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Repeats enable you to (1) calculate a more representative mean, (2) spot outliers, and (3) assess how consistent your measurements are (small range = high precision). They increase the reliability of your findings.",
       "difficulty": "easy"
     }

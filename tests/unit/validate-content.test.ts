@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { checkControlChars, checkCustomTestBank, checkMarkschemePrefixes, checkStageConsistency, checkTemplates, checkVariantGroups } from '../../scripts/validate-content';
+import { checkControlChars, checkCustomTestBank, checkMarkschemePrefixes, checkPaperTopicIds, checkStageConsistency, checkTemplates, checkVariantGroups } from '../../scripts/validate-content';
 import type { ValidatedCustomTestBank, ValidatedTopic } from '@/content/schema';
 import fs from 'fs';
 import path from 'path';
@@ -334,5 +334,23 @@ describe('checkCustomTestBank', () => {
   it('requires a known topic id for every custom-exam question', () => {
     expect(checkCustomTestBank(bank(), new Set())).toEqual(['custom-q1: topicId is required for a custom-exam question']);
     expect(checkCustomTestBank(bank('unknown-topic'), new Set())).toEqual(['custom-q1: unknown topicId "unknown-topic"']);
+  });
+});
+
+describe('checkPaperTopicIds', () => {
+  const paper = (courseId: string, topicId?: string) => ({
+    courseId,
+    questions: [{ id: 'paper-q1', ...(topicId ? { topicId } : {}) }],
+  });
+
+  it('requires topic ids on KS3 papers but leaves other courses optional', () => {
+    expect(checkPaperTopicIds(paper('math-y7'), new Set())).toEqual(['paper-q1: topicId is required for a KS3 paper question']);
+    expect(checkPaperTopicIds(paper('bio-ks3'), new Set())).toEqual(['paper-q1: topicId is required for a KS3 paper question']);
+    expect(checkPaperTopicIds(paper('math-igcse'), new Set())).toEqual([]);
+  });
+
+  it('rejects unknown topic ids and accepts reviewed ids', () => {
+    expect(checkPaperTopicIds(paper('math-y7', 'unknown-topic'), new Set())).toEqual(['paper-q1: unknown topicId "unknown-topic"']);
+    expect(checkPaperTopicIds(paper('math-y7', 'math-yr7-angles'), new Set(['math-yr7-angles']))).toEqual([]);
   });
 });

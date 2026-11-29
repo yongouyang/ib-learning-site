@@ -156,12 +156,12 @@
       "id": "phys-forces-1-q1",
       "stem": "Car travels 150 m in 10 s. Average speed?",
       "choices": [
+        "15 m/s",
         "10 m/s",
         "1500 m/s",
-        "15 m/s",
         "150 m/s"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Speed = distance/time = 150/10 = 15 m/s.",
       "difficulty": "medium",
       "variantOf": "average-speed"
@@ -172,10 +172,10 @@
       "choices": [
         "80 m/s²",
         "0.2 m/s²",
-        "5 m/s²",
-        "16 m/s²"
+        "16 m/s²",
+        "5 m/s²"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "F=ma → a=F/m = 20/4 = 5 m/s².",
       "difficulty": "medium",
       "variantOf": "newton-second-law"
@@ -186,10 +186,10 @@
       "choices": [
         "Gravity > air resistance",
         "No forces",
-        "Air resistance > gravity",
-        "Balanced — weight = air resistance"
+        "Balanced — weight = air resistance",
+        "Air resistance > gravity"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "Terminal velocity → zero acceleration → zero resultant force → forces balanced (Newton's 1st).",
       "difficulty": "medium",
       "variantOf": "terminal-velocity-forces"
@@ -199,11 +199,11 @@
       "stem": "Rocket expels gas downward. Rocket moves:",
       "choices": [
         "Nowhere",
-        "Upward — equal and opposite reaction (Newton's 3rd)",
         "Slower",
-        "Downward"
+        "Downward",
+        "Upward — equal and opposite reaction (Newton's 3rd)"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Action: gas pushed down. Reaction: rocket pushed up. Forces act on different objects.",
       "difficulty": "easy",
       "variantOf": "newton-third-law"
@@ -212,12 +212,12 @@
       "id": "phys-forces-1-q5",
       "stem": "Weight of 12 kg object on Earth? (g=10 m/s²)",
       "choices": [
+        "120 N",
         "1.2 N",
         "12 N",
-        "120 N",
         "22 N"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "W=mg = 12×10 = 120 N.",
       "difficulty": "medium",
       "variantOf": "weight-on-earth"
@@ -227,11 +227,11 @@
       "stem": "Spring extends 0.05 m under 10 N force. Spring constant?",
       "choices": [
         "0.5 N/m",
-        "2 N/m",
         "200 N/m",
+        "2 N/m",
         "50 N/m"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "k=F/x = 10/0.05 = 200 N/m.",
       "difficulty": "medium",
       "variantOf": "spring-constant"
@@ -241,11 +241,11 @@
       "stem": "Distance-time graph: horizontal line. What does this show?",
       "choices": [
         "Constant speed",
-        "Stationary (zero speed)",
         "Accelerating",
+        "Stationary (zero speed)",
         "Decelerating"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Horizontal line = distance not changing = stationary. Gradient = 0 = speed = 0.",
       "difficulty": "easy",
       "variantOf": "distance-time-graph"
@@ -256,10 +256,10 @@
       "choices": [
         "Acceleration",
         "Speed",
-        "Distance travelled",
-        "Force"
+        "Force",
+        "Distance travelled"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Area = velocity × time = distance. Split area into rectangles/triangles for curved graphs.",
       "difficulty": "easy",
       "variantOf": "velocity-time-graph"
@@ -268,12 +268,12 @@
       "id": "phys-forces-1-q9",
       "stem": "Truck (5000 kg, 10 m/s) hits stationary car (1500 kg). They stick. Final speed?",
       "choices": [
-        "5000/1500=3.3 m/s",
         "50,000=6500×v → v≈7.7 m/s",
+        "5000/1500=3.3 m/s",
         "10 m/s",
         "0 m/s"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Momentum before: 5000×10=50,000. After: 6500×v. v=50,000/6500≈7.7 m/s.",
       "difficulty": "hard",
       "variantOf": "momentum-collision"
@@ -297,11 +297,11 @@
       "stem": "65 kg astronaut: weight on Moon? (g_moon=1.6 m/s²)",
       "choices": [
         "65 N",
-        "104 N",
         "650 N",
+        "104 N",
         "40.6 N"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "W=mg=65×1.6=104 N. Mass is still 65 kg everywhere.",
       "difficulty": "hard",
       "variantOf": "weight-other-planet"
@@ -324,12 +324,12 @@
       "id": "phys-forces-1-q13",
       "stem": "Spring stretched beyond elastic limit. What happens when force removed?",
       "choices": [
-        "Returns to original length",
         "Stays permanently stretched — plastic deformation",
+        "Returns to original length",
         "Breaks immediately",
         "Contracts beyond original length"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Beyond elastic limit = permanent (plastic) deformation. The spring will not return to its original length.",
       "difficulty": "easy",
       "variantOf": "elastic-limit"
@@ -339,11 +339,11 @@
       "stem": "Which increases friction between tyre and road?",
       "choices": [
         "Smoother tyres",
-        "Wet road",
         "Rougher tyre tread and dry road",
+        "Wet road",
         "Higher speed"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Rougher surfaces = more friction. Wet conditions reduce friction (risk of aquaplaning). Tread channels water away.",
       "difficulty": "easy",
       "variantOf": "friction-factors"
@@ -352,12 +352,12 @@
       "id": "phys-forces-1-q15",
       "stem": "A car accelerates from 5 m/s to 25 m/s in 4 s. Acceleration?",
       "choices": [
-        "5 m/s²",
         "6.25 m/s²",
         "1.25 m/s²",
+        "5 m/s²",
         "20 m/s²"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Acceleration is the rate at which velocity changes. Using $a=(v-u)/t$, the car speeds up from $u=5\\text{ m/s}$ to $v=25\\text{ m/s}$ in $t=4\\text{ s}$, so the change in velocity is $20\\text{ m/s}$ and $a=20/4=5\\text{ m/s}^2$. This means the car gains $5\\text{ m/s}$ of speed every second, similar to a brisk family-car acceleration.",
       "difficulty": "medium",
       "variantOf": "acceleration-calc"
@@ -366,12 +366,12 @@
       "id": "phys-forces-1-q16",
       "stem": "A runner covers 400 m in 50 s. Average speed?",
       "choices": [
-        "8 m/s",
         "20,000 m/s",
         "0.125 m/s",
-        "450 m/s"
+        "450 m/s",
+        "8 m/s"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Speed = distance/time = 400/50 = 8 m/s. The distractors come from multiplying (400×50) or inverting (50/400) instead of dividing distance by time.",
       "difficulty": "medium",
       "variantOf": "average-speed"
@@ -380,12 +380,12 @@
       "id": "phys-forces-1-q17",
       "stem": "A 3 kg object experiences a resultant force of 12 N. Acceleration?",
       "choices": [
+        "4 m/s²",
         "36 m/s²",
         "0.25 m/s²",
-        "4 m/s²",
         "9 m/s²"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "F=ma → a=F/m = 12/3 = 4 m/s². 36 m/s² comes from multiplying force by mass; 0.25 m/s² from dividing mass by force.",
       "difficulty": "medium",
       "variantOf": "newton-second-law"
@@ -395,11 +395,11 @@
       "stem": "A raindrop falls at a constant terminal velocity. Which statement about the forces on it is correct?",
       "choices": [
         "Weight is greater than air resistance",
-        "Air resistance is greater than weight",
         "Weight equals air resistance — resultant force is zero",
+        "Air resistance is greater than weight",
         "No forces act on the raindrop"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Constant velocity means zero acceleration, so by Newton's 1st law the resultant force is zero: weight and air resistance are balanced.",
       "difficulty": "medium",
       "variantOf": "terminal-velocity-forces"
@@ -409,11 +409,11 @@
       "stem": "A swimmer pushes the water backwards with her hands. What happens to the swimmer?",
       "choices": [
         "She moves backwards",
-        "She is pushed forwards — the water pushes back with an equal and opposite force",
         "Nothing happens",
+        "She is pushed forwards — the water pushes back with an equal and opposite force",
         "She sinks"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Newton's 3rd law: pushing the water backwards (action) means the water pushes the swimmer forwards (reaction). The two forces act on different objects.",
       "difficulty": "easy",
       "variantOf": "newton-third-law"
@@ -424,10 +424,10 @@
       "choices": [
         "0.7 N",
         "17 N",
-        "70 N",
-        "700 N"
+        "700 N",
+        "70 N"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "W=mg = 7×10 = 70 N. 17 N comes from adding m and g; 0.7 N from dividing instead of multiplying.",
       "difficulty": "medium",
       "variantOf": "weight-on-earth"
@@ -436,12 +436,12 @@
       "id": "phys-forces-1-q21",
       "stem": "A spring extends 0.02 m under a 5 N force. Spring constant?",
       "choices": [
+        "250 N/m",
         "0.1 N/m",
         "25 N/m",
-        "250 N/m",
         "0.004 N/m"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "k=F/x = 5/0.02 = 250 N/m. 0.1 N/m is F×x and 0.004 N/m is x/F — both use the wrong operation.",
       "difficulty": "medium",
       "variantOf": "spring-constant"
@@ -465,11 +465,11 @@
       "stem": "A velocity-time graph shows a horizontal line at 10 m/s for 6 s. Distance travelled in that time?",
       "choices": [
         "16 m",
-        "60 m",
         "1.7 m",
+        "60 m",
         "600 m"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Distance = area under a v-t graph = velocity × time = 10×6 = 60 m. 16 m comes from adding instead of multiplying.",
       "difficulty": "easy",
       "variantOf": "velocity-time-graph"
@@ -479,11 +479,11 @@
       "stem": "A 1200 kg van moving at 15 m/s hits a stationary 800 kg car. They stick together. Final speed?",
       "choices": [
         "15 m/s",
-        "9 m/s",
         "22.5 m/s",
-        "7.5 m/s"
+        "7.5 m/s",
+        "9 m/s"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Momentum before: 1200×15 = 18,000 kg·m/s. After: (1200+800)×v = 2000×v, so v = 18,000/2000 = 9 m/s. 22.5 m/s uses the car's mass alone; 15 m/s ignores the extra mass.",
       "difficulty": "hard",
       "variantOf": "momentum-collision"
@@ -521,11 +521,11 @@
       "stem": "A spring is stretched beyond its limit of proportionality. On its force-extension graph, this region appears as:",
       "choices": [
         "A straight line through the origin",
-        "A curve where extension increases faster than force",
         "A horizontal line",
+        "A curve where extension increases faster than force",
         "A line sloping downwards"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The straight-line region is where Hooke's Law applies; beyond the limit of proportionality the graph curves as the extension grows faster than the force.",
       "difficulty": "easy",
       "variantOf": "elastic-limit"
@@ -535,11 +535,11 @@
       "stem": "Which change would REDUCE the friction between a sled and the snow?",
       "choices": [
         "Roughening the sled's runners",
-        "Smoothing and waxing the sled's runners",
         "Riding over gravel instead of ice",
-        "Cutting grooves into the runners"
+        "Cutting grooves into the runners",
+        "Smoothing and waxing the sled's runners"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Smoother surfaces slide more easily, so smoothing and waxing the runners reduces friction. Rougher surfaces and gravel increase grip.",
       "difficulty": "easy",
       "variantOf": "friction-factors"

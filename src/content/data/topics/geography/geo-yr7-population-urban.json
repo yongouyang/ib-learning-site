@@ -126,12 +126,12 @@
       "id": "geo-yr7-population-urban-q1",
       "stem": "What does population density measure?",
       "choices": [
-        "The total population of a country",
         "The number of people per square kilometre",
+        "The total population of a country",
         "The number of births per year",
         "The percentage of people living in cities"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Population density = population ÷ area, expressed as people per km². It allows fair comparison between crowded and empty places regardless of their size.",
       "difficulty": "easy"
     },
@@ -140,11 +140,11 @@
       "stem": "Which of these regions is most likely to be sparsely populated?",
       "choices": [
         "A fertile river valley",
-        "A flat coastal lowland with a mild climate",
         "A hot desert",
+        "A flat coastal lowland with a mild climate",
         "Land near a major port"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Hot deserts lack reliable water and are too dry for farming, so few people can live there. Fertile valleys, mild coasts and trading ports all attract dense settlement.",
       "difficulty": "easy"
     },
@@ -153,11 +153,11 @@
       "stem": "In a population pyramid, what does a wide base indicate?",
       "choices": [
         "A low birth rate",
-        "A high birth rate with many children",
         "A large elderly population",
+        "A high birth rate with many children",
         "More women than men"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The base of the pyramid shows the youngest age groups, so a wide base means many babies are being born — a high birth rate, typical of poorer countries.",
       "difficulty": "easy"
     },
@@ -166,11 +166,11 @@
       "stem": "A country has a birth rate of 34 per 1 000 and a death rate of 12 per 1 000. What is its natural increase?",
       "choices": [
         "46 per 1 000",
-        "22 per 1 000 (2.2% per year)",
         "12 per 1 000",
-        "The population is decreasing"
+        "The population is decreasing",
+        "22 per 1 000 (2.2% per year)"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Natural increase = birth rate − death rate = 34 − 12 = 22 per 1 000, which is 2.2% per year. Because births exceed deaths, the population is growing.",
       "difficulty": "medium"
     },
@@ -178,12 +178,12 @@
       "id": "geo-yr7-population-urban-q5",
       "stem": "Which of the following is a PULL factor in migration?",
       "choices": [
+        "Better-paid jobs in the destination city",
         "War in the home country",
         "Drought destroying crops",
-        "Better-paid jobs in the destination city",
         "Unemployment in the home region"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Pull factors are the attractions of the destination — jobs, wages, services and safety. War, drought and unemployment are push factors: negatives that drive people away from the origin.",
       "difficulty": "easy"
     },
@@ -205,11 +205,11 @@
       "stem": "What is the main cause of urbanisation in most countries today?",
       "choices": [
         "People moving from cities to the countryside",
-        "Rural-to-urban migration combined with natural increase among young city populations",
         "Governments forcing people to live in cities",
+        "Rural-to-urban migration combined with natural increase among young city populations",
         "Falling death rates in villages"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Most urban growth comes from rural people migrating to cities for work and services, plus natural increase — migrants tend to be young adults who then have children in the city.",
       "difficulty": "medium"
     },
@@ -218,11 +218,11 @@
       "stem": "Why do informal settlements (shanty towns) grow on the edges of rapidly expanding cities?",
       "choices": [
         "People prefer building with scrap materials",
-        "Population growth outpaces formal housing, and new migrants cannot afford to buy or rent legal homes",
         "Governments require migrants to live outside the city",
-        "The land at the city edge is the most expensive"
+        "The land at the city edge is the most expensive",
+        "Population growth outpaces formal housing, and new migrants cannot afford to buy or rent legal homes"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "When thousands of migrants arrive each month, official housing construction cannot keep up. With no affordable legal option, newcomers build their own shelters on unused land — creating informal settlements.",
       "difficulty": "medium"
     },
@@ -230,12 +230,12 @@
       "id": "geo-yr7-population-urban-q9",
       "stem": "A city struggles with gridlocked traffic and smog. Which solution would best reduce BOTH problems?",
       "choices": [
-        "Building more multi-lane roads through the centre",
         "Investing in cheap, reliable public transport and cycle lanes",
+        "Building more multi-lane roads through the centre",
         "Banning all residents from owning cars immediately",
         "Moving the city's hospitals to the suburbs"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Good public transport and cycling infrastructure give people a real alternative to driving, cutting both congestion and exhaust emissions. More roads often just attract more cars, and an instant total car ban is impractical.",
       "difficulty": "medium"
     },
@@ -257,11 +257,11 @@
       "stem": "What is the informal sector of a city's economy?",
       "choices": [
         "Jobs with contracts, pensions and fixed wages",
-        "Work without contracts or legal protection, such as street selling and casual labour",
         "Government employment in offices",
+        "Work without contracts or legal protection, such as street selling and casual labour",
         "Any job located outside the city centre"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The informal sector covers unregistered, unprotected work — street vending, day labour, waste recycling. It grows when a city's formal economy cannot provide enough jobs for all its new residents.",
       "difficulty": "easy"
     },
@@ -270,11 +270,11 @@
       "stem": "Country X has a population of 8 million in 200 000 km². Country Y has 4 million in 10 000 km². Which statement is correct?",
       "choices": [
         "Country X is more densely populated because its total population is larger",
-        "Country Y is more densely populated: 400 people per km² compared with 40 in Country X",
         "Both countries have the same density",
-        "Density cannot be compared between countries"
+        "Density cannot be compared between countries",
+        "Country Y is more densely populated: 400 people per km² compared with 40 in Country X"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "X: 8 000 000 ÷ 200 000 = 40 per km². Y: 4 000 000 ÷ 10 000 = 400 per km². A bigger total population does NOT mean higher density — the area matters just as much.",
       "difficulty": "hard"
     },
@@ -282,12 +282,12 @@
       "id": "geo-yr7-population-urban-q13",
       "stem": "A country has a natural increase of 5 per 1 000 per year, yet its total population falls. What is the most likely explanation?",
       "choices": [
-        "The birth rate must have been misrecorded",
         "Net migration is negative — more people are emigrating than immigrating, by more than the natural increase",
+        "The birth rate must have been misrecorded",
         "Natural increase always makes the population grow",
         "The death rate must be higher than the birth rate"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Total change = natural increase + net migration. Population can fall despite positive natural increase if emigration exceeds immigration by a larger amount — for example, young workers leaving to find jobs abroad.",
       "difficulty": "hard"
     },
@@ -296,11 +296,11 @@
       "stem": "A city government wants to improve an informal settlement. Which approach is most likely to succeed and why?",
       "choices": [
         "Demolish the settlement and rehouse everyone in tower blocks far away",
-        "Ignore it — informal settlements always improve by themselves",
         "Self-help and site-and-service schemes that provide water, sewers, electricity and legal land titles so residents can upgrade their own homes",
+        "Ignore it — informal settlements always improve by themselves",
         "Build a fence around the settlement to stop it growing"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Self-help schemes work with the community: residents keep their homes and social networks, and basic services plus legal ownership let them improve safely. Demolition destroys communities and simply moves the problem elsewhere.",
       "difficulty": "hard"
     },
@@ -309,11 +309,11 @@
       "stem": "During the demographic transition, why does population grow fastest at the stage when death rates have fallen but birth rates remain high?",
       "choices": [
         "Because people migrate into the country at that stage",
-        "Because the large gap between many births and few deaths produces rapid natural increase",
         "Because birth rates rise as death rates fall",
+        "Because the large gap between many births and few deaths produces rapid natural increase",
         "Because medicine makes people have more children"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Natural increase is births minus deaths. When better medicine and sanitation cut deaths but traditional high birth rates persist, the gap between them is widest — so the population expands at its maximum rate until birth rates eventually fall too.",
       "difficulty": "hard"
     }

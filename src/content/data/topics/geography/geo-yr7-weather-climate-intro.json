@@ -127,11 +127,11 @@
       "stem": "Which statement best describes the difference between weather and climate?",
       "choices": [
         "Weather is the long-term average; climate is day-to-day conditions",
-        "Weather is day-to-day atmospheric conditions; climate is the average over 30 or more years",
         "Weather only means rainfall; climate only means temperature",
+        "Weather is day-to-day atmospheric conditions; climate is the average over 30 or more years",
         "There is no difference — they are the same thing"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Weather describes short-term, day-to-day conditions that change within hours. Climate is the long-term average pattern, calculated over at least 30 years.",
       "difficulty": "easy"
     },
@@ -141,10 +141,10 @@
       "choices": [
         "Anemometer",
         "Rain gauge",
-        "Barometer",
-        "Thermometer"
+        "Thermometer",
+        "Barometer"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "A barometer measures air pressure in millibars. An anemometer measures wind speed, a rain gauge measures rainfall, and a thermometer measures temperature.",
       "difficulty": "easy"
     },
@@ -152,12 +152,12 @@
       "id": "geo-yr7-weather-climate-intro-q3",
       "stem": "Why are weather instruments kept inside a Stevenson screen?",
       "choices": [
+        "So readings are accurate and comparable: the white surface reflects sunlight, the slats let air flow, and the standard height avoids ground heat",
         "To make them easier for visitors to see",
         "To keep rain off the instruments so they never get wet",
-        "So readings are accurate and comparable: the white surface reflects sunlight, the slats let air flow, and the standard height avoids ground heat",
         "To stop birds nesting on the equipment"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The screen's white paint reflects the Sun, louvered slats allow free air circulation, and its legs hold instruments about 1.25 m above the ground — all so every weather station measures under identical fair conditions.",
       "difficulty": "medium"
     },
@@ -166,11 +166,11 @@
       "stem": "A towering dark cloud with a flattened 'anvil' top builds up on a hot summer afternoon. What is it, and what weather will it bring?",
       "choices": [
         "Cirrus — continuing fine weather",
-        "Stratus — light drizzle all day",
         "Cumulonimbus — a short, heavy thunderstorm",
+        "Stratus — light drizzle all day",
         "Altocumulus — gentle sunshine"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The towering anvil shape is cumulonimbus, formed by powerful convection currents. It produces short, intense downpours with thunder and lightning — classic hot-afternoon convectional storms.",
       "difficulty": "easy"
     },
@@ -179,11 +179,11 @@
       "stem": "What is the essential sequence that produces ALL types of rainfall?",
       "choices": [
         "Air sinks → warms → evaporates → dries",
-        "Air rises → cools → water vapour condenses → droplets grow and fall as rain",
         "Wind blows → clouds form → temperature rises → rain",
+        "Air rises → cools → water vapour condenses → droplets grow and fall as rain",
         "Pressure rises → clouds vanish → rain falls"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Whether the trigger is relief, convection or a front, the mechanism is identical: air is forced up, cooling causes condensation, and the droplets grow heavy enough to fall. Sinking air warms and dries instead, bringing clear skies.",
       "difficulty": "medium"
     },
@@ -192,11 +192,11 @@
       "stem": "The west of Britain is much wetter than the east. Which type of rainfall explains this, and how?",
       "choices": [
         "Convectional — the west is hotter so more storms form",
-        "Relief — moist Atlantic winds are forced to rise over western hills, cooling and raining; the east lies in the rain shadow",
         "Frontal — fronts only ever occur in the west",
-        "None — it is just chance"
+        "None — it is just chance",
+        "Relief — moist Atlantic winds are forced to rise over western hills, cooling and raining; the east lies in the rain shadow"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Prevailing south-westerly winds carry moist Atlantic air which rises over the western uplands, producing relief rainfall. Descending air on the eastern (leeward) side warms and dries, leaving the east in a drier rain shadow.",
       "difficulty": "medium"
     },
@@ -204,12 +204,12 @@
       "id": "geo-yr7-weather-climate-intro-q7",
       "stem": "On a synoptic chart, what does closely spaced isobars indicate?",
       "choices": [
-        "Light winds and calm conditions",
         "Strong winds, because pressure is changing rapidly over a short distance",
+        "Light winds and calm conditions",
         "Warm temperatures",
         "Heavy fog"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Wind is air moving from high to low pressure; the bigger the pressure difference over a distance, the faster it flows. Tightly packed isobars signal a steep pressure gradient and strong winds.",
       "difficulty": "medium"
     },
@@ -231,11 +231,11 @@
       "stem": "Why does high pressure (an anticyclone) usually bring dry, settled weather?",
       "choices": [
         "Because air is rising, which cools and dries it",
-        "Because air is sinking; it is compressed and warms slightly, so clouds evaporate and skies stay clear",
         "Because high pressure pushes all clouds towards the equator",
+        "Because air is sinking; it is compressed and warms slightly, so clouds evaporate and skies stay clear",
         "Because anticyclones only occur in summer"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "In an anticyclone air slowly descends. Sinking air warms as it is compressed, so water droplets evaporate and clouds cannot form — giving clear skies and light winds, hot in summer but cold and frosty in winter.",
       "difficulty": "medium"
     },
@@ -244,11 +244,11 @@
       "stem": "The forecast says 'a fresh northerly wind'. Which way is the wind blowing?",
       "choices": [
         "Towards the north",
-        "From the north, towards the south",
         "From the south, towards the north",
-        "It is not possible to tell"
+        "It is not possible to tell",
+        "From the north, towards the south"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Winds are named after the direction they blow FROM, not towards. A northerly comes from the north — which is why northerlies bring cold Arctic air to Britain.",
       "difficulty": "easy"
     },
@@ -256,12 +256,12 @@
       "id": "geo-yr7-weather-climate-intro-q11",
       "stem": "Which feature of a city helps create the 'urban heat island' microclimate?",
       "choices": [
-        "Large lakes cooling the air",
         "Dark roads and buildings absorbing and storing heat, traffic releasing heat, and tall buildings blocking cooling winds",
+        "Large lakes cooling the air",
         "Trees shading every street",
         "The higher altitude of city centres"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Tarmac and concrete store daytime heat and release it at night, vehicles and heating add more, and buildings shelter the city from cooling breezes — so city centres can be several degrees warmer than the countryside around them.",
       "difficulty": "medium"
     },
@@ -269,12 +269,12 @@
       "id": "geo-yr7-weather-climate-intro-q12",
       "stem": "A warm front and then a cold front pass over a town, one after the other. Which sequence of temperature and weather is correct?",
       "choices": [
-        "Steady rain then milder → brief heavy showers then cooler and clearer",
         "Heavy showers then colder → steady rain then milder",
+        "Steady rain then milder → brief heavy showers then cooler and clearer",
         "Continuous sunshine throughout",
         "Snow then hail then fog"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "A warm front brings gradual cloud and steady rain followed by milder air. The cold front behind it brings a narrow band of short, heavy showers as warm air is forced up sharply, then cooler, brighter, showery air.",
       "difficulty": "hard"
     },
@@ -283,11 +283,11 @@
       "stem": "Two weather stations record rainfall on the same day. Station A (on the windward side of a hill) records 24 mm; Station B (on the leeward side) records 3 mm. What explains the difference?",
       "choices": [
         "Station B's rain gauge must be broken",
-        "Moist air rose and rained over the windward slope; the descending air on the leeward side warmed and dried, leaving B in a rain shadow",
         "Station A is nearer the sea, and rainfall always increases closer to the sea",
+        "Moist air rose and rained over the windward slope; the descending air on the leeward side warmed and dried, leaving B in a rain shadow",
         "Convectional rainfall only happens on windward slopes"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "This is classic relief rainfall. Forced ascent wrings moisture out of the air on the windward side; by the time the air descends to Station B it is warmer and drier, so leeward locations get far less rain — the rain shadow effect.",
       "difficulty": "hard"
     },
@@ -295,12 +295,12 @@
       "id": "geo-yr7-weather-climate-intro-q14",
       "stem": "A gardener notices that frost forms on open lawn but never beside the south-facing brick wall of the house. What is the best explanation?",
       "choices": [
-        "The wall creates a microclimate: it absorbs heat by day and releases it at night, and shelters the strip from cold winds",
         "Frost only forms on grass, never on soil",
         "The wall attracts more rainfall, which prevents frost",
-        "South-facing walls reflect frost back into the sky"
+        "South-facing walls reflect frost back into the sky",
+        "The wall creates a microclimate: it absorbs heat by day and releases it at night, and shelters the strip from cold winds"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Brick stores solar heat during the day and radiates it overnight, while the wall also shelters the area from wind. This creates a warmer microclimate that keeps the strip frost-free — why gardeners grow tender plants against sunny walls.",
       "difficulty": "hard"
     },
@@ -308,12 +308,12 @@
       "id": "geo-yr7-weather-climate-intro-q15",
       "stem": "A barometer falls steadily from 1015 mb to 985 mb over 24 hours, and isobars on the forecast chart close together. What should you expect?",
       "choices": [
-        "Settled, sunny, calm weather as high pressure builds",
         "An approaching depression: rising air bringing thickening cloud, strengthening winds and rain",
+        "Settled, sunny, calm weather as high pressure builds",
         "No change — pressure has no effect on weather",
         "Immediate frost and clear skies"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Falling pressure means air is rising — the signature of an approaching low-pressure system (depression). Tight isobars show a steep pressure gradient, so strong winds will accompany the cloud and rain.",
       "difficulty": "hard"
     }

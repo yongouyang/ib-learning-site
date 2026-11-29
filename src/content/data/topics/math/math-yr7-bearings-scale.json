@@ -126,11 +126,11 @@
       "stem": "Which of these is the correct three-figure bearing for due south?",
       "choices": [
         "$090^\\circ$",
-        "$180^\\circ$",
         "$270^\\circ$",
+        "$180^\\circ$",
         "$360^\\circ$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "South is a half-turn clockwise from north, which is $180^\\circ$. It is already three figures, so it is written as $180^\\circ$.",
       "difficulty": "easy",
       "variantOf": "cardinal-direction-bearing"
@@ -139,12 +139,12 @@
       "id": "math-yr7-bearings-scale-bs-q2",
       "stem": "What is $7^\\circ$ written as a three-figure bearing?",
       "choices": [
-        "$007^\\circ$",
         "$070^\\circ$",
+        "$007^\\circ$",
         "$700^\\circ$",
         "$77^\\circ$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Three-figure bearings use leading zeros. Therefore $7^\\circ$ is written as $007^\\circ$.",
       "difficulty": "easy",
       "variantOf": "three-figure-notation"
@@ -293,12 +293,12 @@
       "id": "math-yr7-bearings-scale-bs-q13",
       "stem": "A map has scale $1 : 100\\,000$. How many kilometres does $1$ cm represent?",
       "choices": [
-        "$0.1$ km",
         "$1$ km",
+        "$0.1$ km",
         "$10$ km",
         "$100$ km"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "$1$ cm represents $100\\,000$ cm. Since $100\\,000$ cm = $1$ km, the answer is $1$ km.",
       "difficulty": "medium",
       "variantOf": "scale-ratio-interpretation"
@@ -434,11 +434,11 @@
       "stem": "On a map, $5$ cm represents $2$ km. What is the scale written as a ratio?",
       "choices": [
         "$1 : 4\\,000$",
-        "$1 : 400\\,000$",
         "$1 : 40\\,000$",
+        "$1 : 400\\,000$",
         "$1 : 100\\,000$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "$2$ km = $200\\,000$ cm. If $5$ cm represents $200\\,000$ cm, then $1$ cm represents $200\\,000 \\div 5 = 40\\,000$ cm, giving a scale of $1 : 40\\,000$.",
       "difficulty": "hard",
       "variantOf": "real-to-scale-ratio"

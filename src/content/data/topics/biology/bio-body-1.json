@@ -156,12 +156,12 @@
       "id": "bio-body-1-q1",
       "stem": "Where does the absorption of digested food mainly occur?",
       "choices": [
+        "Small intestine",
         "Stomach",
         "Large intestine",
-        "Small intestine",
         "Oesophagus"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The small intestine has millions of villi providing a huge surface area for absorbing glucose, amino acids, fatty acids, and glycerol into the blood.",
       "difficulty": "easy"
     },
@@ -170,11 +170,11 @@
       "stem": "Which enzyme begins digesting starch in the mouth?",
       "choices": [
         "Protease",
-        "Lipase",
         "Amylase",
+        "Lipase",
         "Pepsin"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Salivary amylase in saliva starts breaking down starch into maltose while food is being chewed.",
       "difficulty": "easy"
     },
@@ -183,11 +183,11 @@
       "stem": "What four features make alveoli efficient at gas exchange?",
       "choices": [
         "Thick walls, small surface area, dry surface, poor blood supply",
-        "Large surface area, thin walls (one cell thick), moist surface, rich blood supply",
         "Medium surface area, thick walls, acidic surface, moderate blood supply",
+        "Large surface area, thin walls (one cell thick), moist surface, rich blood supply",
         "Large surface area, thick muscular walls, dry surface, lymphatic supply"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Alveoli are adapted with huge surface area, extremely thin walls (short diffusion pathway), a moist lining (gases dissolve), and dense capillary networks (maintain concentration gradients).",
       "difficulty": "easy"
     },
@@ -197,10 +197,10 @@
       "choices": [
         "To the entire body (systemic circulation)",
         "Back to the left atrium",
-        "To the lungs (pulmonary circulation)",
-        "Only to the brain"
+        "Only to the brain",
+        "To the lungs (pulmonary circulation)"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "The right ventricle pumps deoxygenated blood to the lungs via the pulmonary artery to pick up oxygen.",
       "difficulty": "easy"
     },
@@ -208,12 +208,12 @@
       "id": "bio-body-1-q5",
       "stem": "Which blood vessel carries blood back to the heart and has valves to prevent backflow?",
       "choices": [
+        "Vein",
         "Artery",
         "Capillary",
-        "Vein",
         "Aorta"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Veins return blood to the heart at low pressure. Valves inside veins ensure blood flows in one direction only, preventing backflow.",
       "difficulty": "easy"
     },
@@ -236,10 +236,10 @@
       "choices": [
         "Water",
         "Glucose",
-        "Urea",
-        "Large proteins"
+        "Large proteins",
+        "Urea"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "explanation": "Ultrafiltration in the glomerulus filters out small molecules (water, glucose, salts, urea). Large molecules like proteins and blood cells are too big to pass through and remain in the blood.",
       "difficulty": "medium"
     },
@@ -248,11 +248,11 @@
       "stem": "Why must the biceps relax when the triceps contracts?",
       "choices": [
         "So both muscles can rest alternately",
-        "Because muscles work in antagonistic pairs — one must relax for the other to pull the bone in the opposite direction",
         "Because the triceps is stronger and overrides the biceps",
-        "To prevent the joint from dislocating"
+        "To prevent the joint from dislocating",
+        "Because muscles work in antagonistic pairs — one must relax for the other to pull the bone in the opposite direction"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Muscles can only pull (contract), never push. To extend the arm, the triceps contracts while the biceps relaxes. They are an antagonistic pair.",
       "difficulty": "medium"
     },
@@ -260,12 +260,12 @@
       "id": "bio-body-1-q9",
       "stem": "During exercise, which two body systems work together MOST directly to deliver oxygen to muscles?",
       "choices": [
-        "Digestive and excretory",
         "Respiratory and circulatory",
+        "Digestive and excretory",
         "Skeletal and nervous",
         "Endocrine and digestive"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The respiratory system brings oxygen into the lungs, and the circulatory system transports it via the blood to working muscles.",
       "difficulty": "medium"
     },
@@ -274,11 +274,11 @@
       "stem": "What is the role of bile in digestion?",
       "choices": [
         "It digests starch into glucose",
-        "It kills bacteria in food",
         "It emulsifies fats — breaking large fat droplets into smaller ones — increasing surface area for lipase to work",
+        "It kills bacteria in food",
         "It neutralises stomach acid in the large intestine"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Bile (produced by the liver, stored in the gall bladder) emulsifies fats. It does NOT chemically digest fats — it physically breaks them into smaller droplets so lipase has more surface area to work on.",
       "difficulty": "easy"
     },
@@ -301,10 +301,10 @@
       "choices": [
         "It pumps blood to the lungs which have high resistance",
         "It receives blood from the whole body at high pressure",
-        "It must pump blood around the entire body (systemic circulation), requiring greater force",
-        "It has to overcome gravity to pump blood to the brain"
+        "It has to overcome gravity to pump blood to the brain",
+        "It must pump blood around the entire body (systemic circulation), requiring greater force"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "The left ventricle pumps oxygenated blood to the whole body (systemic circulation), needing much greater pressure than the right ventricle, which only pumps to the nearby lungs.",
       "difficulty": "medium"
     },
@@ -312,12 +312,12 @@
       "id": "bio-body-1-q13",
       "stem": "If the air temperature drops to 5°C, which homeostatic response will the body trigger?",
       "choices": [
+        "Shivering — rapid, involuntary muscle contractions generating heat",
         "Vasodilation — blood vessels widen to lose heat",
         "Sweating to warm the skin",
-        "Shivering — rapid, involuntary muscle contractions generating heat",
         "Decreased metabolic rate to conserve energy"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Shivering generates heat through rapid muscle contractions. The body also triggers vasoconstriction (narrowing blood vessels near the skin) to reduce heat loss.",
       "difficulty": "hard"
     },
@@ -326,11 +326,11 @@
       "stem": "Which part of a neuron is insulated by the myelin sheath, and what is the benefit?",
       "choices": [
         "The dendrites — helps them receive more signals",
-        "The cell body — protects the nucleus",
         "The axon — speeds up the transmission of electrical impulses",
+        "The cell body — protects the nucleus",
         "The axon terminals — helps release more neurotransmitter"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The myelin sheath insulates the axon, allowing electrical impulses to jump between gaps (nodes of Ranvier) — this is called saltatory conduction, and it dramatically increases transmission speed.",
       "difficulty": "hard"
     },
@@ -339,11 +339,11 @@
       "stem": "A patient has a condition where their kidneys fail to filter blood properly. Which treatment replicates the function of nephrons?",
       "choices": [
         "Insulin injections",
-        "Dialysis — a machine filters the patient's blood outside the body",
         "Taking digestive enzyme supplements",
+        "Dialysis — a machine filters the patient's blood outside the body",
         "A heart pacemaker"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Dialysis replicates kidney function by passing the patient's blood through a selectively permeable membrane in a machine. Waste products (urea, excess salts) diffuse out while blood cells and proteins are retained.",
       "difficulty": "hard"
     }

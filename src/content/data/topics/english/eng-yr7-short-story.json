@@ -127,11 +127,11 @@
       "stem": "What mainly distinguishes a short story from a novel?",
       "choices": [
         "It has no characters",
-        "It focuses on a single event or effect and can be read in one sitting",
         "It is always true",
-        "It has no plot"
+        "It has no plot",
+        "It focuses on a single event or effect and can be read in one sitting"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Short stories are defined by economy and a narrow focus on one event, conflict or effect — not by lacking plot or characters.",
       "difficulty": "easy"
     },
@@ -139,12 +139,12 @@
       "id": "eng-yr7-short-story-q2",
       "stem": "What does 'economy' mean in a short story?",
       "choices": [
-        "The story is about money",
         "No words are wasted; every sentence earns its place",
+        "The story is about money",
         "The story is very cheap to print",
         "The writer uses only short words"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Economy means compression: because space is tight, every detail and sentence is chosen to carry maximum meaning.",
       "difficulty": "easy"
     },
@@ -153,11 +153,11 @@
       "stem": "Which of these openings is the strongest hook for a short story?",
       "choices": [
         "It was a Tuesday and the weather was mild.",
-        "Let me tell you about the town I grew up in.",
         "The note on my desk said only: Don't go home.",
+        "Let me tell you about the town I grew up in.",
         "I was born in a small house near the sea."
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The note creates instant mystery and tension — the reader immediately needs to know who wrote it and why. The others are slow, static openings.",
       "difficulty": "medium"
     },
@@ -166,11 +166,11 @@
       "stem": "Starting a story in the middle of the action is called:",
       "choices": [
         "Foreshadowing",
-        "In medias res",
         "A twist ending",
+        "In medias res",
         "Pathetic fallacy"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "In medias res is the technique of plunging straight into the action and filling in background later — a common short-story hook.",
       "difficulty": "easy"
     },
@@ -179,11 +179,11 @@
       "stem": "'Mr Afolabi ironed his shoelaces.' What does this single detail achieve?",
       "choices": [
         "It tells us nothing useful about him",
-        "It economically reveals a controlling, meticulous personality",
         "It shows he is wealthy",
-        "It is a mistake — shoelaces cannot be ironed"
+        "It is a mistake — shoelaces cannot be ironed",
+        "It economically reveals a controlling, meticulous personality"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "A telling detail like this lets a writer suggest a whole character — his need for order and control — in just a few words.",
       "difficulty": "medium"
     },
@@ -191,12 +191,12 @@
       "id": "eng-yr7-short-story-q6",
       "stem": "In a compressed short-story structure, which part is usually the briefest?",
       "choices": [
+        "The resolution",
         "The climax",
         "The setup",
-        "The resolution",
         "They are all exactly equal in length"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Short stories often end quickly — sometimes on a single revealing line — because the point is the moment of change, not a long tidy-up.",
       "difficulty": "medium"
     },
@@ -205,11 +205,11 @@
       "stem": "A good twist ending should:",
       "choices": [
         "Come from nowhere so the reader is shocked",
-        "Contradict everything that happened earlier",
         "Reframe the story so earlier clues suddenly make sense",
+        "Contradict everything that happened earlier",
         "Introduce a brand-new character in the final line"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "A true twist is surprising first time and obvious in hindsight — the clues were planted, so the ending reframes rather than contradicts the story.",
       "difficulty": "medium"
     },
@@ -218,11 +218,11 @@
       "stem": "What is foreshadowing?",
       "choices": [
         "A summary of the plot on the first page",
-        "Hints planted earlier that pay off later in the story",
         "Describing shadows in the setting",
+        "Hints planted earlier that pay off later in the story",
         "The longest paragraph in the story"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Foreshadowing seeds clues — objects, remarks, images — whose significance only becomes clear when the story develops or twists.",
       "difficulty": "easy"
     },
@@ -231,11 +231,11 @@
       "stem": "'The footsteps stopped. I held my breath. Nothing. Then the handle turned.' How does the sentence structure create tension here?",
       "choices": [
         "Long sentences make the moment feel dreamy",
-        "Short, clipped sentences mimic a racing heartbeat and stretch the moment",
         "The sentences are all questions, which confuses us",
-        "The lack of full stops speeds everything up"
+        "The lack of full stops speeds everything up",
+        "Short, clipped sentences mimic a racing heartbeat and stretch the moment"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The clipped sentences slow the pace of reading to match the held breath — a deliberate pacing choice that heightens suspense.",
       "difficulty": "medium"
     },
@@ -243,12 +243,12 @@
       "id": "eng-yr7-short-story-q10",
       "stem": "Why do short stories often slow down and add detail just before the climax?",
       "choices": [
-        "To pad out the word count",
         "To zoom into the crucial moment and build maximum tension",
+        "To pad out the word count",
         "Because writers run out of ideas",
         "To introduce new characters"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Slowing down near the climax magnifies the turning point: the closer the moment of change, the more closely we are made to look.",
       "difficulty": "medium"
     },
@@ -270,11 +270,11 @@
       "stem": "Why do short stories especially reward a second reading?",
       "choices": [
         "They are too short to understand the first time",
-        "Clues, foreshadowing and telling details become visible once you know the whole arc",
         "The first reading never makes sense",
+        "Clues, foreshadowing and telling details become visible once you know the whole arc",
         "Teachers require it"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Because the form is so compressed, details carry double meanings that only reveal themselves once you know where the story is heading.",
       "difficulty": "medium"
     },
@@ -283,11 +283,11 @@
       "stem": "Which is the best annotation habit when close-reading a short story?",
       "choices": [
         "Highlight every line so nothing is missed",
-        "Annotate selectively and always note why a detail matters",
         "Only underline the dialogue",
-        "Write a full summary of each page"
+        "Write a full summary of each page",
+        "Annotate selectively and always note why a detail matters"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Good annotation links a specific technique or detail to its effect; highlighting everything makes nothing stand out and records no thinking.",
       "difficulty": "medium"
     },
@@ -295,12 +295,12 @@
       "id": "eng-yr7-short-story-q14",
       "stem": "A story opens: 'We buried the box at midnight, and by morning my brother was gone.' On first reading, you skip past 'the box'. What does close reading train you to do instead?",
       "choices": [
-        "Ignore small nouns — they are rarely important",
         "Flag unexplained details as possible clues and return to them",
+        "Ignore small nouns — they are rarely important",
         "Look up every noun in a dictionary",
         "Rewrite the sentence in your own words"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "In an economical form, an unexplained object is usually deliberate — close readers mark such details and check how they pay off later.",
       "difficulty": "hard"
     },
@@ -309,11 +309,11 @@
       "stem": "A writer wants to show a character is lonely without saying so. Which option uses short-story economy best?",
       "choices": [
         "She was extremely lonely and had no friends at all.",
-        "Loneliness was her constant companion throughout her life.",
         "She set two cups out for tea, then put one back.",
+        "Loneliness was her constant companion throughout her life.",
         "She felt sad about being alone every single day."
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "The gesture of the second cup implies loneliness through one precise, telling detail — showing rather than telling, in very few words.",
       "difficulty": "hard"
     }

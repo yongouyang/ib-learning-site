@@ -127,11 +127,11 @@
       "stem": "What is a pixel?",
       "choices": [
         "A type of image file",
-        "The smallest single-colour square that makes up a digital image",
         "A tool for drawing freehand selections",
-        "A measure of how fast an image downloads"
+        "A measure of how fast an image downloads",
+        "The smallest single-colour square that makes up a digital image"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Raster images are grids of pixels, each one a single colour. Enough tiny squares viewed together blend into a continuous-looking photograph.",
       "difficulty": "easy"
     },
@@ -139,12 +139,12 @@
       "id": "ict-yr7-image-editing-q2",
       "stem": "Which file format can store a transparent background?",
       "choices": [
-        "JPEG",
         "PNG",
+        "JPEG",
         "Both JPEG and PNG",
         "Neither — transparency needs special hardware"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "PNG supports transparency (an alpha channel); JPEG does not. That is why logos and cut-out graphics for websites are saved as PNG rather than JPEG.",
       "difficulty": "easy"
     },
@@ -180,10 +180,10 @@
       "choices": [
         "No one — anything online is free to use",
         "The search engine that found it",
-        "The person who created the image, unless they have licensed it for reuse",
-        "Whoever downloads it first"
+        "Whoever downloads it first",
+        "The person who created the image, unless they have licensed it for reuse"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Copyright belongs automatically to the creator, with or without a © symbol. You need their permission or a licence such as Creative Commons before reusing the image.",
       "difficulty": "medium"
     },
@@ -191,12 +191,12 @@
       "id": "ict-yr7-image-editing-q6",
       "stem": "A club wants a logo that will be printed on pens and also on a huge banner. Why should the artwork be a vector?",
       "choices": [
-        "Vectors always have more colours than photos",
         "Vectors are stored as mathematical shapes, so they stay crisp at any size",
+        "Vectors always have more colours than photos",
         "Vectors are smaller than every raster file",
         "Printers refuse to print raster images"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "A vector is described by points, lines and curves rather than pixels, so enlarging it to banner size just redraws the shapes — no pixelation. A raster logo would blur when scaled up.",
       "difficulty": "medium"
     },
@@ -218,11 +218,11 @@
       "stem": "Why do editors prefer cutting out a subject with a mask instead of the eraser tool?",
       "choices": [
         "Masks make the file smaller",
-        "Masking hides pixels non-destructively, so hidden areas can be brought back later",
         "The eraser cannot follow curved edges",
+        "Masking hides pixels non-destructively, so hidden areas can be brought back later",
         "Masks automatically improve the lighting"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The eraser deletes pixels permanently; a mask only conceals them. Painting white back over the mask restores anything hidden, which makes experimenting and correcting mistakes safe.",
       "difficulty": "medium"
     },
@@ -230,12 +230,12 @@
       "id": "ict-yr7-image-editing-q9",
       "stem": "What is the difference between cropping and resizing an image?",
       "choices": [
-        "Cropping cuts away edges to reframe the image; resizing changes the pixel dimensions of the whole image",
         "Cropping changes the colours; resizing changes the format",
         "They are two names for the same tool",
-        "Cropping is only for vector images; resizing is only for raster"
+        "Cropping is only for vector images; resizing is only for raster",
+        "Cropping cuts away edges to reframe the image; resizing changes the pixel dimensions of the whole image"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Cropping removes border areas (and their pixels) to improve composition, while resizing scales every pixel dimension up or down. Both permanently reduce detail when they shrink the image.",
       "difficulty": "medium"
     },
@@ -243,12 +243,12 @@
       "id": "ict-yr7-image-editing-q10",
       "stem": "What does the magic wand tool select when you click on an area of plain blue sky?",
       "choices": [
+        "All connected pixels of a similar colour to the one clicked",
         "Only the exact pixel you clicked",
         "A rectangle around the sky",
-        "All connected pixels of a similar colour to the one clicked",
         "Every blue pixel in every layer at once"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "The magic wand grows a selection across neighbouring pixels whose colour is similar enough (within the tolerance setting) to the clicked pixel — ideal for plain backgrounds like skies.",
       "difficulty": "medium"
     },
@@ -257,11 +257,11 @@
       "stem": "A flat, two-colour icon must appear on a website at many different sizes, always perfectly sharp. Which format is the best choice?",
       "choices": [
         "JPEG, because it compresses well",
-        "PNG, because it is lossless",
         "SVG, because as a vector it scales to any size without losing quality",
+        "PNG, because it is lossless",
         "A very high-resolution raster file"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "SVG is a vector format: the icon is stored as shapes, so every size is rendered crisply from one tiny file. Even a high-resolution raster blurs once scaled beyond its original pixels.",
       "difficulty": "hard"
     },
@@ -270,11 +270,11 @@
       "stem": "You paste a cut-out photo of a person, shot in warm evening sunlight, into a cold blue snow scene. Which set of fixes makes the montage most convincing?",
       "choices": [
         "Enlarge the person and add a bright outline",
-        "Adjust the person's colours towards the scene's tones, match the scale and perspective, and paint a soft shadow consistent with the scene's light",
         "Increase the saturation of both images",
+        "Adjust the person's colours towards the scene's tones, match the scale and perspective, and paint a soft shadow consistent with the scene's light",
         "Flatten the image immediately so the layers merge"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Believable montages match lighting direction, colour temperature, scale and perspective, and ground pasted objects with shadows. Colour-shifting the warm subject towards the cool scene is essential; outlines and saturation only expose the edit.",
       "difficulty": "hard"
     },
@@ -284,10 +284,10 @@
       "choices": [
         "The printer ran out of ink",
         "The JPEG format always prints badly",
-        "The image had too few pixels for that size, so the computer had to invent extra pixels by guessing",
-        "The image contained too many layers"
+        "The image contained too many layers",
+        "The image had too few pixels for that size, so the computer had to invent extra pixels by guessing"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Raster images have fixed pixel counts. Stretching 60,000 pixels over a large poster forces interpolation to fabricate detail, producing pixelation and blur. Printing needs a high-resolution original (around 300 pixels per inch).",
       "difficulty": "hard"
     },
@@ -295,12 +295,12 @@
       "id": "ict-yr7-image-editing-q14",
       "stem": "A classmate uses a photo labelled \"Creative Commons — attribution required\" in a school slideshow but does not credit the photographer. What is the problem?",
       "choices": [
-        "None — Creative Commons means no conditions apply",
         "The licence allows reuse only if the creator is credited, so omitting attribution breaks the licence terms",
+        "None — Creative Commons means no conditions apply",
         "Creative Commons images can never be used in schools",
         "The slideshow must be deleted from the internet"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "CC licences grant permission in advance but carry stated conditions; the attribution condition requires naming the creator. Using the image without credit breaches the licence, so the fix is simply to add the credit.",
       "difficulty": "hard"
     },

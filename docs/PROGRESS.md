@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-11-29 — Learning-journey production hardening verified
+Git HEAD: `b0942d8` (develop + main, tree dirty: Year 7 assessment batch)
+Done: deployed opt-in learning journeys and the privacy/scale hardening to dev and prod. Verified deployed IAM and confirmed SNS alarms; disposable-account smoke covered 1,205-event export in 500/500/205 pages, concurrent ingest/opt-out with zero residual rows, and account deletion with complete user/event cleanup on both environments.
+Verified: dev CI/CD 46163823207 and prod 46259003203 PASS; both live builds `b0942d8`; write/erasure alarms OK; all dev/prod smoke checks PASS.
+Next: finish Year 7 choice rotation, six-topic written coverage and KS3 paper tagging; then resume real-usage analysis and live AI quality.
+Notes: temporary users/sessions/events were removed; no real-user account deletion, OTP email or local Terraform apply.
+
+---
+
 ## 2026-11-28 — Learning-journey privacy and scale hardening
 Git HEAD: `eba2438` (develop, tree dirty)
 Done: closed opt-out/delete versus in-flight ingest races with strong session/user reads, post-write consent revalidation and targeted cleanup; account deletion now disables collection first. Added 500-row cursor exports, 100-key/25-item bounded batch erasure with retries, least-privilege IAM updates, and CloudWatch write/erasure alarms through the confirmed operations SNS topic.

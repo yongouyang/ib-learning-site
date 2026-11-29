@@ -127,11 +127,11 @@
       "stem": "Which of these statements is a prediction rather than a hypothesis?",
       "choices": [
         "Objects fall because gravity pulls them towards the Earth.",
-        "Friction slows moving objects by converting kinetic energy to heat.",
         "If the ramp is made steeper, the toy car will take less time to reach the bottom.",
+        "Friction slows moving objects by converting kinetic energy to heat.",
         "Air resistance increases as an object moves faster."
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "A prediction states what will happen to the measured variable in a specific experiment. The other statements are hypotheses — general explanations of why things happen.",
       "difficulty": "hard"
     },
@@ -140,11 +140,11 @@
       "stem": "A student investigates how the angle of a ramp affects the time a toy car takes to roll down it. What is the independent variable?",
       "choices": [
         "The time taken to roll down",
-        "The angle of the ramp",
         "The mass of the toy car",
+        "The angle of the ramp",
         "The length of the ramp"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "The independent variable is the one the student deliberately changes — the ramp angle. The time is the dependent variable, and the car's mass and ramp length should be controlled.",
       "difficulty": "easy"
     },
@@ -154,10 +154,10 @@
       "choices": [
         "The angle of the ramp",
         "The time the car takes",
-        "The position on the ramp where the car is released",
-        "The number of readings taken"
+        "The number of readings taken",
+        "The position on the ramp where the car is released"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "The release position must stay the same so that only the angle affects the time. The angle is the independent variable and the time is the dependent variable, so neither can be controlled.",
       "difficulty": "medium"
     },
@@ -165,12 +165,12 @@
       "id": "phys-working-scientifically-1-q4",
       "stem": "What makes an experiment a valid (fair) test?",
       "choices": [
-        "Using the most expensive equipment available",
         "Changing only the independent variable while keeping all other variables constant",
+        "Using the most expensive equipment available",
         "Changing several variables at once to save time",
         "Taking only one reading for each value"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "A valid test changes just one variable and controls the rest, so any change in the dependent variable must be caused by the independent variable. Changing several variables at once makes the cause impossible to identify.",
       "difficulty": "easy"
     },
@@ -178,12 +178,12 @@
       "id": "phys-working-scientifically-1-q5",
       "stem": "What does it mean for a measurement to be accurate?",
       "choices": [
-        "It is close to the true value.",
         "It is close to the other repeat readings.",
+        "It is close to the true value.",
         "It is written to many decimal places.",
         "It was taken with a digital meter."
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Accuracy is about closeness to the true value. Readings close to each other are precise, which is a different idea — precise readings can still all be wrong.",
       "difficulty": "medium"
     },
@@ -205,11 +205,11 @@
       "stem": "A stopwatch always starts counting from 0.5 s instead of zero, so every time recorded is 0.5 s too long. What type of error is this?",
       "choices": [
         "Random error",
-        "Systematic error",
         "Parallax error",
-        "Human error that repeats will remove"
+        "Human error that repeats will remove",
+        "Systematic error"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Every reading is shifted by the same amount in the same direction, which is the definition of a systematic error. Repeating and averaging cannot remove it — the stopwatch must be fixed.",
       "difficulty": "medium"
     },
@@ -217,12 +217,12 @@
       "id": "phys-working-scientifically-1-q8",
       "stem": "Which of these is most likely to cause a random error?",
       "choices": [
+        "Reading the level of liquid in a measuring cylinder while viewing it from above",
         "A balance that was not reset to zero",
         "Measuring from the worn end of a ruler instead of the zero mark",
-        "Reading the level of liquid in a measuring cylinder while viewing it from above",
         "Using a stopwatch that runs slow"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "explanation": "Viewing the scale from the wrong angle (parallax) makes individual readings randomly too high or too low. The other options shift every reading by the same amount, so they are systematic errors.",
       "difficulty": "hard"
     },
@@ -244,11 +244,11 @@
       "stem": "What does it mean if experimental data is reproducible?",
       "choices": [
         "You get similar results when you repeat the experiment yourself.",
-        "Someone else gets similar results when they follow your method.",
         "The results contain no outliers.",
+        "Someone else gets similar results when they follow your method.",
         "The results match the prediction exactly."
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "Reproducible means a different person can get similar results using your method. Getting similar results when YOU repeat the experiment is called repeatable.",
       "difficulty": "medium"
     },
@@ -258,10 +258,10 @@
       "choices": [
         "A bar chart",
         "A pie chart",
-        "A line graph",
-        "A pictogram"
+        "A pictogram",
+        "A line graph"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "A line graph is used when both the independent and dependent variables are continuous, such as time and temperature. Bar charts and pie charts are for categoric or discrete data.",
       "difficulty": "easy"
     },
@@ -269,12 +269,12 @@
       "id": "phys-working-scientifically-1-q12",
       "stem": "A student counts how many cars of each colour pass the school gate. Which chart is most appropriate?",
       "choices": [
-        "A line graph",
         "A bar chart",
+        "A line graph",
         "A scatter graph with a line of best fit",
         "A distance-time graph"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Car colour is categoric data (words, not numbers), so a bar chart is the right choice. Line graphs need two continuous variables.",
       "difficulty": "easy"
     },
@@ -283,11 +283,11 @@
       "stem": "When drawing a line of best fit, what should you do with an outlier?",
       "choices": [
         "Make sure the line passes through it.",
-        "Join it to its neighbouring points with a ruler.",
         "Ignore it when drawing the line.",
+        "Join it to its neighbouring points with a ruler.",
         "Move it closer to the other points."
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Outliers are ignored when drawing a line of best fit; including one would distort the line. Data points must never be moved or altered.",
       "difficulty": "easy"
     },
@@ -295,12 +295,12 @@
       "id": "phys-working-scientifically-1-q14",
       "stem": "A force of $600$ N acts on an area of $3$ m$^2$. Using $\\text{pressure} = \\dfrac{\\text{force}}{\\text{area}}$, what is the pressure?",
       "choices": [
-        "$200$ N/m$^2$",
         "$1800$ N/m$^2$",
         "$0.005$ N/m$^2$",
+        "$200$ N/m$^2$",
         "$603$ N/m$^2$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Pressure $= 600 \\div 3 = 200$ N/m$^2$ (pascals). The answer $1800$ comes from multiplying instead of dividing; check which way round the formula goes.",
       "difficulty": "medium"
     },
@@ -308,12 +308,12 @@
       "id": "phys-working-scientifically-1-q15",
       "stem": "What happens during peer review?",
       "choices": [
-        "Scientists check each other's methods, results and conclusions before research is accepted.",
         "Students mark each other's homework in class.",
         "A scientist repeats their own experiment to check the mean.",
-        "Journalists rewrite scientific findings to make them more exciting."
+        "Journalists rewrite scientific findings to make them more exciting.",
+        "Scientists check each other's methods, results and conclusions before research is accepted."
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Peer review is other scientists examining new research — its method, accuracy of results and conclusions — to check it is valid and free from bias before it is widely accepted.",
       "difficulty": "easy"
     }

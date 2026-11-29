@@ -196,6 +196,235 @@
       ],
       "modelAnswer": "The increased price is $110\\%$ of the original price. Divide £66 by $1.10$ to find $100\\%$: $66 \\div 1.10 = 60$. The original price was £60.",
       "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q17",
+      "topicId": "math-yr7-negative-numbers",
+      "stem": "Work out $-7 + 12$.",
+      "marks": 2,
+      "markscheme": [
+        "M1: correct directed-number addition, such as $12 - 7$",
+        "A1: final answer $5$"
+      ],
+      "modelAnswer": "Start at $-7$ and move $12$ places in the positive direction. This is equivalent to $12 - 7$, so the answer is $5$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q18",
+      "topicId": "math-yr7-negative-numbers",
+      "stem": "Work out $8 - (-5) \\times 3$.",
+      "marks": 3,
+      "markscheme": [
+        "M1: multiplication completed first: $(-5) \\times 3 = -15$",
+        "M1: subtraction rewritten as $8 + 15$",
+        "A1: $23$"
+      ],
+      "modelAnswer": "Multiplication comes before subtraction: $(-5) \\times 3 = -15$. The calculation becomes $8 - (-15) = 8 + 15$, giving $23$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q19",
+      "topicId": "math-yr7-negative-numbers",
+      "stem": "The temperature was $-6^\\circ\\text{C}$ at 23:00. It fell by $4^\\circ\\text{C}$ by 02:00, then rose by $9^\\circ\\text{C}$ by 08:00. What was the temperature at 08:00?",
+      "marks": 3,
+      "markscheme": [
+        "M1: temperature at 02:00 calculated as $-6 - 4 = -10$",
+        "M1: rise applied: $-10 + 9$",
+        "A1: $-1^\\circ\\text{C}$"
+      ],
+      "modelAnswer": "A fall of $4^\\circ\\text{C}$ takes the temperature to $-6 - 4 = -10^\\circ\\text{C}$. A rise of $9^\\circ\\text{C}$ then gives $-10 + 9 = -1$, so the temperature at 08:00 was $-1^\\circ\\text{C}$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q20",
+      "topicId": "math-yr7-factors-multiples",
+      "stem": "Write down all the factors of $18$.",
+      "marks": 2,
+      "markscheme": [
+        "B1: at least four correct factors with no incorrect factors",
+        "B1: complete list $1, 2, 3, 6, 9, 18$"
+      ],
+      "modelAnswer": "Use factor pairs: $1 \\times 18 = 18$, $2 \\times 9 = 18$ and $3 \\times 6 = 18$. Therefore the factors are $1, 2, 3, 6, 9$ and $18$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q21",
+      "topicId": "math-yr7-factors-multiples",
+      "stem": "Find the highest common factor of $42$ and $70$.",
+      "marks": 3,
+      "markscheme": [
+        "M1: prime factorisations $42 = 2 \\times 3 \\times 7$ and $70 = 2 \\times 5 \\times 7$",
+        "M1: common prime factors $2$ and $7$ multiplied",
+        "A1: $14$"
+      ],
+      "modelAnswer": "Write $42 = 2 \\times 3 \\times 7$ and $70 = 2 \\times 5 \\times 7$. The shared prime factors are $2$ and $7$, so the highest common factor is $2 \\times 7 = 14$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q22",
+      "topicId": "math-yr7-factors-multiples",
+      "stem": "One bus leaves a station every $18$ minutes and another leaves every $24$ minutes. Both leave together at 09:00. At what time do they next leave together?",
+      "marks": 3,
+      "markscheme": [
+        "M1: multiples or prime factors used to find the LCM of $18$ and $24$",
+        "A1: LCM $= 72$ minutes",
+        "A1: 10:12"
+      ],
+      "modelAnswer": "Since $18 = 2 \\times 3^2$ and $24 = 2^3 \\times 3$, the LCM is $2^3 \\times 3^2 = 72$ minutes. Adding $72$ minutes, or $1$ hour $12$ minutes, to 09:00 gives 10:12.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q23",
+      "topicId": "math-yr7-rounding-estimation",
+      "stem": "Round $46\\,728$ to the nearest $100$.",
+      "marks": 2,
+      "markscheme": [
+        "M1: hundreds and tens digits identified, with the tens digit $2$ used to round down",
+        "A1: $46\\,700$"
+      ],
+      "modelAnswer": "The hundreds digit is $7$ and the next digit is $2$. Because $2$ is less than $5$, round down, replacing the last two digits with zeros: $46\\,728$ becomes $46\\,700$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q24",
+      "topicId": "math-yr7-rounding-estimation",
+      "stem": "Round $0.06748$ correct to $2$ significant figures.",
+      "marks": 2,
+      "markscheme": [
+        "M1: first two significant digits $6$ and $7$ identified, with the following digit $4$ checked",
+        "A1: $0.067$"
+      ],
+      "modelAnswer": "The first significant digit is $6$ and the second is $7$. The following digit is $4$, so do not round up. Therefore $0.06748 = 0.067$ to $2$ significant figures.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q25",
+      "topicId": "math-yr7-rounding-estimation",
+      "stem": "Estimate $\\dfrac{498 \\times 72}{19}$ by rounding each number to $1$ significant figure.",
+      "marks": 3,
+      "markscheme": [
+        "B1: $498 \\approx 500$, $72 \\approx 70$ and $19 \\approx 20$",
+        "M1: evaluates $\\dfrac{500 \\times 70}{20}$",
+        "A1: $1\\,750$"
+      ],
+      "modelAnswer": "To $1$ significant figure, $498 \\approx 500$, $72 \\approx 70$ and $19 \\approx 20$. The estimate is $\\dfrac{500 \\times 70}{20} = 500 \\times 3.5 = 1\\,750$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q26",
+      "topicId": "math-yr7-decimals",
+      "stem": "Work out $7.36 + 2.8$.",
+      "marks": 2,
+      "markscheme": [
+        "M1: decimal places aligned, including writing $2.8$ as $2.80$",
+        "A1: $10.16$"
+      ],
+      "modelAnswer": "Write $2.8$ as $2.80$ and align the decimal points. Adding the hundredths, tenths and ones gives $7.36 + 2.80 = 10.16$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q27",
+      "topicId": "math-yr7-decimals",
+      "stem": "Work out $4.5 \\times 0.6$.",
+      "marks": 2,
+      "markscheme": [
+        "M1: integer product $45 \\times 6 = 270$ with place value considered",
+        "A1: $2.7$"
+      ],
+      "modelAnswer": "Calculate $45 \\times 6 = 270$. There are two decimal places in total in $4.5$ and $0.6$, so place the decimal point two places from the right: $2.70 = 2.7$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q28",
+      "topicId": "math-yr7-decimals",
+      "stem": "Work out $12.6 \\div 0.04$.",
+      "marks": 3,
+      "markscheme": [
+        "M1: equivalent calculation $1\\,260 \\div 4$ formed by multiplying both numbers by $100$",
+        "M1: correct division of $1\\,260$ by $4$",
+        "A1: $315$"
+      ],
+      "modelAnswer": "Multiply both numbers by $100$ to remove the decimals: $12.6 \\div 0.04 = 1\\,260 \\div 4$. Dividing gives $1\\,260 \\div 4 = 315$. Check: $315 \\times 0.04 = 12.6$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q29",
+      "topicId": "math-yr7-number-bases",
+      "stem": "Convert $110101_2$ to base $10$.",
+      "marks": 3,
+      "markscheme": [
+        "M1: binary place values $32, 16, 8, 4, 2, 1$ used",
+        "A1: $32 + 16 + 4 + 1$",
+        "A1: $53$"
+      ],
+      "modelAnswer": "The digits show one $32$, one $16$, no $8$, one $4$, no $2$ and one $1$. Add the selected place values: $32 + 16 + 4 + 1 = 53$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q30",
+      "topicId": "math-yr7-number-bases",
+      "stem": "Convert $45$ to binary.",
+      "marks": 3,
+      "markscheme": [
+        "M1: largest binary place value $32$ subtracted, leaving $13$",
+        "M1: remaining $13$ expressed as $8 + 4 + 1$",
+        "A1: $101101_2$"
+      ],
+      "modelAnswer": "Write $45 = 32 + 13 = 32 + 8 + 4 + 1$. Therefore the $32, 8, 4$ and $1$ digits are $1$, while the $16$ and $2$ digits are $0$, giving $101101_2$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q31",
+      "topicId": "math-yr7-number-bases",
+      "stem": "Convert $2F_{16}$ to base $10$, then write the result as an eight-bit binary number.",
+      "marks": 4,
+      "markscheme": [
+        "B1: $F_{16} = 15$ identified",
+        "M1: $2 \\times 16 + 15$",
+        "A1: base $10$ value $47$",
+        "A1: $00101111_2$"
+      ],
+      "modelAnswer": "In hexadecimal, $F$ represents $15$, so $2F_{16} = 2 \\times 16 + 15 = 47$. Since $47 = 32 + 8 + 4 + 2 + 1$, the eight-bit binary representation is $00101111_2$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q32",
+      "topicId": "math-yr7-money-finance",
+      "stem": "A notebook costs £4.75 and a pen costs £2.60. Work out the total cost.",
+      "marks": 2,
+      "markscheme": [
+        "M1: $4.75 + 2.60$ with decimal places aligned",
+        "A1: £7.35"
+      ],
+      "modelAnswer": "Align the decimal places and add: $4.75 + 2.60 = 7.35$. Therefore the notebook and pen cost £7.35 altogether.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q33",
+      "topicId": "math-yr7-money-finance",
+      "stem": "Calculate the simple interest on £800 invested at $3\\%$ per year for $4$ years.",
+      "marks": 3,
+      "markscheme": [
+        "M1: one year's interest $800 \\times 0.03 = 24$",
+        "M1: annual interest multiplied by $4$",
+        "A1: interest £96"
+      ],
+      "modelAnswer": "One year of simple interest is $3\\%$ of £800, which is $800 \\times 0.03 = 24$ pounds. For $4$ years, the interest is $4 \\times 24 = 96$ pounds, or £96.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q34",
+      "topicId": "math-yr7-money-finance",
+      "stem": "A $750$ g pack of rice costs £4.50. A $1.2$ kg pack costs £6.60. Which pack is better value, and by how much per kilogram?",
+      "marks": 4,
+      "markscheme": [
+        "M1: $750$ g pack unit price $4.50 \\div 0.75 = 6$ pounds per kg",
+        "M1: $1.2$ kg pack unit price $6.60 \\div 1.2 = 5.50$ pounds per kg",
+        "A1: $1.2$ kg pack identified as better value",
+        "A1: £0.50 per kg difference"
+      ],
+      "modelAnswer": "The $750$ g pack costs $4.50 \\div 0.75 = 6.00$ pounds per kg. The $1.2$ kg pack costs $6.60 \\div 1.2 = 5.50$ pounds per kg. Therefore the $1.2$ kg pack is better value by £0.50 per kg.",
+      "difficulty": "hard"
     }
   ]
 }

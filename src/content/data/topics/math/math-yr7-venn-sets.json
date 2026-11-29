@@ -145,12 +145,12 @@
       "id": "math-yr7-venn-sets-q2",
       "stem": "Which symbol is used for the union of two sets?",
       "choices": [
-        "$\\cap$",
         "$\\cup$",
+        "$\\cap$",
         "$\\subset$",
         "$\\notin$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "$A \\cup B$ is read \"$A$ union $B$\" and contains every element that is in $A$, in $B$, or in both.",
       "difficulty": "easy",
       "variantOf": "set-symbols"
@@ -159,12 +159,12 @@
       "id": "math-yr7-venn-sets-q3",
       "stem": "What does $A'$ represent?",
       "choices": [
-        "The complement of set $A$",
         "The union of set $A$",
         "The intersection of set $A$",
+        "The complement of set $A$",
         "A subset of set $A$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "$A'$ is the complement of $A$, meaning all elements in the universal set $U$ that are not in $A$.",
       "difficulty": "easy",
       "variantOf": "complement-meaning"
@@ -201,12 +201,12 @@
       "id": "math-yr7-venn-sets-q6",
       "stem": "If $A = \\{1, 2, 3\\}$ and $B = \\{2, 3, 4\\}$, what is $A \\cup B$?",
       "choices": [
-        "$\\{1, 2, 3, 4\\}$",
         "$\\{2, 3\\}$",
+        "$\\{1, 2, 3, 4\\}$",
         "$\\{1, 4\\}$",
         "$\\{1, 2, 3\\}$"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The union contains every element that is in $A$ or $B$, listed without duplication: $1, 2, 3, 4$.",
       "difficulty": "medium",
       "variantOf": "union-listing"
@@ -467,12 +467,12 @@
       "id": "math-yr7-venn-sets-q25",
       "stem": "Let $U = \\{1, 2, 3, \\dots, 30\\}$. $A$ is the set of multiples of $3$ and $B$ is the set of multiples of $5$. How many elements are in $A \\cap B$?",
       "choices": [
-        "$1$",
         "$2$",
+        "$1$",
         "$3$",
         "$4$"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "$A \\cap B$ contains multiples of $15$: $15$ and $30$. That is $2$ elements. Choice A forgets $30$; choice C wrongly includes $0$ or $45$.",
       "difficulty": "hard",
       "variantOf": "intersection-count-multiples"
@@ -496,11 +496,11 @@
       "stem": "What is $A \\cup A'$?",
       "choices": [
         "$\\emptyset$",
-        "$A$",
         "$U$",
+        "$A$",
         "$A'$"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "A set and its complement together contain every element of the universal set, so $A \\cup A' = U$. (Their intersection is $\\emptyset$.)",
       "difficulty": "easy",
       "variantOf": "complement-laws"

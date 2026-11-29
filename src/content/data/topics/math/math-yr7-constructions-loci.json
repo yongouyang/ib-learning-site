@@ -126,12 +126,12 @@
       "id": "math-yr7-constructions-loci-cl-q1",
       "stem": "Which information is needed to construct a unique triangle using the SSS method?",
       "choices": [
-        "Three side lengths",
         "Two sides and any angle",
         "Two angles and any side",
-        "One side and one angle"
+        "One side and one angle",
+        "Three side lengths"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "SSS needs the lengths of all three sides; these fix the triangle's size and shape uniquely.",
       "difficulty": "easy",
       "variantOf": "triangle-construction-cases"
@@ -140,12 +140,12 @@
       "id": "math-yr7-constructions-loci-cl-q2",
       "stem": "What is the first step in constructing the perpendicular bisector of a line segment?",
       "choices": [
-        "Draw a line through the midpoint",
         "Open the compass to more than half the segment length",
+        "Draw a line through the midpoint",
         "Measure the angle with a protractor",
         "Mark the endpoints with a ruler"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The compass must be wider than half the segment so the arcs from both endpoints intersect.",
       "difficulty": "medium",
       "variantOf": "perpendicular-bisector-radius"
@@ -336,12 +336,12 @@
       "id": "math-yr7-constructions-loci-cl-q16",
       "stem": "A triangle is constructed using the lengths of all three sides. Which construction method is this?",
       "choices": [
-        "SSS",
         "SAS",
+        "SSS",
         "ASA",
         "RHS"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "SSS stands for Side-Side-Side: all three side lengths are known, and they fix the triangle uniquely.",
       "difficulty": "easy",
       "variantOf": "triangle-construction-cases"
@@ -434,12 +434,12 @@
       "id": "math-yr7-constructions-loci-cl-q23",
       "stem": "A path is designed so that every point on it is the same distance from two straight fences that cross each other. What is the locus of the path?",
       "choices": [
+        "The pair of angle bisectors of the angles between the fences",
         "A single straight line",
         "A circle",
-        "Two parallel lines",
-        "The pair of angle bisectors of the angles between the fences"
+        "Two parallel lines"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "explanation": "Points equidistant from two intersecting lines lie on the angle bisectors. Two crossing lines have two bisectors, one for each pair of angles.",
       "difficulty": "hard",
       "variantOf": "locus-two-intersecting-lines"
