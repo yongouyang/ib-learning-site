@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-11-29 — Year 7 assessment quality and KS3 metadata
+Git HEAD: `d3ce851` (develop + main, tree dirty: this progress entry)
+Done: rotated 546 questions across 51 Year 7 topics; strengthened the position gate over 53 banks and 250 same-skill groups. Added 18 public written questions for six maths topics, expanding mixed written coverage to 14/27. Tagged 208 questions across 26 KS3 sets; all 216 KS3 paper questions now have reviewed topic ids with validation.
+Verified: 1863 unit, tsc, lint 0 errors (35 baseline), content 0/0, illustrations/layout, 11 Lambdas, static 435 URLs + leak, Semgrep/OSV. Static Desktop 165/4 skipped, iPhone 152/17, iPad 153/16, journeys 314 PASS. Dev CI 46264479243 and prod 46265907783 PASS; dev/prod API smoke returned 18 written candidates across all six new topics.
+Next: collect real usage and run live AI quality; consider the remaining 13 maths written topics only after demand review.
+Notes: all 1,042 Year 7 MC answers and choice sets verified unchanged. UX chrome review waived: no app/component changes; the new decimals journey passed all three devices. No local Terraform apply.
+
+---
+
 ## 2026-11-29 — Learning-journey production hardening verified
 Git HEAD: `b0942d8` (develop + main, tree dirty: Year 7 assessment batch)
 Done: deployed opt-in learning journeys and the privacy/scale hardening to dev and prod. Verified deployed IAM and confirmed SNS alarms; disposable-account smoke covered 1,205-event export in 500/500/205 pages, concurrent ingest/opt-out with zero residual rows, and account deletion with complete user/event cleanup on both environments.
