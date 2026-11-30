@@ -5,8 +5,8 @@ import { generateDailyReport } from '../../src/lib/analytics-report/http-handler
 // R1/R3). EventBridge-triggered on the cron(0 11 * * ? *) rule (11:00 UTC =
 // 19:00 HKT): NOT an HTTP function — no Function URL, no CloudFront behavior,
 // no lambda-adapter (that is for Function URL event shapes). The shared
-// handler (src/lib/analytics-report/http-handler.ts) queries the aggregate
-// rows on octav-analytics-events, builds the HTML email and sends it via
+// handler (src/lib/analytics-report/http-handler.ts) queries production raw
+// events on octav-analytics-events, builds the HTML email and sends it via
 // Resend to every ANALYTICS_ADMIN_EMAILS recipient.
 //
 // Error semantics: the handler returns { ok:false } (never throws) for config

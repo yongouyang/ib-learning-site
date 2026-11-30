@@ -2,12 +2,13 @@ import { describe, it, expect, vi } from 'vitest';
 import { generateDailyReport } from '@/lib/analytics-report/http-handler';
 import type { AnalyticsReportStorage, OpenAlertsReader, ReportEmailSender } from '@/lib/analytics-report/types';
 import type { Alert } from '@/lib/support-bot/types';
+import type { RawAnalyticsEventItem } from '@/lib/analytics/types';
 
 const NOW_MS = Date.parse('2026-08-16T12:00:00.000Z');
 
-function fakeStorage(rows: Array<{ s: string; count: number }> = []) {
+function fakeStorage(rows: RawAnalyticsEventItem[] = []) {
   return {
-    getAggregatesBetween: vi.fn(async () => rows),
+    getEventsBetween: vi.fn(async () => rows),
   } as unknown as AnalyticsReportStorage;
 }
 
@@ -15,10 +16,10 @@ function fakeSender() {
   return { send: vi.fn(async () => {}) } as unknown as ReportEmailSender;
 }
 
-const ROWS = [
-  { s: '2026-08-16#event#page_view', count: 3 },
-  { s: '2026-08-16#host#octavlearning.com', count: 3 },
-];
+const ROWS = Array.from({ length: 3 }, (): RawAnalyticsEventItem => ({
+  k: 'ev', s: '2026-08-16#1234567890#id', name: 'page_view', props: {}, urlPath: '/', referrer: 'direct',
+  host: 'octavlearning.com', sessionId: 'session', ua: 'agent', expiresAt: 1,
+}));
 
 describe('generateDailyReport', () => {
   it('queries the 24h window and sends the rendered email to every recipient', async () => {
@@ -29,7 +30,7 @@ describe('generateDailyReport', () => {
       NOW_MS
     );
 
-    expect(storage.getAggregatesBetween).toHaveBeenCalledWith('2026-08-15', '2026-08-16');
+    expect(storage.getEventsBetween).toHaveBeenCalledWith('2026-08-15', '2026-08-16');
     expect(sender.send).toHaveBeenCalledTimes(1);
     const args = (sender.send as ReturnType<typeof vi.fn>).mock.calls[0][0] as {
       to: string[];
@@ -79,7 +80,7 @@ describe('generateDailyReport', () => {
   });
 
   it('propagates storage failures (EventBridge retries)', async () => {
-    const storage = { getAggregatesBetween: vi.fn(async () => Promise.reject(new Error('query failed'))) };
+    const storage = { getEventsBetween: vi.fn(async () => Promise.reject(new Error('query failed'))) };
     await expect(
       generateDailyReport(
         { storage: storage as unknown as AnalyticsReportStorage, sender: fakeSender(), recipients: ['a@b.c'], host: 'octavlearning.com' },
@@ -98,15 +99,14 @@ describe('generateDailyReport', () => {
     ).rejects.toThrow('HTTP 500');
   });
 
-  it('highlights the configured host in the traffic split', async () => {
+  it('limits the report to the configured host', async () => {
     const sender = fakeSender();
     await generateDailyReport(
       { storage: fakeStorage(ROWS), sender, recipients: ['a@b.c'], host: 'custom.example.com' },
       NOW_MS
     );
     const result = (sender.send as ReturnType<typeof vi.fn>).mock.calls[0][0] as { html: string };
-    // prodEvents for the configured host is 0 (no matching host row) → 0%.
-    expect(result.html).toContain('Prod (custom.example.com): <strong style="color:#111827;">0</strong> events · 0% of traffic');
+    expect(result.html).toContain('Production only (custom.example.com): <strong style="color:#111827;">0</strong> events · 0 marked test events excluded');
   });
 
   // --- S6: Open Alerts section (docs/support-bot-plan.md §9 Q9) -------------

@@ -1,24 +1,30 @@
 import { describe, it, expect } from 'vitest';
 import { renderReportHtml, renderReportText } from '@/lib/analytics-report/html';
 import { buildOpenAlertsSummary, buildReport } from '@/lib/analytics-report/types';
-import type { AnalyticsAggregateItem } from '@/lib/analytics/types';
+import type { RawAnalyticsEventItem } from '@/lib/analytics/types';
 import type { Alert } from '@/lib/support-bot/types';
 
 const NOW_MS = Date.parse('2026-08-16T12:00:00.000Z');
 
-function data(rows: Array<Pick<AnalyticsAggregateItem, 's' | 'count'>>) {
+function data(rows: RawAnalyticsEventItem[]) {
   return buildReport(rows, { fromDate: '2026-08-15', toDate: '2026-08-16', host: 'octavlearning.com', nowMs: NOW_MS });
 }
 
+function raw(name: string, overrides: Partial<RawAnalyticsEventItem> = {}): RawAnalyticsEventItem {
+  return {
+    k: 'ev', s: '2026-08-16#1234567890#id', name, props: {}, urlPath: '/subjects/math', referrer: 'direct',
+    host: 'octavlearning.com', sessionId: 'session', ua: 'agent', expiresAt: 1,
+    ...overrides,
+  };
+}
+
 const ROWS = [
-  { s: '2026-08-16#event#page_view', count: 3 },
-  { s: '2026-08-16#event#auth_login_completed', count: 1 },
-  { s: '2026-08-16#event#paper_marked_with_ai', count: 2 },
-  { s: '2026-08-16#page#/subjects/math', count: 3 },
-  { s: '2026-08-16#referrer#google.com', count: 1 },
-  { s: '2026-08-16#host#octavlearning.com', count: 5 },
-  { s: '2026-08-16#host#dev.octavlearning.com', count: 1 },
+  ...Array.from({ length: 3 }, () => raw('page_view')),
+  raw('auth_login_completed'),
+  ...Array.from({ length: 2 }, () => raw('paper_marked_with_ai')),
+  raw('page_view', { host: 'dev.octavlearning.com' }),
 ];
+ROWS[0].referrer = 'google.com';
 
 describe('renderReportHtml', () => {
   it('renders the header, headline cards and section titles', () => {
@@ -34,17 +40,14 @@ describe('renderReportHtml', () => {
     expect(html).toContain('/subjects/math');
     expect(html).toContain('Top referrers');
     expect(html).toContain('google.com');
-    expect(html).toContain('Traffic split');
-    expect(html).toContain('Prod (octavlearning.com): <strong style="color:#111827;">5</strong> events · 83% of traffic');
+    expect(html).toContain('Reporting scope');
+    expect(html).toContain('Production only (octavlearning.com): <strong style="color:#111827;">6</strong> events · 0 marked test events excluded');
+    expect(html).not.toContain('dev.octavlearning.com');
   });
 
   it('escapes client-controlled strings (paths, referrers, hosts)', () => {
-    const rows = [
-      { s: '2026-08-16#page#/<script>alert(1)</script>', count: 1 },
-      { s: '2026-08-16#referrer#evil&<b>', count: 1 },
-      { s: '2026-08-16#host#"><img src=x>', count: 1 },
-    ];
-    const html = renderReportHtml(data(rows), 'octavlearning.com');
+    const rows = [raw('page_view', { urlPath: '/<script>alert(1)</script>', referrer: 'evil&<b>' })];
+    const html = renderReportHtml(data(rows), '"><img src=x>');
     expect(html).not.toContain('<script>alert(1)</script>');
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(html).toContain('evil&amp;&lt;b&gt;');
@@ -64,7 +67,7 @@ describe('renderReportText', () => {
     expect(text).toContain('Octav Analytics — 2026-08-16');
     expect(text).toContain('Page views: 3');
     expect(text).toContain('Papers marked with AI: 2');
-    expect(text).toContain('Prod events (octavlearning.com, 83% of traffic): 5');
+    expect(text).toContain('Production only (octavlearning.com): 6 events · 0 marked test events excluded');
     expect(text).toContain('/subjects/math: 3');
     expect(text).toContain('google.com: 1');
   });

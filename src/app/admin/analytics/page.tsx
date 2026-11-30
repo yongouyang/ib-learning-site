@@ -12,12 +12,15 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 interface AnalyticsSummary {
   days: number;
-  /** Per event name → per date (YYYY-MM-DD) → count. Sparse. */
+  host: string;
   dailySeries: Record<string, Record<string, number>>;
   topPages: Array<{ path: string; count: number }>;
   topReferrers: Array<{ referrer: string; count: number }>;
   totals: Record<string, number>;
   hosts: Record<string, number>;
+  testEventsExcluded: number;
+  missingPathPageViews: number;
+  missingReferrerEvents: number;
 }
 
 const DAYS = [7, 30, 90] as const;
@@ -123,7 +126,7 @@ export default function AdminAnalyticsPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
       <Breadcrumbs items={[{ href: '/', label: 'Home' }, { href: '/account', label: 'Account', hideOnMobile: true }, { label: 'Analytics' }]} currentAsHeading />
-      <div className="flex justify-end mb-4">
+      <div className="mb-4 flex flex-col items-end gap-2">
         <div className="inline-flex rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden shrink-0">
           {DAYS.map((d) => (
             <button
@@ -141,6 +144,9 @@ export default function AdminAnalyticsPage() {
             </button>
           ))}
         </div>
+        <p className="text-right text-xs text-gray-500 dark:text-gray-400">
+          Production only · {data?.host ?? 'octavlearning.com'} · dev and marked test traffic excluded
+        </p>
       </div>
 
       {status === 'forbidden' && (
@@ -247,7 +253,7 @@ export default function AdminAnalyticsPage() {
           </section>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <section className="card p-4" aria-label="Top pages">
+            <section className="card p-4 min-w-0" aria-label="Top pages">
               <h2 className={cardTitle}>Top pages</h2>
               {data.topPages.length === 0 ? (
                 <p className="text-sm text-gray-500 dark:text-gray-400">No page views.</p>
@@ -255,14 +261,19 @@ export default function AdminAnalyticsPage() {
                 <ul className="space-y-1.5">
                   {data.topPages.map((p) => (
                     <li key={p.path} className="flex items-center justify-between gap-2 text-sm">
-                      <span className="flex-1 min-w-0 truncate text-gray-700 dark:text-gray-300">{p.path}</span>
+                      <span className="flex-1 min-w-0 break-all text-gray-700 dark:text-gray-300">{p.path}</span>
                       <span className="shrink-0 text-gray-900 dark:text-gray-50 font-medium">{p.count}</span>
                     </li>
                   ))}
                 </ul>
               )}
+              {data.missingPathPageViews > 0 && (
+                <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+                  {data.missingPathPageViews} older page views have no recorded path.
+                </p>
+              )}
             </section>
-            <section className="card p-4" aria-label="Top referrers">
+            <section className="card p-4 min-w-0" aria-label="Top referrers">
               <h2 className={cardTitle}>Top referrers</h2>
               {data.topReferrers.length === 0 ? (
                 <p className="text-sm text-gray-500 dark:text-gray-400">No referrer data.</p>
@@ -276,26 +287,13 @@ export default function AdminAnalyticsPage() {
                   ))}
                 </ul>
               )}
+              {data.missingReferrerEvents > 0 && (
+                <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+                  Referrers are unavailable for {data.missingReferrerEvents} older events.
+                </p>
+              )}
             </section>
           </div>
-
-          <section className="card p-4" aria-label="Traffic split">
-            <h2 className={cardTitle}>Traffic split</h2>
-            {Object.keys(data.hosts).length === 0 ? (
-              <p className="text-sm text-gray-500 dark:text-gray-400">No traffic recorded.</p>
-            ) : (
-              <ul className="space-y-1.5">
-                {Object.entries(data.hosts)
-                  .sort((a, b) => b[1] - a[1])
-                  .map(([host, count]) => (
-                    <li key={host} className="flex items-center justify-between gap-2 text-sm">
-                      <span className="flex-1 min-w-0 truncate text-gray-700 dark:text-gray-300">{host}</span>
-                      <span className="shrink-0 text-gray-900 dark:text-gray-50 font-medium">{count}</span>
-                    </li>
-                  ))}
-              </ul>
-            )}
-          </section>
         </div>
       )}
     </div>

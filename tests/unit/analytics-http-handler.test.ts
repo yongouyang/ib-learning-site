@@ -119,7 +119,7 @@ describe('POST /api/analytics/event', () => {
     expect(raw[0].test).toBeUndefined();
 
     // Normalization happened BEFORE write: path-only url, host-only referrer.
-    const summary = await t.storage.getSummary(30);
+    const summary = await t.storage.getSummary(30, 'x.test');
     expect(summary.totals).toEqual({ page_view: 1 });
     expect(summary.topPages).toEqual([{ path: '/subjects/math', count: 1 }]);
     expect(summary.topReferrers).toEqual([{ referrer: 'www.google.com', count: 1 }]);
@@ -369,11 +369,15 @@ describe('GET /api/analytics/summary', () => {
     expect(res.headers.get('set-cookie')).toContain('Max-Age=');
     expect(await res.json()).toEqual({
       days: 30,
+      host: 'octavlearning.com',
       dailySeries: {},
       topPages: [],
       topReferrers: [],
       totals: {},
       hosts: {},
+      testEventsExcluded: 0,
+      missingPathPageViews: 0,
+      missingReferrerEvents: 0,
     });
   });
 
@@ -404,16 +408,26 @@ describe('GET /api/analytics/summary', () => {
       test: false,
     });
 
+    await t.storage.recordEvent({
+      name: 'page_view', props: {}, urlPath: '/dev-only', referrer: 'dev.example',
+      host: 'dev.octavlearning.com', sessionId: 'sess-dev', ua: 'TestAgent',
+      clientTs: '2026-08-16T10:00:00.000Z', test: false,
+    });
+    await t.storage.recordEvent({
+      name: 'page_view', props: {}, urlPath: '/automation-only', referrer: 'test.example',
+      host: 'octavlearning.com', sessionId: 'sess-test', ua: 'TestAgent',
+      clientTs: '2026-08-16T10:00:00.000Z', test: true,
+    });
+
     const res = await get(t, '?days=7', admin.cookie);
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.days).toBe(7);
     expect(body.dailySeries.page_view).toEqual({ '2026-08-15': 1 });
     expect(body.totals).toEqual({ page_view: 1, quiz_started: 1 });
-    expect(body.topPages).toEqual([
-      { path: '/subjects/math', count: 1 },
-      { path: '/subjects/math/t1/quiz', count: 1 },
-    ]);
+    expect(body.topPages).toEqual([{ path: '/subjects/math', count: 1 }]);
+    expect(body.hosts).toEqual({ 'octavlearning.com': 2 });
+    expect(body.testEventsExcluded).toBe(1);
     expect(body.topReferrers).toEqual([
       { referrer: 'direct', count: 1 },
       { referrer: 'google.com', count: 1 },

@@ -162,9 +162,10 @@ describe('dummy ↔ DynamoDB analytics parity (rule 2)', () => {
     expect(dummy.summary30).toEqual(ddb.summary30);
 
     // Sanity on the actual values (not just agreement).
-    expect(dummy.summary7.dailySeries.page_view).toEqual({ '2026-08-15': 2, '2026-08-16': 1 });
+    expect(dummy.summary7.dailySeries.page_view).toEqual({ '2026-08-15': 2 });
     expect(dummy.summary7.totals.quiz_completed).toBe(1);
-    expect(dummy.summary7.hosts).toEqual({ 'dev.octavlearning.com': 1, 'octavlearning.com': 5 });
+    expect(dummy.summary7.topPages).toEqual([{ path: '/subjects/math', count: 2 }]);
+    expect(dummy.summary7.hosts).toEqual({ 'octavlearning.com': 5 });
   });
 
   it('produces identical budget allow/deny sequences across a window rollover', async () => {

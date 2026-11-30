@@ -179,52 +179,65 @@ describe('pure helpers', () => {
 });
 
 describe('buildSummary', () => {
-  const agg = (s: string, count: number) => ({ s, count });
-
-  it('folds aggregates into dailySeries/totals/hosts and ranks pages/referrers', () => {
-    const summary = buildSummary(
-      [
-        agg('2026-08-15#event#quiz_started', 2),
-        agg('2026-08-16#event#quiz_started', 1),
-        agg('2026-08-15#event#page_view', 5),
-        agg('2026-08-16#page#/subjects', 3),
-        agg('2026-08-14#page#/subjects', 1),
-        agg('2026-08-16#referrer#google.com', 2),
-        agg('2026-08-16#referrer#direct', 1),
-        agg('2026-08-16#host#octavlearning.com', 6),
-      ],
-      7,
-      NOW_MS
-    );
-
-    expect(summary.days).toBe(7);
-    expect(summary.dailySeries.quiz_started).toEqual({ '2026-08-15': 2, '2026-08-16': 1 });
-    expect(summary.dailySeries.page_view).toEqual({ '2026-08-15': 5 });
-    expect(summary.totals).toEqual({ quiz_started: 3, page_view: 5 });
-    expect(summary.topPages).toEqual([{ path: '/subjects', count: 4 }]);
-    expect(summary.topReferrers).toEqual([
-      { referrer: 'google.com', count: 2 },
-      { referrer: 'direct', count: 1 },
-    ]);
-    expect(summary.hosts).toEqual({ 'octavlearning.com': 6 });
+  type SummaryEvent = Parameters<typeof buildSummary>[0][number];
+  const raw = (name: string, date: string, overrides: Partial<SummaryEvent> = {}): SummaryEvent => ({
+    s: `${date}#1234567890#id`,
+    name,
+    urlPath: '/subjects',
+    referrer: 'direct',
+    host: 'octavlearning.com',
+    ...overrides,
   });
 
-  it('excludes dates outside the window (future-dated clientTs and stale days)', () => {
-    const summary = buildSummary(
-      [
-        agg('2026-08-16#event#page_view', 1),
-        agg('2026-08-09#event#page_view', 9), // before the 7-day window
-        agg('2026-08-17#event#page_view', 9), // future
-      ],
-      7,
-      NOW_MS
-    );
+  it('folds one production host and ranks top pages by page views only', () => {
+    const summary = buildSummary([
+      raw('quiz_started', '2026-08-15'),
+      raw('quiz_started', '2026-08-15'),
+      raw('quiz_started', '2026-08-16'),
+      raw('page_view', '2026-08-15', { referrer: 'google.com' }),
+      raw('page_performance', '2026-08-16', { urlPath: '/performance-is-not-a-view' }),
+    ], 7, NOW_MS);
+
+    expect(summary.days).toBe(7);
+    expect(summary.host).toBe('octavlearning.com');
+    expect(summary.dailySeries.quiz_started).toEqual({ '2026-08-15': 2, '2026-08-16': 1 });
+    expect(summary.totals).toEqual({ page_performance: 1, page_view: 1, quiz_started: 3 });
+    expect(summary.topPages).toEqual([{ path: '/subjects', count: 1 }]);
+    expect(summary.topReferrers).toEqual([{ referrer: 'direct', count: 4 }, { referrer: 'google.com', count: 1 }]);
+    expect(summary.hosts).toEqual({ 'octavlearning.com': 5 });
+  });
+
+  it('excludes other hosts, marked automation and dates outside the window', () => {
+    const summary = buildSummary([
+      raw('page_view', '2026-08-16'),
+      raw('page_view', '2026-08-09'),
+      raw('page_view', '2026-08-17'),
+      raw('page_view', '2026-08-16', { host: 'dev.octavlearning.com' }),
+      raw('page_view', '2026-08-16', { test: true }),
+    ], 7, NOW_MS);
     expect(summary.totals.page_view).toBe(1);
+    expect(summary.testEventsExcluded).toBe(1);
+    expect(summary.hosts).toEqual({ 'octavlearning.com': 1 });
+  });
+
+  it('keeps legacy page views in totals without inventing paths or referrers', () => {
+    const summary = buildSummary([
+      raw('page_view', '2026-08-16', { urlPath: undefined, referrer: undefined }),
+    ], 7, NOW_MS);
+    expect(summary.totals.page_view).toBe(1);
+    expect(summary.topPages).toEqual([]);
+    expect(summary.topReferrers).toEqual([]);
+    expect(summary.missingPathPageViews).toBe(1);
+    expect(summary.missingReferrerEvents).toBe(1);
   });
 
   it('caps topPages at 20 and topReferrers at 10, count-desc then key-asc', () => {
-    const pages = Array.from({ length: 25 }, (_, i) => agg(`2026-08-16#page#/p${String(i).padStart(2, '0')}`, i + 1));
-    const referrers = Array.from({ length: 12 }, (_, i) => agg(`2026-08-16#referrer#r${String(i).padStart(2, '0')}.com`, i + 1));
+    const pages = Array.from({ length: 25 }, (_, i) =>
+      Array.from({ length: i + 1 }, () => raw('page_view', '2026-08-16', { urlPath: `/p${String(i).padStart(2, '0')}`, referrer: undefined }))
+    ).flat();
+    const referrers = Array.from({ length: 12 }, (_, i) =>
+      Array.from({ length: i + 1 }, () => raw('quiz_started', '2026-08-16', { referrer: `r${String(i).padStart(2, '0')}.com` }))
+    ).flat();
     const summary = buildSummary([...pages, ...referrers], 7, NOW_MS);
 
     expect(summary.topPages).toHaveLength(20);
@@ -235,14 +248,18 @@ describe('buildSummary', () => {
     expect(summary.topReferrers[9].count).toBe(3);
   });
 
-  it('returns an empty-but-shaped summary with no aggregates', () => {
+  it('returns an empty-but-shaped production summary', () => {
     expect(buildSummary([], 30, NOW_MS)).toEqual({
       days: 30,
+      host: 'octavlearning.com',
       dailySeries: {},
       topPages: [],
       topReferrers: [],
       totals: {},
       hosts: {},
+      testEventsExcluded: 0,
+      missingPathPageViews: 0,
+      missingReferrerEvents: 0,
     });
   });
 });

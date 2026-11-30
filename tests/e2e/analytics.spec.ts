@@ -137,6 +137,8 @@ test.describe('analytics', () => {
     await page.goto('/admin/analytics');
     await expect(page.getByRole('heading', { name: 'Analytics' })).toBeVisible();
     await expect(page.getByText('Traffic by day')).toBeVisible();
+    await expect(page.getByText('Production only · octavlearning.com · dev and marked test traffic excluded')).toBeVisible();
+    await expect(page.getByText('Traffic split')).toHaveCount(0);
   });
 
   test('admin dashboard: breadcrumb goes back to Account, which re-enters the console', async ({ page }) => {

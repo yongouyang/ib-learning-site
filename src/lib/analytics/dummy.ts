@@ -15,6 +15,7 @@ import type {
 } from './types';
 import {
   ANALYTICS_AGGREGATE_KINDS,
+  ANALYTICS_PRODUCTION_HOST,
   ANALYTICS_RAW_TTL_DAYS,
   aggregateSortKey,
   analyticsDateOf,
@@ -54,6 +55,7 @@ export class InMemoryAnalyticsStorage extends InMemoryProgressStorage implements
       name: event.name,
       props: { ...event.props },
       urlPath: event.urlPath,
+      referrer: event.referrer || 'direct',
       host: event.host,
       sessionId: event.sessionId,
       ua: event.ua,
@@ -126,9 +128,17 @@ export class InMemoryAnalyticsStorage extends InMemoryProgressStorage implements
     return true;
   }
 
-  async getSummary(days: number): Promise<AnalyticsSummary> {
-    const aggregates = [...this.aggregates.entries()].map(([s, count]) => ({ s, count }));
-    return buildSummary(aggregates, days, this.clockFn());
+  async getSummary(days: number, host = ANALYTICS_PRODUCTION_HOST): Promise<AnalyticsSummary> {
+    return buildSummary(this.rawEvents, days, this.clockFn(), host);
+  }
+
+  async getRawEventsBetween(fromDate: string, toDate: string): Promise<RawAnalyticsEventItem[]> {
+    return this.rawEvents
+      .filter((event) => {
+        const date = event.s.slice(0, 10);
+        return date >= fromDate && date <= toDate;
+      })
+      .map((event) => ({ ...event, props: { ...event.props } }));
   }
 
   /**

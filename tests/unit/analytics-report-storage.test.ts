@@ -123,54 +123,32 @@ async function seedDdb(): Promise<DynamoAnalyticsReportStorage> {
 }
 
 describe('analytics-report storage parity (rule 2)', () => {
-  it('returns identical aggregate rows for the same event sequence', async () => {
+  it('produces identical production reports for the same event sequence', async () => {
     const dummy = await seedDummy();
     const ddb = await seedDdb();
 
-    const dummyRows = await dummy.getAggregatesBetween('2026-08-15', '2026-08-16');
-    const ddbRows = await ddb.getAggregatesBetween('2026-08-15', '2026-08-16');
+    const dummyRows = await dummy.getEventsBetween('2026-08-15', '2026-08-16');
+    const ddbRows = await ddb.getEventsBetween('2026-08-15', '2026-08-16');
+    const opts = { fromDate: '2026-08-15', toDate: '2026-08-16', host: 'octavlearning.com', nowMs: NOW_MS };
+    const report = buildReport(dummyRows, opts);
 
-    expect(dummyRows).toEqual(ddbRows);
-    // Sanity on actual values: 4 events → event/page/referrer/host rows.
-    const report = buildReport(dummyRows, { fromDate: '2026-08-15', toDate: '2026-08-16', host: 'octavlearning.com', nowMs: NOW_MS });
-    expect(report.totals).toEqual({ page_view: 3, quiz_completed: 1 });
-    expect(report.hosts).toEqual({ 'octavlearning.com': 3, 'dev.octavlearning.com': 1 });
+    expect(report).toEqual(buildReport(ddbRows, opts));
+    expect(report.totals).toEqual({ page_view: 2, quiz_completed: 1 });
+    expect(report.topPages).toEqual([{ path: '/', count: 2 }]);
+    expect(report.hosts).toEqual({ 'octavlearning.com': 3 });
     expect(report.prodEvents).toBe(3);
-    expect(report.totalEvents).toBe(4);
+    expect(report.totalEvents).toBe(3);
   });
 
   it('loops LastEvaluatedKey past the simulated 2-item page size', async () => {
-    const ddb = simulatedDdb();
-    // 5 identical aggregate rows (only 1 key — the ADD-upsert sums them).
-    for (let i = 0; i < 5; i++) {
-      await ddb.send({
-        constructor: { name: 'UpdateCommand' },
-        input: {
-          Key: { k: 'agg', s: '2026-08-16#event#page_view' },
-          ExpressionAttributeValues: { ':one': 1, ':exp': 0 },
-        },
-      });
-    }
-    // Distinct sort keys force >1 page: 3 separate keys × 1 each, page size 2.
-    for (const key of ['2026-08-16#event#quiz_completed', '2026-08-16#page#/x', '2026-08-16#host#octavlearning.com']) {
-      await ddb.send({
-        constructor: { name: 'UpdateCommand' },
-        input: { Key: { k: 'agg', s: key }, ExpressionAttributeValues: { ':one': 1, ':exp': 0 } },
-      });
-    }
-    const storage = new DynamoAnalyticsReportStorage(ddb as unknown as DynamoDBDocumentClient, 'e');
-    const rows = await storage.getAggregatesBetween('2026-08-16', '2026-08-16');
-    expect(rows).toEqual([
-      { s: '2026-08-16#event#page_view', count: 5 },
-      { s: '2026-08-16#event#quiz_completed', count: 1 },
-      { s: '2026-08-16#page#/x', count: 1 },
-      { s: '2026-08-16#host#octavlearning.com', count: 1 },
-    ]);
+    const storage = await seedDdb();
+    const rows = await storage.getEventsBetween('2026-08-15', '2026-08-16');
+    expect(rows).toHaveLength(4);
   });
 
   it('returns nothing outside the requested window', async () => {
     const dummy = await seedDummy();
-    const rows = await dummy.getAggregatesBetween('2026-09-01', '2026-09-02');
+    const rows = await dummy.getEventsBetween('2026-09-01', '2026-09-02');
     expect(rows).toEqual([]);
   });
 });

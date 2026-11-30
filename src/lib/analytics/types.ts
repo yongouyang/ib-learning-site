@@ -25,6 +25,7 @@ export const ANALYTICS_WINDOW_SECONDS = 600; // 10 minutes
 export const ANALYTICS_RAW_TTL_DAYS = 90;
 export const ANALYTICS_AGG_TTL_DAYS = 400; // 12-month reporting + margin
 export const ANALYTICS_ADMIN_DAYS = [7, 30, 90] as const;
+export const ANALYTICS_PRODUCTION_HOST = 'octavlearning.com';
 export const ANALYTICS_TOP_PAGES = 20;
 export const ANALYTICS_TOP_REFERRERS = 10;
 
@@ -259,7 +260,10 @@ export interface RawAnalyticsEventItem {
   s: string;
   name: string;
   props: Record<string, unknown>;
-  urlPath: string;
+  /** Optional because raw rows predate the 2026-11-24 path fix. */
+  urlPath?: string;
+  /** Optional because raw rows predating production-only reports omitted it. */
+  referrer?: string;
   host: string;
   sessionId: string;
   ua: string; // truncated to ANALYTICS_MAX_UA
@@ -296,12 +300,17 @@ export interface NormalizedAnalyticsEvent {
 
 export interface AnalyticsSummary {
   days: number;
+  host: string;
   /** Per event name → per date (YYYY-MM-DD) → count. Sparse: only dates with events. */
   dailySeries: Record<string, Record<string, number>>;
+  /** Ranked by page_view only; performance and interaction events do not inflate paths. */
   topPages: Array<{ path: string; count: number }>;
   topReferrers: Array<{ referrer: string; count: number }>;
   totals: Record<string, number>;
   hosts: Record<string, number>;
+  testEventsExcluded: number;
+  missingPathPageViews: number;
+  missingReferrerEvents: number;
 }
 
 // --- Storage interface ----------------------------------------------------------
@@ -323,8 +332,8 @@ export interface AnalyticsStorage {
    * false = limit reached for the current window.
    */
   incrementAnalyticsEventCount(ip: string, limit: number, windowSeconds: number): Promise<boolean>;
-  /** Aggregates for the last `days` days (inclusive of today), folded into the summary shape. */
-  getSummary(days: number): Promise<AnalyticsSummary>;
+  /** Production-host raw events for the last `days` days, excluding marked automation. */
+  getSummary(days: number, host?: string): Promise<AnalyticsSummary>;
   /** CI smoke probe: unauthenticated Limit-1 Query. The dummy resolves immediately. */
   probeAnalyticsTable(): Promise<void>;
 }
@@ -352,59 +361,114 @@ export function parseAggregateKey(s: string): { date: string; kind: AnalyticsAgg
   return { date, kind: kind as AnalyticsAggregateKind, key: keyParts.join('#') };
 }
 
-/**
- * Fold aggregate rows into the summary response. PURE — both storage
- * implementations call it, so dummy and DynamoDB can never diverge on the
- * summary math. Filters to the `days` window server-side style (the DynamoDB
- * path pre-filters with BETWEEN; the dummy passes everything and lets this
- * filter — idempotent either way). Deterministic ordering for parity.
- */
-export function buildSummary(
-  aggregates: Array<Pick<AnalyticsAggregateItem, 's' | 'count'>>,
-  days: number,
-  nowMs: number
-): AnalyticsSummary {
-  const today = utcDate(nowMs);
-  const oldest = utcDate(nowMs - (days - 1) * 86_400_000);
+export interface AnalyticsEventFold {
+  host: string;
+  dailySeries: Record<string, Record<string, number>>;
+  pages: Map<string, number>;
+  referrers: Map<string, number>;
+  totals: Record<string, number>;
+  hosts: Record<string, number>;
+  totalEvents: number;
+  testEventsExcluded: number;
+  missingPathPageViews: number;
+  missingReferrerEvents: number;
+}
 
+/**
+ * Fold raw events for ONE host. The legacy aggregates cannot answer this:
+ * their event/page/referrer keys mix dev and prod. Missing legacy paths and
+ * referrers stay explicitly unavailable rather than being attributed by guesswork.
+ */
+export function foldRawEvents(
+  events: Array<Pick<RawAnalyticsEventItem, 's' | 'name' | 'urlPath' | 'referrer' | 'host' | 'test'>>,
+  opts: { fromDate: string; toDate: string; host: string; includeTest?: boolean }
+): AnalyticsEventFold {
+  const includeTest = opts.includeTest ?? false;
   const dailySeries: Record<string, Record<string, number>> = {};
   const pages = new Map<string, number>();
   const referrers = new Map<string, number>();
-  const hosts = new Map<string, number>();
+  let totalEvents = 0;
+  let testEventsExcluded = 0;
+  let missingPathPageViews = 0;
+  let missingReferrerEvents = 0;
 
-  for (const agg of [...aggregates].sort((a, b) => a.s.localeCompare(b.s))) {
-    const { date, kind, key } = parseAggregateKey(agg.s);
-    if (date < oldest || date > today) continue; // outside the window (e.g. a future-dated clientTs)
-    if (kind === 'event') {
-      const byDate = dailySeries[key] ?? (dailySeries[key] = {});
-      byDate[date] = (byDate[date] ?? 0) + agg.count;
-    } else if (kind === 'page') {
-      pages.set(key, (pages.get(key) ?? 0) + agg.count);
-    } else if (kind === 'referrer') {
-      referrers.set(key, (referrers.get(key) ?? 0) + agg.count);
+  for (const event of [...events].sort((a, b) => a.s.localeCompare(b.s))) {
+    const date = event.s.slice(0, 10);
+    if (date < opts.fromDate || date > opts.toDate || event.host !== opts.host) continue;
+    if (!includeTest && event.test === true) {
+      testEventsExcluded += 1;
+      continue;
+    }
+
+    totalEvents += 1;
+    const byDate = dailySeries[event.name] ?? (dailySeries[event.name] = {});
+    byDate[date] = (byDate[date] ?? 0) + 1;
+
+    if (event.name === 'page_view') {
+      if (typeof event.urlPath === 'string' && event.urlPath.length > 0) {
+        pages.set(event.urlPath, (pages.get(event.urlPath) ?? 0) + 1);
+      } else {
+        missingPathPageViews += 1;
+      }
+    }
+    if (typeof event.referrer === 'string') {
+      const referrer = event.referrer || 'direct';
+      referrers.set(referrer, (referrers.get(referrer) ?? 0) + 1);
     } else {
-      hosts.set(key, (hosts.get(key) ?? 0) + agg.count);
+      missingReferrerEvents += 1;
     }
   }
 
   const totals: Record<string, number> = {};
-  for (const [name, byDate] of Object.entries(dailySeries)) {
-    totals[name] = Object.values(byDate).reduce((sum, n) => sum + n, 0);
+  for (const name of Object.keys(dailySeries).sort()) {
+    totals[name] = Object.values(dailySeries[name]).reduce((sum, count) => sum + count, 0);
   }
 
-  const rank = (map: Map<string, number>) =>
-    [...map.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([key, count]) => ({ key, count }));
+  return {
+    host: opts.host,
+    dailySeries,
+    pages,
+    referrers,
+    totals,
+    hosts: totalEvents > 0 ? { [opts.host]: totalEvents } : {},
+    totalEvents,
+    testEventsExcluded,
+    missingPathPageViews,
+    missingReferrerEvents,
+  };
+}
 
+export function rankAnalyticsCounts(map: Map<string, number>): Array<{ key: string; count: number }> {
+  return [...map.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([key, count]) => ({ key, count }));
+}
+
+export function buildSummary(
+  events: Array<Pick<RawAnalyticsEventItem, 's' | 'name' | 'urlPath' | 'referrer' | 'host' | 'test'>>,
+  days: number,
+  nowMs: number,
+  host = ANALYTICS_PRODUCTION_HOST
+): AnalyticsSummary {
+  const fold = foldRawEvents(events, {
+    fromDate: utcDate(nowMs - (days - 1) * 86_400_000),
+    toDate: utcDate(nowMs),
+    host,
+  });
   return {
     days,
-    dailySeries,
-    topPages: rank(pages).slice(0, ANALYTICS_TOP_PAGES).map(({ key, count }) => ({ path: key, count })),
-    topReferrers: rank(referrers)
+    host,
+    dailySeries: fold.dailySeries,
+    topPages: rankAnalyticsCounts(fold.pages)
+      .slice(0, ANALYTICS_TOP_PAGES)
+      .map(({ key, count }) => ({ path: key, count })),
+    topReferrers: rankAnalyticsCounts(fold.referrers)
       .slice(0, ANALYTICS_TOP_REFERRERS)
       .map(({ key, count }) => ({ referrer: key, count })),
-    totals,
-    hosts: Object.fromEntries([...hosts.entries()].sort((a, b) => a[0].localeCompare(b[0]))),
+    totals: fold.totals,
+    hosts: fold.hosts,
+    testEventsExcluded: fold.testEventsExcluded,
+    missingPathPageViews: fold.missingPathPageViews,
+    missingReferrerEvents: fold.missingReferrerEvents,
   };
 }

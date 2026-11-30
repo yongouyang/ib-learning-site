@@ -7,9 +7,8 @@ import type { AnalyticsReportDeps } from './deps';
 // R1). NOT an HTTP handler despite the filename (kept for plan parity): it is
 // invoked by the scheduled Lambda (lambda/analytics-report) on the EventBridge
 // cron, and by unit tests directly. Contract:
-//   - computes the 24h aggregate window on the SERVER clock (never client
-//     input — there is none),
-//   - folds the aggregate rows with the PURE buildReport,
+//   - computes the 24h calendar-date window on the SERVER clock,
+//   - folds production raw events with the PURE buildReport,
 //   - S6 (docs/support-bot-plan.md §9 Q9): when deps.alertsReader is wired
 //     (SUPPORT_ALERTS_TABLE set), folds unresolved octav-support-alerts rows
 //     with the PURE buildOpenAlertsSummary into an "Open Alerts" section —
@@ -43,8 +42,8 @@ export async function generateDailyReport(
   const toDate = utcDate(nowMs);
 
   // Query first — a storage failure throws and EventBridge retries.
-  const aggregates = await deps.storage.getAggregatesBetween(fromDate, toDate);
-  const data = buildReport(aggregates, { fromDate, toDate, host: deps.host, nowMs });
+  const events = await deps.storage.getEventsBetween(fromDate, toDate);
+  const data = buildReport(events, { fromDate, toDate, host: deps.host, nowMs });
 
   const base: Omit<AnalyticsReportResult, 'ok' | 'error'> = {
     sentTo: deps.recipients,

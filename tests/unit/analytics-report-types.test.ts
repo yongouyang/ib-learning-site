@@ -8,56 +8,58 @@ import {
   OPEN_ALERTS_TOP,
   UNRESOLVED_ALERT_STATUSES,
 } from '@/lib/analytics-report/types';
-import type { AnalyticsAggregateItem } from '@/lib/analytics/types';
+import type { RawAnalyticsEventItem } from '@/lib/analytics/types';
 import type { Alert } from '@/lib/support-bot/types';
 
-// PURE buildReport math — the parity anchor for the report (same discipline as
-// buildSummary in analytics-types.test.ts): deterministic folding, window
-// filtering, and the prod-host headline numbers.
+// PURE buildReport math — production-only folding shared with the dashboard.
 
 const NOW_MS = Date.parse('2026-08-16T12:00:00.000Z');
 
-function agg(s: string, count: number): Pick<AnalyticsAggregateItem, 's' | 'count'> {
-  return { s, count };
+function raw(name: string, date: string, overrides: Partial<RawAnalyticsEventItem> = {}): RawAnalyticsEventItem {
+  return {
+    k: 'ev', s: `${date}#1234567890#id`, name, props: {}, urlPath: '/', referrer: 'direct',
+    host: 'octavlearning.com', sessionId: 'session', ua: 'agent', expiresAt: 1,
+    ...overrides,
+  };
+}
+
+function copies(name: string, date: string, count: number, overrides: Partial<RawAnalyticsEventItem> = {}) {
+  return Array.from({ length: count }, () => raw(name, date, overrides));
 }
 
 const ROWS = [
-  agg('2026-08-15#event#page_view', 2),
-  agg('2026-08-16#event#page_view', 3),
-  agg('2026-08-16#event#quiz_completed', 1),
-  agg('2026-08-15#page#/', 2),
-  agg('2026-08-16#page#/subjects/math', 3),
-  agg('2026-08-15#referrer#google.com', 1),
-  agg('2026-08-15#host#octavlearning.com', 2),
-  agg('2026-08-16#host#octavlearning.com', 3),
-  agg('2026-08-16#host#dev.octavlearning.com', 1),
-  agg('2026-08-14#event#page_view', 99), // outside the window → dropped
-  agg('2026-08-17#event#page_view', 99), // outside the window → dropped
+  ...copies('page_view', '2026-08-15', 2, { referrer: 'google.com' }),
+  ...copies('page_view', '2026-08-16', 3, { urlPath: '/subjects/math' }),
+  raw('quiz_completed', '2026-08-16', { urlPath: '/quiz' }),
+  raw('page_view', '2026-08-16', { host: 'dev.octavlearning.com' }),
+  raw('page_view', '2026-08-16', { test: true }),
+  raw('page_view', '2026-08-14'),
+  raw('page_view', '2026-08-17'),
 ];
 
 const OPTS = { fromDate: '2026-08-15', toDate: '2026-08-16', host: 'octavlearning.com', nowMs: NOW_MS };
 
 describe('buildReport', () => {
-  it('folds totals, pages, referrers and hosts, dropping out-of-window rows', () => {
+  it('folds only production non-test events and ranks pages by page views', () => {
     const data = buildReport(ROWS, OPTS);
-    expect(data.totals).toEqual({ page_view: 5, quiz_completed: 1 }); // 99s dropped
-    expect(data.topPages).toEqual([
-      { path: '/subjects/math', count: 3 },
-      { path: '/', count: 2 },
-    ]);
-    expect(data.topReferrers).toEqual([{ referrer: 'google.com', count: 1 }]);
-    expect(data.hosts).toEqual({ 'octavlearning.com': 5, 'dev.octavlearning.com': 1 });
+    expect(data.totals).toEqual({ page_view: 5, quiz_completed: 1 });
+    expect(data.topPages).toEqual([{ path: '/subjects/math', count: 3 }, { path: '/', count: 2 }]);
+    expect(data.topReferrers).toEqual([{ referrer: 'direct', count: 4 }, { referrer: 'google.com', count: 2 }]);
+    expect(data.hosts).toEqual({ 'octavlearning.com': 6 });
+    expect(data.testEventsExcluded).toBe(1);
     expect(data.generatedAt).toBe('2026-08-16T12:00:00.000Z');
   });
 
-  it('computes the prod headline from the host aggregates', () => {
+  it('reports only the configured production host total', () => {
     const data = buildReport(ROWS, OPTS);
-    expect(data.prodEvents).toBe(5); // octavlearning.com rows summed
-    expect(data.totalEvents).toBe(6); // all host rows summed
+    expect(data.prodEvents).toBe(6);
+    expect(data.totalEvents).toBe(6);
   });
 
   it('caps top pages at the configured limit (default 10)', () => {
-    const rows = Array.from({ length: 15 }, (_, i) => agg(`2026-08-16#page#/p${i}`, 15 - i));
+    const rows = Array.from({ length: 15 }, (_, i) =>
+      copies('page_view', '2026-08-16', 15 - i, { urlPath: `/p${i}` })
+    ).flat();
     const data = buildReport(rows, OPTS);
     expect(data.topPages).toHaveLength(10);
     expect(ANALYTICS_REPORT_TOP_PAGES).toBe(10);
@@ -65,13 +67,13 @@ describe('buildReport', () => {
     expect(data.topPages[9]).toEqual({ path: '/p9', count: 6 });
   });
 
-  it('respects an explicit topPages/topReferrers limit', () => {
+  it('respects explicit topPages/topReferrers limits', () => {
     const data = buildReport(ROWS, { ...OPTS, topPages: 1, topReferrers: 1 });
     expect(data.topPages).toEqual([{ path: '/subjects/math', count: 3 }]);
-    expect(data.topReferrers).toEqual([{ referrer: 'google.com', count: 1 }]);
+    expect(data.topReferrers).toEqual([{ referrer: 'direct', count: 4 }]);
   });
 
-  it('renders an empty report for no aggregates', () => {
+  it('renders an empty production report', () => {
     const data = buildReport([], OPTS);
     expect(data.totals).toEqual({});
     expect(data.topPages).toEqual([]);
@@ -81,13 +83,12 @@ describe('buildReport', () => {
     expect(data.totalEvents).toBe(0);
   });
 
-  it('orders ties deterministically (count desc, then key asc)', () => {
-    const rows = [
-      agg('2026-08-16#event#auth_logout', 1),
-      agg('2026-08-16#event#auth_login_completed', 1),
-      agg('2026-08-16#event#page_view', 1),
-    ];
-    const data = buildReport(rows, OPTS);
+  it('orders event-name ties deterministically', () => {
+    const data = buildReport([
+      raw('auth_logout', '2026-08-16'),
+      raw('auth_login_completed', '2026-08-16'),
+      raw('page_view', '2026-08-16'),
+    ], OPTS);
     expect(Object.keys(data.totals)).toEqual(['auth_login_completed', 'auth_logout', 'page_view']);
   });
 });

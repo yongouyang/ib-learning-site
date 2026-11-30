@@ -7,15 +7,16 @@ import {
 } from '@aws-sdk/lib-dynamodb';
 import type { SessionRecord, UserRecord } from '../auth/types';
 import type {
-  AnalyticsAggregateItem,
   AnalyticsAggregateKind,
   AnalyticsStorage,
   AnalyticsSummary,
   NormalizedAnalyticsEvent,
+  RawAnalyticsEventItem,
 } from './types';
 import {
   ANALYTICS_AGG_TTL_DAYS,
   ANALYTICS_MAX_UA,
+  ANALYTICS_PRODUCTION_HOST,
   ANALYTICS_RAW_TTL_DAYS,
   aggregateSortKey,
   analyticsDateOf,
@@ -97,6 +98,7 @@ export class DynamoAnalyticsStorage implements AnalyticsStorage {
           name: event.name,
           props: event.props,
           urlPath: event.urlPath,
+          referrer: event.referrer || 'direct',
           host: event.host,
           sessionId: event.sessionId,
           ua: event.ua.slice(0, ANALYTICS_MAX_UA),
@@ -161,32 +163,33 @@ export class DynamoAnalyticsStorage implements AnalyticsStorage {
 
   // --- Summary -------------------------------------------------------------------
 
-  async getSummary(days: number): Promise<AnalyticsSummary> {
+  async getSummary(days: number, host = ANALYTICS_PRODUCTION_HOST): Promise<AnalyticsSummary> {
     const nowMs = this.clock();
     const today = utcDate(nowMs);
     const oldest = utcDate(nowMs - (days - 1) * 86_400_000);
 
-    // ONE Query over the aggregate partition, BETWEEN the window's first day
-    // and today. "#" is the lowest printable delimiter and "~" sorts after
-    // any printable key character, so `<oldest>#` / `<today>#~` bracket
-    // exactly the window's sort keys. Looping LastEvaluatedKey collects every
-    // page (never truncates — the listProgressByUser lesson).
-    const items: AnalyticsAggregateItem[] = [];
+    // Host-scoped reporting needs raw rows: legacy event/page/referrer
+    // aggregates mix dev and prod. Raw rows cover the dashboard's full 90-day
+    // maximum window. The pure fold also filters host/window, keeping parity
+    // with the dummy and making replayed extra rows harmless.
+    const items: RawAnalyticsEventItem[] = [];
     let lastKey: Record<string, unknown> | undefined;
     do {
       const res = await this.client.send(
         new QueryCommand({
           TableName: this.tables.events,
           KeyConditionExpression: 'k = :k AND s BETWEEN :from AND :to',
-          ExpressionAttributeValues: { ':k': 'agg', ':from': `${oldest}#`, ':to': `${today}#~` },
+          FilterExpression: '#host = :host',
+          ExpressionAttributeNames: { '#host': 'host' },
+          ExpressionAttributeValues: { ':k': 'ev', ':from': `${oldest}#`, ':to': `${today}#~`, ':host': host },
           ...(lastKey ? { ExclusiveStartKey: lastKey } : {}),
         })
       );
-      items.push(...((res.Items ?? []) as AnalyticsAggregateItem[]));
+      items.push(...((res.Items ?? []) as RawAnalyticsEventItem[]));
       lastKey = res.LastEvaluatedKey;
     } while (lastKey);
 
-    return buildSummary(items, days, nowMs);
+    return buildSummary(items, days, nowMs, host);
   }
 
   async probeAnalyticsTable(): Promise<void> {

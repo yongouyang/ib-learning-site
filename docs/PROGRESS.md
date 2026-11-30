@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-11-30 — Production-only analytics reporting
+Git HEAD: `c6d2ce4` (develop, tree dirty: analytics changes + this entry)
+Done: reviewed live prod raw events; confirmed dev/prod share one table and performance counts are metric samples, not visits. Admin summary + daily email now fold production raw events only, exclude marked automation, and rank pages by page_view only. New raw rows retain normalized referrers; legacy gaps are explicit. Fixed long-path mobile overflow/wrapping.
+Verified: live 30d read 167 page views/140 performance events/19 test events excluded; 1864 unit, tsc, changed-file lint 0 errors (1 existing effect warning), 11 Lambdas, static 435 URLs + leak, dev + static analytics e2e 7/7 each PASS. Four mobile/desktop light/dark UX shots reviewed; finding fixed, final no findings.
+Next: deploy through CI when requested; verify admin summary + scheduled email live and that new referrer data accumulates. Resume real-usage and live AI quality review.
+Notes: no events deleted or rewritten; no deploy/local Terraform apply. Older raw rows lack referrers, and 108 legacy page views lack paths, so those breakdowns are unavailable rather than mixed with dev. Unmarked legacy QA remains indistinguishable from real traffic.
+
+---
+
 ## 2026-11-29 — Year 7 assessment quality and KS3 metadata
 Git HEAD: `d3ce851` (develop + main, tree dirty: this progress entry)
 Done: rotated 546 questions across 51 Year 7 topics; strengthened the position gate over 53 banks and 250 same-skill groups. Added 18 public written questions for six maths topics, expanding mixed written coverage to 14/27. Tagged 208 questions across 26 KS3 sets; all 216 KS3 paper questions now have reviewed topic ids with validation.

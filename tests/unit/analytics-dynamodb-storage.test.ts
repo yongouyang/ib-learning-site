@@ -83,6 +83,7 @@ describe('DynamoAnalyticsStorage.recordEvent — command shapes', () => {
         name: 'quiz_started',
         props: { subjectId: 'math', topicId: 'math-yr7-algebra-1', source: 'topic_page' },
         urlPath: '/subjects/math/math-yr7-algebra-1/quiz',
+        referrer: 'google.com',
         host: 'octavlearning.com',
         sessionId: 'sess-1',
         ua: 'TestAgent/1.0',
@@ -181,18 +182,22 @@ describe('DynamoAnalyticsStorage.incrementAnalyticsEventCount', () => {
 });
 
 describe('DynamoAnalyticsStorage.getSummary', () => {
-  it('queries the aggregate partition BETWEEN the window, looping LastEvaluatedKey', async () => {
+  it('queries production raw events BETWEEN the window, looping LastEvaluatedKey', async () => {
     const queries: CommandLike[] = [];
+    const raw = (name: string, date: string) => ({
+      k: 'ev', s: `${date}#1234567890#id`, name, props: {}, urlPath: '/subjects',
+      referrer: 'direct', host: 'octavlearning.com', sessionId: 's', ua: 'ua', expiresAt: 1,
+    });
     const s = makeStorage((cmd) => {
       if (cmd.constructor.name === 'QueryCommand') {
         queries.push(cmd);
         if (queries.length === 1) {
           return {
-            Items: [{ k: 'agg', s: '2026-08-15#event#page_view', count: 2 }],
-            LastEvaluatedKey: { k: 'agg', s: '2026-08-15#event#page_view' },
+            Items: [raw('page_view', '2026-08-15'), raw('page_view', '2026-08-15')],
+            LastEvaluatedKey: { k: 'ev', s: '2026-08-15#1234567890#id' },
           };
         }
-        return { Items: [{ k: 'agg', s: '2026-08-16#page#/subjects', count: 3 }] };
+        return { Items: [raw('page_performance', '2026-08-16')] };
       }
       return {};
     });
@@ -203,15 +208,16 @@ describe('DynamoAnalyticsStorage.getSummary', () => {
     expect(queries[0].input).toMatchObject({
       TableName: 'octav-analytics-events',
       KeyConditionExpression: 'k = :k AND s BETWEEN :from AND :to',
-      ExpressionAttributeValues: { ':k': 'agg', ':from': '2026-08-10#', ':to': '2026-08-16#~' },
+      FilterExpression: '#host = :host',
+      ExpressionAttributeNames: { '#host': 'host' },
+      ExpressionAttributeValues: { ':k': 'ev', ':from': '2026-08-10#', ':to': '2026-08-16#~', ':host': 'octavlearning.com' },
     });
     expect(queries[0].input.ExclusiveStartKey).toBeUndefined();
-    expect(queries[1].input.ExclusiveStartKey).toEqual({ k: 'agg', s: '2026-08-15#event#page_view' });
+    expect(queries[1].input.ExclusiveStartKey).toEqual({ k: 'ev', s: '2026-08-15#1234567890#id' });
 
-    // Every page was folded (no truncation).
     expect(summary.days).toBe(7);
-    expect(summary.totals).toEqual({ page_view: 2 });
-    expect(summary.topPages).toEqual([{ path: '/subjects', count: 3 }]);
+    expect(summary.totals).toEqual({ page_performance: 1, page_view: 2 });
+    expect(summary.topPages).toEqual([{ path: '/subjects', count: 2 }]);
   });
 
   it('rethrows query failures (never silently truncates)', async () => {

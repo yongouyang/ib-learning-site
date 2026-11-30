@@ -10,6 +10,7 @@ import {
   ANALYTICS_MAX_BODY_BYTES,
   ANALYTICS_MAX_UA,
   ANALYTICS_MAX_URL,
+  ANALYTICS_PRODUCTION_HOST,
   ANALYTICS_WINDOW_SECONDS,
   analyticsEventSchema,
   type NormalizedAnalyticsEvent,
@@ -208,7 +209,7 @@ export async function handleAnalyticsSummary(
     return json({ error: 'Not authorized.' }, 403);
   }
 
-  const summary = await deps.storage.getSummary(days);
+  const summary = await deps.storage.getSummary(days, ANALYTICS_PRODUCTION_HOST);
   return withCookie(json(summary), auth.refreshCookie);
 }
 

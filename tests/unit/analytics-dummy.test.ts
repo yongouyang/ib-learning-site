@@ -40,12 +40,13 @@ describe('InMemoryAnalyticsStorage.recordEvent', () => {
     expect(raw[0].name).toBe('quiz_started');
     expect(raw[0].props).toEqual({ x: 1 });
     expect(raw[0].urlPath).toBe('/subjects/math');
+    expect(raw[0].referrer).toBe('google.com');
     expect(raw[0].test).toBeUndefined();
     expect(raw[0].expiresAt).toBe(Math.floor(NOW_MS / 1000) + 90 * 86_400);
 
     const summary = await storage.getSummary(30);
     expect(summary.totals).toEqual({ quiz_started: 1 });
-    expect(summary.topPages).toEqual([{ path: '/subjects/math', count: 1 }]);
+    expect(summary.topPages).toEqual([]);
     expect(summary.topReferrers).toEqual([{ referrer: 'google.com', count: 1 }]);
     expect(summary.hosts).toEqual({ 'octavlearning.com': 1 });
   });
