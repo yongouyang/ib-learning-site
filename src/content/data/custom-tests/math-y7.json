@@ -425,6 +425,510 @@
       ],
       "modelAnswer": "The $750$ g pack costs $4.50 \\div 0.75 = 6.00$ pounds per kg. The $1.2$ kg pack costs $6.60 \\div 1.2 = 5.50$ pounds per kg. Therefore the $1.2$ kg pack is better value by £0.50 per kg.",
       "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q35",
+      "topicId": "math-yr7-substitution",
+      "stem": "Evaluate $5a - 2b$ when $a = 6$ and $b = 4$.",
+      "marks": 2,
+      "markscheme": [
+        "M1: substitutes to obtain $5(6) - 2(4)$",
+        "A1: $22$"
+      ],
+      "modelAnswer": "Replace $a$ with $6$ and $b$ with $4$: $5(6) - 2(4) = 30 - 8$. Therefore the value of the expression is $22$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q36",
+      "topicId": "math-yr7-substitution",
+      "stem": "Evaluate $3x^2 - 2x$ when $x = -4$.",
+      "marks": 3,
+      "markscheme": [
+        "M1: correct substitution with brackets, $3(-4)^2 - 2(-4)$",
+        "M1: powers and products evaluated to obtain $48 + 8$",
+        "A1: $56$"
+      ],
+      "modelAnswer": "Use brackets for the negative value: $3(-4)^2 - 2(-4)$. Since $(-4)^2 = 16$, this becomes $3 \\times 16 + 8 = 48 + 8 = 56$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q37",
+      "topicId": "math-yr7-substitution",
+      "stem": "A sports club charges a £12 joining fee plus £4.50 per session. Write a formula for the total cost $C$ pounds for $n$ sessions, then calculate the cost of $8$ sessions.",
+      "marks": 3,
+      "markscheme": [
+        "B1: $C = 4.5n + 12$ or equivalent",
+        "M1: substitutes $n = 8$ into their formula",
+        "A1: total cost £48"
+      ],
+      "modelAnswer": "The session cost is $4.5n$ and the joining fee is added, so $C = 4.5n + 12$. For $8$ sessions, $C = 4.5 \\times 8 + 12 = 36 + 12 = 48$. The total cost is £48.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q38",
+      "topicId": "math-yr7-algebraic-expressions",
+      "stem": "Simplify $9m + 4n - 3m + 2n$.",
+      "marks": 2,
+      "markscheme": [
+        "B1: $6m$ from collecting the $m$ terms",
+        "B1: $6n$ from collecting the $n$ terms"
+      ],
+      "modelAnswer": "Collect like terms: $9m - 3m = 6m$ and $4n + 2n = 6n$. The simplified expression is $6m + 6n$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q39",
+      "topicId": "math-yr7-algebraic-expressions",
+      "stem": "Expand $-5(3x - 4)$.",
+      "marks": 2,
+      "markscheme": [
+        "B1: $-15x$",
+        "B1: $+20$, giving $-15x + 20$"
+      ],
+      "modelAnswer": "Multiply both terms by $-5$: $-5 \\times 3x = -15x$ and $-5 \\times (-4) = 20$. Therefore $-5(3x - 4) = -15x + 20$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q40",
+      "topicId": "math-yr7-algebraic-expressions",
+      "stem": "Expand and simplify $4(2x + 3) - 3(x - 5)$.",
+      "marks": 3,
+      "markscheme": [
+        "M1: expands $4(2x + 3)$ to $8x + 12$",
+        "M1: expands $-3(x - 5)$ to $-3x + 15$",
+        "A1: $5x + 27$"
+      ],
+      "modelAnswer": "Expand each bracket separately: $4(2x + 3) = 8x + 12$ and $-3(x - 5) = -3x + 15$. Collect like terms: $8x - 3x + 12 + 15 = 5x + 27$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q41",
+      "topicId": "math-yr7-measures-conversions",
+      "stem": "Convert $3.75\\text{ kg}$ to grams.",
+      "marks": 2,
+      "markscheme": [
+        "M1: multiplies $3.75$ by $1\\,000$",
+        "A1: $3\\,750\\text{ g}$"
+      ],
+      "modelAnswer": "There are $1\\,000$ grams in one kilogram. Multiply by $1\\,000$: $3.75 \\times 1\\,000 = 3\\,750$, so the mass is $3\\,750\\text{ g}$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q42",
+      "topicId": "math-yr7-measures-conversions",
+      "stem": "A race starts at 14:45 and lasts $155$ minutes. At what time does it finish?",
+      "marks": 3,
+      "markscheme": [
+        "B1: $155$ minutes $= 2$ hours $35$ minutes",
+        "M1: adds $2$ hours $35$ minutes to 14:45",
+        "A1: 17:20"
+      ],
+      "modelAnswer": "Since $155 = 120 + 35$, the race lasts $2$ hours $35$ minutes. Two hours after 14:45 is 16:45, and another $35$ minutes gives 17:20.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q43",
+      "topicId": "math-yr7-measures-conversions",
+      "stem": "A rectangular floor measures $4\\text{ m}$ by $3.5\\text{ m}$. Find its area in square centimetres.",
+      "marks": 4,
+      "markscheme": [
+        "M1: area in square metres $4 \\times 3.5 = 14$",
+        "M1: uses $1\\text{ m}^2 = 10\\,000\\text{ cm}^2$",
+        "M1: $14 \\times 10\\,000$",
+        "A1: $140\\,000\\text{ cm}^2$"
+      ],
+      "modelAnswer": "The floor area is $4 \\times 3.5 = 14\\text{ m}^2$. Because $1\\text{ m} = 100\\text{ cm}$, one square metre is $100^2 = 10\\,000\\text{ cm}^2$. Therefore the area is $14 \\times 10\\,000 = 140\\,000\\text{ cm}^2$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q44",
+      "topicId": "math-geometry-1",
+      "stem": "An isosceles triangle has a vertex angle of $38^\\circ$. Work out the size of each base angle.",
+      "marks": 2,
+      "markscheme": [
+        "M1: $(180 - 38) \\div 2$",
+        "A1: $71^\\circ$ each"
+      ],
+      "modelAnswer": "The two base angles are equal and all three angles sum to $180^\\circ$. Their total is $180 - 38 = 142^\\circ$, so each base angle is $142 \\div 2 = 71^\\circ$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q45",
+      "topicId": "math-geometry-1",
+      "stem": "Two parallel lines are crossed by a transversal. A pair of co-interior angles is $(3x + 15)^\\circ$ and $(x + 45)^\\circ$. Find $x$.",
+      "marks": 3,
+      "markscheme": [
+        "M1: uses co-interior angles to write $3x + 15 + x + 45 = 180$",
+        "M1: simplifies to $4x = 120$",
+        "A1: $x = 30$"
+      ],
+      "modelAnswer": "Co-interior angles between parallel lines sum to $180^\\circ$. Thus $3x + 15 + x + 45 = 180$, so $4x + 60 = 180$ and $4x = 120$. Therefore $x = 30$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q46",
+      "topicId": "math-geometry-1",
+      "stem": "A rectangular garden measures $30\\text{ m}$ by $20\\text{ m}$. A path $2\\text{ m}$ wide runs around the inside edge. Find the area of the path.",
+      "marks": 4,
+      "markscheme": [
+        "M1: inner dimensions $26\\text{ m}$ by $16\\text{ m}$",
+        "M1: subtracts inner area from $30 \\times 20$",
+        "A1: inner area $416\\text{ m}^2$",
+        "A1: path area $184\\text{ m}^2$"
+      ],
+      "modelAnswer": "The path reduces each inner dimension by $2\\text{ m}$ at both ends, giving $26\\text{ m}$ by $16\\text{ m}$. The path area is $30 \\times 20 - 26 \\times 16 = 600 - 416 = 184\\text{ m}^2$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q47",
+      "topicId": "math-yr7-nets-3d-shapes",
+      "stem": "A net contains $2$ identical octagons and $8$ rectangles. Name the solid it makes and state how many faces the solid has.",
+      "marks": 2,
+      "markscheme": [
+        "B1: octagonal prism",
+        "B1: $10$ faces"
+      ],
+      "modelAnswer": "Two identical polygon ends with rectangular side faces make a prism, and the octagonal ends make it an octagonal prism. There are $2 + 8 = 10$ faces altogether.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q48",
+      "topicId": "math-yr7-nets-3d-shapes",
+      "stem": "A cuboid measures $7\\text{ cm}$ by $5\\text{ cm}$ by $3\\text{ cm}$. Describe the dimensions of all six rectangular faces in its net.",
+      "marks": 3,
+      "markscheme": [
+        "B1: two faces measuring $7\\text{ cm} \\times 5\\text{ cm}$",
+        "B1: two faces measuring $7\\text{ cm} \\times 3\\text{ cm}$",
+        "B1: two faces measuring $5\\text{ cm} \\times 3\\text{ cm}$"
+      ],
+      "modelAnswer": "A cuboid has three pairs of identical opposite faces. Its net therefore contains two $7\\text{ cm} \\times 5\\text{ cm}$ rectangles, two $7\\text{ cm} \\times 3\\text{ cm}$ rectangles and two $5\\text{ cm} \\times 3\\text{ cm}$ rectangles.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q49",
+      "topicId": "math-yr7-nets-3d-shapes",
+      "stem": "The net of a square-based pyramid has a base of side $6\\text{ cm}$ and four triangular faces, each with perpendicular height $4\\text{ cm}$. Find the total area of the net.",
+      "marks": 4,
+      "markscheme": [
+        "M1: square base area $6 \\times 6 = 36\\text{ cm}^2$",
+        "M1: one triangular face area $\\dfrac{1}{2} \\times 6 \\times 4 = 12\\text{ cm}^2$",
+        "M1: four triangular faces total $48\\text{ cm}^2$",
+        "A1: total area $84\\text{ cm}^2$"
+      ],
+      "modelAnswer": "The square base has area $6 \\times 6 = 36\\text{ cm}^2$. Each triangle has area $\\dfrac{1}{2} \\times 6 \\times 4 = 12\\text{ cm}^2$, so four triangles have area $48\\text{ cm}^2$. The total area is $36 + 48 = 84\\text{ cm}^2$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q50",
+      "topicId": "math-yr7-volume-surface-area",
+      "stem": "A cuboid measures $9\\text{ cm}$ by $4\\text{ cm}$ by $2\\text{ cm}$. Work out its volume.",
+      "marks": 2,
+      "markscheme": [
+        "M1: $9 \\times 4 \\times 2$",
+        "A1: $72\\text{ cm}^3$"
+      ],
+      "modelAnswer": "Use $V = lwh$. The volume is $9 \\times 4 \\times 2 = 72$, so the cuboid has volume $72\\text{ cm}^3$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q51",
+      "topicId": "math-yr7-volume-surface-area",
+      "stem": "A triangular prism has a triangular cross-section with base $10\\text{ cm}$ and perpendicular height $6\\text{ cm}$. The prism is $8\\text{ cm}$ long. Work out its volume.",
+      "marks": 3,
+      "markscheme": [
+        "M1: cross-sectional area $\\dfrac{1}{2} \\times 10 \\times 6$",
+        "A1: cross-sectional area $30\\text{ cm}^2$",
+        "A1: volume $240\\text{ cm}^3$"
+      ],
+      "modelAnswer": "The triangular cross-section has area $\\dfrac{1}{2} \\times 10 \\times 6 = 30\\text{ cm}^2$. Multiply by the prism length: $30 \\times 8 = 240$. The volume is $240\\text{ cm}^3$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q52",
+      "topicId": "math-yr7-volume-surface-area",
+      "stem": "An open box with no lid measures $30\\text{ cm}$ by $20\\text{ cm}$ by $12\\text{ cm}$. Find the total area of card needed to make its five faces.",
+      "marks": 4,
+      "markscheme": [
+        "M1: base area $30 \\times 20 = 600\\text{ cm}^2$",
+        "M1: front and back area $2 \\times 30 \\times 12 = 720\\text{ cm}^2$",
+        "M1: two side faces area $2 \\times 20 \\times 12 = 480\\text{ cm}^2$",
+        "A1: total $1\\,800\\text{ cm}^2$"
+      ],
+      "modelAnswer": "With no lid, include one base, two longer sides and two shorter sides. The areas are $30 \\times 20 = 600$, $2 \\times 30 \\times 12 = 720$ and $2 \\times 20 \\times 12 = 480\\text{ cm}^2$. The total is $600 + 720 + 480 = 1\\,800\\text{ cm}^2$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q53",
+      "topicId": "math-yr7-transformations",
+      "stem": "Point $(-4, 3)$ is translated by the vector $\\begin{pmatrix} 5 \\\\ -2 \\end{pmatrix}$. Find the coordinates of its image.",
+      "marks": 2,
+      "markscheme": [
+        "M1: adds the vector components to obtain $-4 + 5$ and $3 - 2$",
+        "A1: $(1, 1)$"
+      ],
+      "modelAnswer": "A translation adds the horizontal and vertical components to the coordinates. The image is $(-4 + 5, 3 + (-2)) = (1, 1)$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q54",
+      "topicId": "math-yr7-transformations",
+      "stem": "Reflect the point $P(-3, 5)$ in the line $x = 2$. State the coordinates of $P'$.",
+      "marks": 3,
+      "markscheme": [
+        "M1: identifies that $P$ is $5$ units left of the mirror line",
+        "M1: places $P'$ $5$ units right of $x = 2$",
+        "A1: $P' = (7, 5)$"
+      ],
+      "modelAnswer": "The horizontal distance from $x = -3$ to the mirror line $x = 2$ is $5$ units. The image must be $5$ units on the other side, at $x = 2 + 5 = 7$. The $y$-coordinate is unchanged, so $P' = (7, 5)$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q55",
+      "topicId": "math-yr7-transformations",
+      "stem": "Point $R(-2, 4)$ is rotated $90^\\circ$ clockwise about the origin, and the resulting point is then enlarged by scale factor $1.5$ about the origin. Find the final coordinates.",
+      "marks": 4,
+      "markscheme": [
+        "M1: uses $90^\\circ$ clockwise rotation rule $(x, y) \\to (y, -x)$",
+        "A1: rotated point $(4, 2)$",
+        "M1: multiplies both rotated coordinates by $1.5$",
+        "A1: final coordinates $(6, 3)$"
+      ],
+      "modelAnswer": "For a $90^\\circ$ clockwise rotation about the origin, $(x, y) \\to (y, -x)$, so $R(-2, 4) \\to (4, 2)$. Enlarging by $1.5$ about the origin gives $(4 \\times 1.5, 2 \\times 1.5) = (6, 3)$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q56",
+      "topicId": "math-yr7-constructions-loci",
+      "stem": "Describe the locus of points that are exactly $6\\text{ cm}$ from a fixed point $P$.",
+      "marks": 2,
+      "markscheme": [
+        "B1: a circle",
+        "B1: centre $P$ and radius $6\\text{ cm}$"
+      ],
+      "modelAnswer": "Every point must remain the same distance from $P$, so the locus is a circle. Its centre is $P$ and its radius is $6\\text{ cm}$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q57",
+      "topicId": "math-yr7-constructions-loci",
+      "stem": "Point $X$ lies on the perpendicular bisector of segment $AB$, and $AX = 7.5\\text{ cm}$. State the length $BX$ and the angle between $AB$ and its perpendicular bisector.",
+      "marks": 2,
+      "markscheme": [
+        "B1: $BX = 7.5\\text{ cm}$",
+        "B1: $90^\\circ$"
+      ],
+      "modelAnswer": "Every point on the perpendicular bisector is equidistant from $A$ and $B$, so $BX = AX = 7.5\\text{ cm}$. By definition, the bisector meets $AB$ at a right angle, $90^\\circ$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q58",
+      "topicId": "math-yr7-constructions-loci",
+      "stem": "Describe how to construct triangle $ABC$ with $AB = 8\\text{ cm}$, $AC = 5\\text{ cm}$ and $BC = 6\\text{ cm}$ using a ruler and compasses.",
+      "marks": 4,
+      "markscheme": [
+        "B1: draw and label $AB = 8\\text{ cm}$",
+        "M1: with centre $A$, draw an arc of radius $5\\text{ cm}$",
+        "M1: with centre $B$ and radius $6\\text{ cm}$, draw an intersecting arc to locate $C$",
+        "B1: join $AC$ and $BC$, leaving construction arcs visible"
+      ],
+      "modelAnswer": "Draw $AB = 8\\text{ cm}$ with a ruler. Set the compasses to $5\\text{ cm}$ and draw an arc centred at $A$. Reset them to $6\\text{ cm}$ and draw an arc centred at $B$ that crosses the first arc. Label the intersection $C$, then join $AC$ and $BC$. Leave the arcs visible.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q59",
+      "topicId": "math-yr7-bearings-scale",
+      "stem": "Write the compass direction north-west as a three-figure bearing.",
+      "marks": 2,
+      "markscheme": [
+        "M1: identifies north-west as halfway between west and north",
+        "A1: $315^\\circ$"
+      ],
+      "modelAnswer": "West has bearing $270^\\circ$ and north can be written as $360^\\circ$ for this calculation. North-west is halfway between them: $(270 + 360) \\div 2 = 315$. The bearing is $315^\\circ$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q60",
+      "topicId": "math-yr7-bearings-scale",
+      "stem": "Two towns are $7\\text{ cm}$ apart on a map with scale $1 : 20\\,000$. Find the real distance between them in kilometres.",
+      "marks": 3,
+      "markscheme": [
+        "M1: $7 \\times 20\\,000 = 140\\,000\\text{ cm}$",
+        "M1: converts centimetres to kilometres using $100\\,000\\text{ cm} = 1\\text{ km}$",
+        "A1: $1.4\\text{ km}$"
+      ],
+      "modelAnswer": "The real distance is $7 \\times 20\\,000 = 140\\,000\\text{ cm}$. Since $100\\,000\\text{ cm} = 1\\text{ km}$, divide by $100\\,000$: the towns are $1.4\\text{ km}$ apart.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q61",
+      "topicId": "math-yr7-bearings-scale",
+      "stem": "On a map with scale $1 : 400\\,000$, point $B$ is $4.5\\text{ cm}$ from point $A$ on a bearing of $070^\\circ$ from $A$. Find the real distance $AB$ in kilometres and the bearing of $A$ from $B$.",
+      "marks": 4,
+      "markscheme": [
+        "M1: $4.5 \\times 400\\,000 = 1\\,800\\,000\\text{ cm}$",
+        "A1: real distance $18\\text{ km}$",
+        "M1: reverse bearing $070 + 180$",
+        "A1: $250^\\circ$"
+      ],
+      "modelAnswer": "The map distance represents $4.5 \\times 400\\,000 = 1\\,800\\,000\\text{ cm}$, which is $18\\text{ km}$. For the return direction, add $180^\\circ$ to $070^\\circ$, giving a bearing of $250^\\circ$. Thus $AB = 18\\text{ km}$ and the bearing of $A$ from $B$ is $250^\\circ$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q62",
+      "topicId": "math-yr7-data",
+      "stem": "Find the mean of $4, 8, 9, 10, 14$.",
+      "marks": 2,
+      "markscheme": [
+        "M1: sum $45$ divided by $5$",
+        "A1: mean $= 9$"
+      ],
+      "modelAnswer": "The values sum to $4 + 8 + 9 + 10 + 14 = 45$. There are five values, so the mean is $45 \\div 5 = 9$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q63",
+      "topicId": "math-yr7-data",
+      "stem": "For the data set $3, 8, 5, 12, 9, 5$, find the median, mode and range.",
+      "marks": 4,
+      "markscheme": [
+        "B1: ordered data $3, 5, 5, 8, 9, 12$",
+        "B1: median $6.5$",
+        "B1: mode $5$",
+        "B1: range $9$"
+      ],
+      "modelAnswer": "In order, the values are $3, 5, 5, 8, 9, 12$. The median is $(5 + 8) \\div 2 = 6.5$. The mode is $5$ because it occurs twice, and the range is $12 - 3 = 9$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q64",
+      "topicId": "math-yr7-data",
+      "stem": "The mean of five test scores is $17$. A sixth score of $29$ is included. Calculate the new mean.",
+      "marks": 4,
+      "markscheme": [
+        "M1: original total $5 \\times 17 = 85$",
+        "M1: new total $85 + 29 = 114$",
+        "M1: divides the new total by $6$",
+        "A1: new mean $19$"
+      ],
+      "modelAnswer": "The original five scores total $5 \\times 17 = 85$. Including the sixth score gives $85 + 29 = 114$. The new mean is therefore $114 \\div 6 = 19$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q65",
+      "topicId": "math-yr7-probability",
+      "stem": "A bag contains $5$ red, $4$ blue and $3$ green counters. One counter is chosen at random. Find the probability that it is blue, giving your answer in its simplest form.",
+      "marks": 2,
+      "markscheme": [
+        "M1: identifies $4$ favourable outcomes out of $12$",
+        "A1: $\\dfrac{1}{3}$"
+      ],
+      "modelAnswer": "There are $5 + 4 + 3 = 12$ counters, and $4$ are blue. Therefore $P(\\text{blue}) = \\dfrac{4}{12} = \\dfrac{1}{3}$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q66",
+      "topicId": "math-yr7-probability",
+      "stem": "Two fair coins are flipped. By listing the sample space, find the probability of getting exactly one head.",
+      "marks": 3,
+      "markscheme": [
+        "B1: sample space HH, HT, TH, TT",
+        "M1: identifies HT and TH as the two favourable outcomes",
+        "A1: $\\dfrac{1}{2}$"
+      ],
+      "modelAnswer": "The four equally likely outcomes are HH, HT, TH and TT. Exactly one head occurs for HT and TH, so the probability is $\\dfrac{2}{4} = \\dfrac{1}{2}$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q67",
+      "topicId": "math-yr7-probability",
+      "stem": "A spinner has $P(\\text{red}) = 0.24$ and $P(\\text{blue}) = 0.16$. Every other outcome is yellow. Calculate $P(\\text{yellow})$ and the expected number of yellow outcomes in $250$ spins.",
+      "marks": 4,
+      "markscheme": [
+        "M1: uses $1 - 0.24 - 0.16$",
+        "A1: $P(\\text{yellow}) = 0.60$",
+        "M1: expected frequency $0.60 \\times 250$",
+        "A1: $150$ yellow outcomes"
+      ],
+      "modelAnswer": "All probabilities sum to $1$, so $P(\\text{yellow}) = 1 - 0.24 - 0.16 = 0.60$. The expected frequency is probability multiplied by trials: $0.60 \\times 250 = 150$ yellow outcomes.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q68",
+      "topicId": "math-yr7-venn-sets",
+      "stem": "Let $A = \\{1, 2, 4, 8\\}$ and $B = \\{1, 3, 4, 6\\}$. List the elements of $A \\cap B$ and $A \\cup B$.",
+      "marks": 2,
+      "markscheme": [
+        "B1: $A \\cap B = \\{1, 4\\}$",
+        "B1: $A \\cup B = \\{1, 2, 3, 4, 6, 8\\}$"
+      ],
+      "modelAnswer": "The intersection contains only the shared elements, so $A \\cap B = \\{1, 4\\}$. The union contains every element from either set once, so $A \\cup B = \\{1, 2, 3, 4, 6, 8\\}$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q69",
+      "topicId": "math-yr7-venn-sets",
+      "stem": "Let $U = \\{1, 2, 3, \\ldots, 12\\}$. Set $A$ contains the even numbers and set $B$ contains the multiples of $3$. List $A'$ and $A \\cap B$.",
+      "marks": 3,
+      "markscheme": [
+        "B1: $A' = \\{1, 3, 5, 7, 9, 11\\}$",
+        "B1: recognises that $A \\cap B$ contains multiples of $6$",
+        "B1: $A \\cap B = \\{6, 12\\}$"
+      ],
+      "modelAnswer": "The complement $A'$ contains the elements of $U$ that are not even: $\\{1, 3, 5, 7, 9, 11\\}$. Numbers in both $A$ and $B$ are multiples of $6$, so $A \\cap B = \\{6, 12\\}$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q70",
+      "topicId": "math-yr7-venn-sets",
+      "stem": "In a group of $32$ students, $19$ play football, $14$ play basketball and $6$ play both. How many students play neither sport?",
+      "marks": 4,
+      "markscheme": [
+        "M1: uses $19 + 14 - 6$ for the number playing at least one sport",
+        "A1: $27$ play at least one sport",
+        "M1: $32 - 27$",
+        "A1: $5$ students play neither"
+      ],
+      "modelAnswer": "Subtract the overlap once when counting students who play at least one sport: $19 + 14 - 6 = 27$. The number playing neither sport is $32 - 27 = 5$.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "math-y7-custom-written-q71",
+      "topicId": "math-statistics-1",
+      "stem": "Classify each of these as discrete or continuous data, giving a reason: the number of books on a shelf; the height of a plant.",
+      "marks": 2,
+      "markscheme": [
+        "B1: number of books is discrete because it is counted in whole numbers",
+        "B1: plant height is continuous because it is measured on a scale"
+      ],
+      "modelAnswer": "The number of books is discrete because it can only take counted whole-number values. Plant height is continuous because it is measured and can take any value within a range, including decimal values.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "math-y7-custom-written-q72",
+      "topicId": "math-statistics-1",
+      "stem": "A school has $240$ Year 7 students and $160$ Year 8 students. A stratified sample of $75$ students is selected. How many students from each year group should be included?",
+      "marks": 3,
+      "markscheme": [
+        "M1: uses the population total $400$ and preserves each year group's proportion",
+        "A1: $45$ Year 7 students",
+        "A1: $30$ Year 8 students"
+      ],
+      "modelAnswer": "The population has $240 + 160 = 400$ students, and the sample represents $\\dfrac{75}{400}$ of it. Year 7 should contribute $240 \\times \\dfrac{75}{400} = 45$ students, and Year 8 should contribute $160 \\times \\dfrac{75}{400} = 30$ students.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "math-y7-custom-written-q73",
+      "topicId": "math-statistics-1",
+      "stem": "The table shows journey times. Estimate the mean time.\n\n| Time ($t$ minutes) | Frequency |\n|---|---|\n| $0 \\le t < 10$ | $4$ |\n| $10 \\le t < 20$ | $8$ |\n| $20 \\le t < 30$ | $8$ |",
+      "marks": 4,
+      "markscheme": [
+        "B1: midpoints $5$, $15$ and $25$ identified",
+        "M1: $\\sum fm = 4(5) + 8(15) + 8(25) = 340$",
+        "M1: divides $340$ by total frequency $20$",
+        "A1: estimated mean $17$ minutes"
+      ],
+      "modelAnswer": "Use the class midpoints $5$, $15$ and $25$. The total of frequency multiplied by midpoint is $4(5) + 8(15) + 8(25) = 20 + 120 + 200 = 340$. There are $20$ journeys, so the estimated mean is $340 \\div 20 = 17$ minutes.",
+      "difficulty": "hard"
     }
   ]
 }

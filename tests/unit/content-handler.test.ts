@@ -20,6 +20,8 @@ import {
   parsePremiumPaperPath,
 } from '@/lib/content/types';
 import { getPaperContent } from '@/content/registry.papers';
+import { getAllContentTopics } from '@/content/registry.content';
+import { MIXED_EXAM_TOPIC_IDS } from '@/lib/custom-test';
 import { MIXED_REVIEW_COUNT } from '@/lib/mixed-review';
 import { hashSessionToken } from '@/lib/auth/types';
 import type { SessionRecord, UserRecord } from '@/lib/auth/types';
@@ -491,31 +493,34 @@ describe('content API — mixed custom exams', () => {
     expect(body.writtenQuestions.reduce((sum, question) => sum + question.marks, 0)).toBe(14);
   });
 
-  it('serves three public written questions for each newly supported maths topic', async () => {
-    const topicIds = [
-      'math-yr7-negative-numbers',
-      'math-yr7-factors-multiples',
-      'math-yr7-rounding-estimation',
-      'math-yr7-decimals',
-      'math-yr7-number-bases',
-      'math-yr7-money-finance',
-    ];
-    const response = await handleContentGet(
-      get(`/api/content/public/custom-test/seed/5/all/${topicIds.join(',')}/mixed`),
-      deps(new InMemoryContentStorage())
-    );
-    expect(response.status).toBe(200);
-    const body = await response.json() as { writtenQuestions: { id: string; topicId: string }[] };
-    expect(body.writtenQuestions).toHaveLength(18);
-    for (const topicId of topicIds) {
-      expect(body.writtenQuestions.filter((question) => question.topicId === topicId)).toHaveLength(3);
+  it('serves three public written questions for every Year 7 maths topic', async () => {
+    const year7TopicIds = getAllContentTopics()
+      .filter((topic) => topic.subjectId === 'math' && topic.year === 7)
+      .map((topic) => topic.id);
+    expect(new Set(MIXED_EXAM_TOPIC_IDS)).toEqual(new Set(year7TopicIds));
+
+    const contentDeps = deps(new InMemoryContentStorage());
+    const writtenQuestions: { id: string; topicId: string }[] = [];
+    for (let start = 0; start < year7TopicIds.length; start += 12) {
+      const topicIds = year7TopicIds.slice(start, start + 12);
+      const response = await handleContentGet(
+        get(`/api/content/public/custom-test/seed/5/all/${topicIds.join(',')}/mixed`),
+        contentDeps
+      );
+      expect(response.status).toBe(200);
+      const body = await response.json() as { writtenQuestions: { id: string; topicId: string }[] };
+      writtenQuestions.push(...body.writtenQuestions);
     }
-    expect(body.writtenQuestions.every((question) => question.id.startsWith('math-y7-custom-written-'))).toBe(true);
+    expect(writtenQuestions).toHaveLength(year7TopicIds.length * 3);
+    for (const topicId of year7TopicIds) {
+      expect(writtenQuestions.filter((question) => question.topicId === topicId)).toHaveLength(3);
+    }
+    expect(writtenQuestions.every((question) => !question.id.startsWith('math-y7-set-2-'))).toBe(true);
   });
 
   it('rejects mixed mode when no selected topic has a written section', async () => {
     const response = await handleContentGet(
-      get('/api/content/public/custom-test/seed/5/all/math-yr7-substitution/mixed'),
+      get('/api/content/public/custom-test/seed/5/all/math-yr8-standard-form/mixed'),
       deps(new InMemoryContentStorage())
     );
     expect(response.status).toBe(404);

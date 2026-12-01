@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-01 — Complete Year 7 mixed written coverage
+Git HEAD: `4588e9a` (develop, tree dirty: written bank, tests and progress entries)
+Done: added 39 original public written questions across the final 13 Year 7 maths topics. All 27 topics now support mixed exams with three public candidates each: 73 custom-bank questions plus eight free-set-1 questions, 81 API candidates overall. Expanded `MIXED_EXAM_TOPIC_IDS`, added registry-wide API coverage assertions and a Volume and Surface Area browser journey.
+Verified: validate:content, audit:content 0/0, registry, 1864 unit, tsc, lint 0 errors (35 baseline), illustrations/layout, 11 Lambdas, 29 numerical checks and 382 strict KaTeX spans PASS. Static 435 URLs + leak PASS; Desktop 165/4 skipped, iPhone 152/17, iPad 153/16, journeys 314 PASS. Semgrep PASS.
+Next: commit/push when requested, watch CI and live-smoke the 27-topic coverage; triage OSV GHSA-ghv9-86vm-4v8m (`cross-spawn` 7.0.6 → 7.1.0), then resume real-usage and live AI quality review.
+Notes: OSV failed on that unrelated pre-existing dev dependency; no dependency changes made. The original eight topics retain two bank questions plus one free-set-1 candidate. No app/component changes, so no UX-agent review required; no deploy or local Terraform apply.
+
+---
+
+## 2026-11-30 — Production-only analytics deployed
+Git HEAD: `4588e9a` (develop + main, tree dirty: this deployment entry)
+Done: committed/pushed production-only analytics to develop, deployed through DEV CI/CD 46425755326, passed live smoke, fast-forwarded main, and deployed through PROD CI/CD 46429106560.
+Verified: both runs all gates + deploy smoke/live SEO PASS. DEV and PROD serve `4588e9a`; analytics health OK. Authenticated DEV/PROD summaries expose only octavlearning.com and reconcile totals; DEV dashboard scope/no-split/375px overflow checks PASS. PROD 30d read: 168 page views, 142 performance events, 19 test events excluded.
+Next: observe the scheduled daily email and new referrer accumulation; resume real-usage and live AI quality review.
+Notes: temporary smoke sessions deleted; no OTP email, account changes, event deletion/rewrite, or local Terraform apply. Legacy missing path/referrer caveats remain as recorded below.
+
+---
+
 ## 2026-11-30 — Production-only analytics reporting
 Git HEAD: `c6d2ce4` (develop, tree dirty: analytics changes + this entry)
 Done: reviewed live prod raw events; confirmed dev/prod share one table and performance counts are metric samples, not visits. Admin summary + daily email now fold production raw events only, exclude marked automation, and rank pages by page_view only. New raw rows retain normalized referrers; legacy gaps are explicit. Fixed long-path mobile overflow/wrapping.
