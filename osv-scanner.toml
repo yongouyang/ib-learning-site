@@ -14,4 +14,6 @@
 # 2026-10-31 sweep overrode transitive minimatch 3.1.5/10.2.6 -> ^11.0.1
 # (resolved 11.0.3) for GHSA-g3hv-75wg-m249; no ignore was added. The
 # 2026-11-19 sweep bumped next + eslint-config-next -> 16.4.6 for
-# GHSA-mfr8-8qww-v76h and GHSA-vc7v-qv4w-wrv8; no ignore was added.)
+# GHSA-mfr8-8qww-v76h and GHSA-vc7v-qv4w-wrv8. The 2026-12-04 sweep overrode
+# cross-spawn -> ^7.1.0 and minimatch -> ^11.0.8 for five new OSV findings;
+# no ignore was added.)
