@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-04 — Year 7 coverage and dependency security release
+Git HEAD: `a9c44ce` (develop + main, tree dirty: this deployment entry)
+Done: overrode cross-spawn to ^7.1.0 and minimatch to ^11.0.8 (resolved 7.1.2/11.0.10), clearing five OSV findings. Deployed the completed 27-topic Year 7 mixed written coverage and security fix through DEV and PROD CI/CD.
+Verified: OSV/Semgrep clean; registry/content 0/0, 1864 unit, tsc, lint 0 errors (35 baseline), illustrations/layout, 11 Lambdas, static 435 URLs + leak PASS. Static Desktop 165/4 skipped, iPhone 152/17, iPad 153/16, journeys 314 PASS.
+  DEV CI/CD 47362106896 and PROD 47365211738 all gates + deploy smoke/live SEO PASS. Both serve `a9c44ce`; each live API returned exactly three public written candidates for all 27 topics (81 unique, no set 2), and Chromium completed the Volume and Surface Area mixed exam through the written model answer.
+Next: resume real-usage and live AI quality review.
+Notes: no local Terraform apply. Live browser smoke used anonymous local progress; automation analytics remain marked test=true.
+
+---
+
 ## 2026-12-01 — Complete Year 7 mixed written coverage
 Git HEAD: `4588e9a` (develop, tree dirty: written bank, tests and progress entries)
 Done: added 39 original public written questions across the final 13 Year 7 maths topics. All 27 topics now support mixed exams with three public candidates each: 73 custom-bank questions plus eight free-set-1 questions, 81 API candidates overall. Expanded `MIXED_EXAM_TOPIC_IDS`, added registry-wide API coverage assertions and a Volume and Surface Area browser journey.
