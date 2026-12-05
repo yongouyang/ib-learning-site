@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { InMemoryAnalyticsStorage } from '@/lib/analytics/dummy';
+import type { AnalyticsEventName, NormalizedAnalyticsEvent } from '@/lib/analytics/types';
 import {
   AI_QUOTA_EXCEEDED_EVENT_NAME,
   detectAnalyticsAnomalies,
@@ -31,7 +33,7 @@ function prodTraffic(perDay: number, subjectDay: number) {
   ];
 }
 
-describe('detectAnalyticsAnomalies — error_spike (dormant until an error event exists)', () => {
+describe('detectAnalyticsAnomalies — error_spike', () => {
   it('fires when the subject day exceeds 3× the baseline and the min count', () => {
     const rows = [...BASELINE_DAYS.map((d) => agg(d, 'event', 'error', 5)), agg(SUBJECT, 'event', 'error', 20)];
     const signals = detect(rows);
@@ -112,7 +114,7 @@ describe('detectAnalyticsAnomalies — zero_events', () => {
   });
 });
 
-describe('detectAnalyticsAnomalies — ai_quota_exhaustion (dormant until the event exists)', () => {
+describe('detectAnalyticsAnomalies — ai_quota_exhaustion', () => {
   const marks = (date: string, n: number) => agg(date, 'event', 'paper_marked_with_ai', n);
   const exhausted = (date: string, n: number) => agg(date, 'event', AI_QUOTA_EXCEEDED_EVENT_NAME, n);
 
@@ -134,5 +136,37 @@ describe('detectAnalyticsAnomalies — ai_quota_exhaustion (dormant until the ev
 
   it('stays silent below the min-marks floor (a 1/1 day is not 100% exhaustion)', () => {
     expect(detect([marks(SUBJECT, 4), exhausted(SUBJECT, 4)])).toEqual([]);
+  });
+});
+
+describe('operational event ingestion integration', () => {
+  function event(name: AnalyticsEventName): NormalizedAnalyticsEvent {
+    return {
+      name,
+      props: {},
+      urlPath: '/papers/math-y7/math-y7-set-1',
+      referrer: 'direct',
+      host: PROD,
+      sessionId: 'session-1',
+      ua: 'test',
+      clientTs: `${SUBJECT}T12:00:00.000Z`,
+      test: false,
+    };
+  }
+
+  it('turns real stored aggregates into error and AI-quota signals', async () => {
+    const storage = new InMemoryAnalyticsStorage(() => T0);
+    for (let i = 0; i < 5; i += 1) await storage.recordEvent(event('error'));
+    for (let i = 0; i < 10; i += 1) await storage.recordEvent(event('paper_marked_with_ai'));
+    for (let i = 0; i < 3; i += 1) await storage.recordEvent(event('ai_mark_quota_exceeded'));
+
+    const aggregates = await storage.getAggregatesBetween(SUBJECT, SUBJECT);
+    expect(aggregates).toEqual(expect.arrayContaining([
+      { s: `${SUBJECT}#event#error`, count: 5 },
+      { s: `${SUBJECT}#event#ai_mark_quota_exceeded`, count: 3 },
+    ]));
+    expect(detect(aggregates).map((signal) => signal.kind)).toEqual(
+      expect.arrayContaining(['error_spike', 'ai_quota_exhaustion'])
+    );
   });
 });

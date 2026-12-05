@@ -126,7 +126,7 @@ name it. Your rights and the way we handle your data do not change because of it
 | Progress records | Keyed per account and per child profile, so progress syncs across your devices |
 | Session cookie | A single essential, first-party cookie holding an opaque session token (the token is stored server-side only in hashed form). It keeps you signed in. If you opt into learning journey analytics, it also lets our server attribute those events to your account. It is never used for advertising. |
 | Optional learning journey events | With your explicit opt-in: account and child-profile identifiers, event and per-tab session identifiers, event time and receipt time, normalized page path, site host, quiz attempt identifier and bounded learning-event details such as topic, score and review action. Search text, typed answers, AI responses, email address, IP address, referrer and full user-agent are not stored in this journey stream. |
-| Technical request data | The path you visited, the site you arrived from (host only), the site host you are on (our live or development site), your browser's user-agent string, whether the browser identifies itself as automated (used to exclude QA traffic from analysis), and anonymous page-performance measurements (such as response, paint, layout-shift and interaction timings, with a general quality rating and navigation type) |
+| Technical request data | The path you visited, the site you arrived from (host only), the site host you are on (our live or development site), your browser's user-agent string, whether the browser identifies itself as automated (used to exclude QA traffic from analysis), anonymous page-performance measurements (such as response, paint, layout-shift and interaction timings, with a general quality rating and navigation type), a bounded runtime-error category (never the error message or stack), and anonymous AI-mark quota-exhaustion events |
 | IP address | Used to enforce abuse and rate limits (for example, limiting sign-in-code requests and contact-form submissions from one source). It is stored only as part of short-lived counters in a rate-limit table with an expiry, not as part of your study record. |
 | Payment and subscription status | Plan, status, renewal date and a Stripe customer reference. Card data never reaches us. |
 
@@ -232,8 +232,9 @@ child profile so we can understand learning paths across visits. The journey rec
 the event, timestamps, normalized path, site host, per-tab session and event identifiers,
 optional attempt identifier, and bounded learning details such as topic, score and review
 action. It does not contain your email, IP address, referrer, full user-agent, search text,
-typed answers or AI responses. Page performance, sign-in-code requests and PWA diagnostics
-stay anonymous. We do not retroactively link your pre-login activity.
+typed answers or AI responses. Page performance, sign-in-code requests, PWA diagnostics,
+runtime-error categories and AI-mark quota-exhaustion events stay anonymous. We do not
+retroactively link your pre-login activity.
 
 Journey events expire after 90 days. Turning the setting off stops future linked collection
 and deletes saved journey events; anonymous aggregate analytics remain anonymous. Browser

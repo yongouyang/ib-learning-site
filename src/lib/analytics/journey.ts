@@ -9,11 +9,19 @@ const ANONYMOUS_ONLY_EVENTS = new Set<AnalyticsEventName>([
   'auth_otp_requested',
   'pwa_installed',
   'pwa_offline_banner_shown',
+  'ai_mark_quota_exceeded',
+  'error',
 ]);
 
 export type LearningJourneyEventName = Exclude<
   AnalyticsEventName,
-  'page_performance' | 'search_performed' | 'auth_otp_requested' | 'pwa_installed' | 'pwa_offline_banner_shown'
+  | 'page_performance'
+  | 'search_performed'
+  | 'auth_otp_requested'
+  | 'pwa_installed'
+  | 'pwa_offline_banner_shown'
+  | 'ai_mark_quota_exceeded'
+  | 'error'
 >;
 
 export function isLearningJourneyEvent(name: AnalyticsEventName): name is LearningJourneyEventName {

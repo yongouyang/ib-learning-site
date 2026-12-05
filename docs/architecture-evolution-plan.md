@@ -31,7 +31,7 @@
 ```
                          ┌──────────────────────────────────────────┐
                          │              CloudFront                  │
-                         │  (ap-east-1, PriceClass_100)             │
+                         │  (global, PriceClass_200)                │
                          │                                          │
                          │  /api/*  ──────────────────────┐        │
                          │  /*      ─── S3 origin ───┐    │        │
@@ -662,6 +662,13 @@ exam_completed:
 
 paper_marked_with_ai:
   courseId, paperId, questionCount, totalMarks
+
+# Anonymous-only operational events (no message, stack, account id or answer text).
+# Their raw events follow normal retention; only non-test production events enter
+# the aggregate streams used for support alerts, so DEV/QA cannot alert production.
+ai_mark_quota_exceeded: {}
+error:
+  kind: "runtime" | "unhandled_rejection"
 
 # Engagement events
 cta_clicked:

@@ -11,9 +11,9 @@ variable "name_prefix" {
 }
 
 variable "price_class" {
-  description = "CloudFront price class. 100 (US/EU edges) is enough at family-use scale."
+  description = "CloudFront price class. 200 includes Hong Kong and other Asian edges for the target learners without South America/Oceania edge costs."
   type        = string
-  default     = "PriceClass_100"
+  default     = "PriceClass_200"
 }
 
 variable "feedback_origin_domain" {

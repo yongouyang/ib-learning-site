@@ -15,16 +15,10 @@ import { analyticsDedupKey } from './types';
 // the complete days before it. Today's partial day is deliberately ignored
 // (a 00:05 UTC run would otherwise compare 5 minutes against full days).
 //
-// DORMANT SIGNALS (recorded): two of the four §3.2 signals have no data
-// source in the CURRENT analytics taxonomy (ANALYTICS_EVENT_NAMES):
-//   - error_spike: no error event is ingested (ERROR_EVENT_NAMES below is the
-//     seam — when the taxonomy gains one, detection lights up unchanged);
-//   - ai_quota_exhaustion: the feedback 429 is not an analytics event and the
-//     aimark rate-limit bucket does not record exhaustion. The detector keys
-//     off AI_QUOTA_EXCEEDED_EVENT_NAME and stays silent until that event
-//     exists (recommended v1.1 addition).
-// Both detectors are implemented and unit-tested against synthetic rows, so
-// adding the event name to the ingest taxonomy is the ONLY change needed.
+// ERROR AND QUOTA SOURCES (2026-12-05): the analytics taxonomy ingests
+// anonymous-only `error` and `ai_mark_quota_exceeded` events. Neither carries
+// error text, a stack, an account id or answer text; both stay out of the
+// separately opted-in learning journey stream.
 
 export const ANOMALY_DAY_MS = 86_400_000;
 /** Baseline window: the 7 complete UTC days before the subject day. */
@@ -34,7 +28,7 @@ export const ANOMALY_BASELINE_DAYS = 7;
 export const ERROR_SPIKE_MULTIPLIER = 3;
 /** Floor so a 3× jump from a near-zero baseline does not alert on noise. */
 export const ERROR_SPIKE_MIN_COUNT = 5;
-/** DORMANT: event names counted as errors (none exist in the taxonomy yet). */
+/** Event names counted as runtime errors. */
 export const ERROR_EVENT_NAMES: readonly string[] = ['error'];
 
 /** §3.2: traffic drop >50% vs the 7-day average. */
@@ -46,7 +40,7 @@ export const TRAFFIC_DROP_MIN_BASELINE = 20;
 export const AI_QUOTA_EXHAUSTION_RATIO = 0.2;
 /** Floor: ratio is only meaningful once the day has this many AI marks. */
 export const AI_QUOTA_MIN_MARKS = 5;
-/** DORMANT: the exhaustion event name (not in the ingest taxonomy yet). */
+/** Emitted when a student reaches the AI-mark monthly quota. */
 export const AI_QUOTA_EXCEEDED_EVENT_NAME = 'ai_mark_quota_exceeded';
 export const AI_MARK_EVENT_NAME = 'paper_marked_with_ai';
 
@@ -113,8 +107,7 @@ export function detectAnalyticsAnomalies(
 
   const signals: AnalyticsAnomalySignal[] = [];
 
-  // §3.2 error-rate spike (>3× baseline). DORMANT until the taxonomy ingests
-  // an error event (see the header note).
+  // §3.2 error-rate spike (>3× baseline).
   const errorCount = countFor(eventsByDate, subjectDate, ERROR_EVENT_NAMES);
   const errorBaseline = baselineAvg(baselineDates, (d) => countFor(eventsByDate, d, ERROR_EVENT_NAMES));
   if (errorCount >= ERROR_SPIKE_MIN_COUNT && errorCount > ERROR_SPIKE_MULTIPLIER * errorBaseline) {
@@ -136,8 +129,7 @@ export function detectAnalyticsAnomalies(
     signals.push(signal('zero_events', prodCount, prodBaseline));
   }
 
-  // §3.2 AI-mark quota exhaustion >20% of the day's AI-mark volume. DORMANT
-  // until the exhaustion event exists (see the header note).
+  // §3.2 AI-mark quota exhaustion >20% of the day's AI-mark volume.
   const markCount = countFor(eventsByDate, subjectDate, [AI_MARK_EVENT_NAME]);
   const exhaustedCount = countFor(eventsByDate, subjectDate, [AI_QUOTA_EXCEEDED_EVENT_NAME]);
   if (markCount >= AI_QUOTA_MIN_MARKS && exhaustedCount > AI_QUOTA_EXHAUSTION_RATIO * markCount) {

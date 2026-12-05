@@ -21,6 +21,7 @@ import {
   aggregateSortKey,
   analyticsDateOf,
   buildSummary,
+  shouldAggregateAnalyticsEvent,
   utcDate,
 } from './types';
 
@@ -111,6 +112,7 @@ export class DynamoAnalyticsStorage implements AnalyticsStorage {
     // One ADD-upsert per aggregate kind: an atomic counter keyed by
     // (date, kind, key). expiresAt slides to now+400d on every increment, so
     // an active aggregate keeps a rolling 12-month window of data.
+    if (!shouldAggregateAnalyticsEvent(event)) return;
     const aggExpiresAt = Math.floor(nowMs / 1000) + ANALYTICS_AGG_TTL_DAYS * 86_400;
     for (const kind of ['event', 'page', 'referrer', 'host'] as const) {
       const s = aggregateSortKey(date, kind, this.aggregateKeyFor(event, kind));

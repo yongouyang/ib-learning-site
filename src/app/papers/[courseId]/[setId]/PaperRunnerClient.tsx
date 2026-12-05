@@ -283,6 +283,7 @@ function PaperRunner({ paper, attribution, journey }: PaperRunnerClientProps) {
             setAiRemaining(0);
             setAiGate('quota');
             setAiState('idle');
+            trackEvent('ai_mark_quota_exceeded');
             return;
           }
         }

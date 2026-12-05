@@ -49,6 +49,8 @@ export const ANALYTICS_EVENT_NAMES = [
   'exam_started',
   'exam_completed',
   'paper_marked_with_ai',
+  'ai_mark_quota_exceeded',
+  'error',
   'ai_help_requested',
   'ai_help_succeeded',
   'ai_help_failed',
@@ -171,6 +173,8 @@ const perNameProps: Record<AnalyticsEventName, z.ZodTypeAny> = {
     questionCount: boundedCount(10_000),
     totalMarks: boundedCount(10_000),
   }),
+  ai_mark_quota_exceeded: z.object({}),
+  error: z.object({ kind: z.enum(['runtime', 'unhandled_rejection']) }),
   ai_help_requested: z.object({
     action: aiHelpContext.action,
     subjectId: idField().optional(),
@@ -236,7 +240,7 @@ export interface AnalyticsEvent {
 }
 
 // Envelope + per-name props validation (zod v4's discriminatedUnion typing
-// cannot express a programmatically-built 19-member tuple, so the props are
+// cannot express a programmatically-built tuple, so the props are
 // validated in a superRefine against the per-name schemas above — the same
 // outcome, one error message).
 export const analyticsEventSchema: z.ZodType<AnalyticsEvent> = z
@@ -294,6 +298,15 @@ export interface NormalizedAnalyticsEvent {
   ua: string;
   clientTs: string;
   test: boolean;
+}
+
+// Operational alerts read day-keyed aggregates, which otherwise mix hosts and
+// QA. Keep those two aggregate streams production-only; raw events are unaffected.
+export function shouldAggregateAnalyticsEvent(
+  event: Pick<NormalizedAnalyticsEvent, 'name' | 'host' | 'test'>
+): boolean {
+  if (event.name !== 'error' && event.name !== 'ai_mark_quota_exceeded') return true;
+  return event.host === ANALYTICS_PRODUCTION_HOST && !event.test;
 }
 
 // --- Summary shape (GET /api/analytics/summary) ----------------------------------

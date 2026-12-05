@@ -40,6 +40,8 @@ describe('learning journey event policy and storage', () => {
     expect(isLearningJourneyEvent('auth_otp_requested')).toBe(false);
     expect(isLearningJourneyEvent('pwa_installed')).toBe(false);
     expect(isLearningJourneyEvent('pwa_offline_banner_shown')).toBe(false);
+    expect(isLearningJourneyEvent('ai_mark_quota_exceeded')).toBe(false);
+    expect(isLearningJourneyEvent('error')).toBe(false);
   });
 
   it('builds a time-ordered key with server receipt and a 90-day TTL', () => {

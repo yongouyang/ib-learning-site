@@ -51,6 +51,20 @@ describe('InMemoryAnalyticsStorage.recordEvent', () => {
     expect(summary.hosts).toEqual({ 'octavlearning.com': 1 });
   });
 
+  it('retains operational raw events but aggregates only non-test production events', async () => {
+    const storage = makeStorage();
+    await storage.recordEvent(event({ name: 'error', test: true }));
+    await storage.recordEvent(event({ name: 'error', host: 'dev.octavlearning.com' }));
+    await storage.recordEvent(event({ name: 'error' }));
+
+    const raw = (storage as unknown as { rawEvents: RawAnalyticsEventItem[] }).rawEvents;
+    expect(raw).toHaveLength(3);
+    const aggregates = await storage.getAggregatesBetween('2026-08-15', '2026-08-15');
+    expect(aggregates.filter((row) => row.s.endsWith('#event#error'))).toEqual([
+      { s: '2026-08-15#event#error', count: 1 },
+    ]);
+  });
+
   it('buckets an empty referrer under "direct"', async () => {
     const storage = makeStorage();
     await storage.recordEvent(event({ referrer: '' }));

@@ -50,6 +50,32 @@ test.describe('analytics', () => {
     expect(performance?.props.navigationType).toBe('navigate');
   });
 
+  test('runtime listeners ingest bounded anonymous error events', async ({ page }) => {
+    const events: Array<{ name: string; props: Record<string, unknown>; status: number }> = [];
+    await page.route('**/api/analytics/event', async (route) => {
+      const payload = route.request().postDataJSON() as { name: string; props: Record<string, unknown> };
+      const response = await route.fetch();
+      events.push({ ...payload, status: response.status() });
+      await route.fulfill({ response });
+    });
+
+    await page.goto('/');
+    await expect.poll(() => events.some((event) => event.name === 'page_view')).toBe(true);
+    await page.evaluate(() => {
+      window.dispatchEvent(new ErrorEvent('error', { message: 'sensitive runtime text' }));
+      window.dispatchEvent(new Event('unhandledrejection'));
+    });
+
+    await expect.poll(() => events.filter((event) => event.name === 'error').length).toBe(2);
+    const errors = events.filter((event) => event.name === 'error');
+    expect(errors.map((event) => event.props)).toEqual([
+      { kind: 'runtime' },
+      { kind: 'unhandled_rejection' },
+    ]);
+    expect(errors.every((event) => event.status === 204)).toBe(true);
+    expect(JSON.stringify(errors)).not.toContain('sensitive runtime text');
+  });
+
   test('quiz flow fires quiz_started and quiz_completed', async ({ page }) => {
     const events: string[] = [];
     await page.route('**/api/analytics/event', async (route) => {

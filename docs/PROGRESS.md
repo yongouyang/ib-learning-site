@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-05 — CloudFront Asian edges and operational alerts
+Git HEAD: `8e66b1e` (develop, tree dirty: Round 3 + 4 changes and this entry)
+Done: proved Hong Kong requests hit CloudFront Phoenix because both distributions used PriceClass_100; changed the shared default to PriceClass_200 for Asian edges and pinned it with tests. Added anonymous-only runtime-error and AI-quota events, excluding message/stack/account data and opted-in journeys. Activated both support-bot detectors with production/non-test-only alert aggregates so DEV/QA cannot alert production. Updated architecture, support and privacy docs.
+Verified: content 0/0, 1870 unit (`--maxWorkers=2`), tsc, lint 0 errors (35 baseline), illustrations/layout, 11 Lambdas, Terraform fmt/validate and read-only in-place price-class plan, static 435 URLs + leak, Semgrep/OSV PASS. Legal pages and focused analytics/quota routes PASS.
+  Static Desktop 166/4 skipped, iPhone 153/17; iPad 152/16 with two load timeouts passed in a focused 8-test rerun; journeys 312 with two timeouts passed in isolation. Final full unit run had no competing browser work.
+Next: commit/push when requested, watch DEV CI, confirm Hong Kong edge selection and fresh TTFB/FCP, then promote and observe alert ingestion. Resume live AI quality and first-question funnel review.
+Notes: no local Terraform apply; live edge improvement awaits CI deployment. UX chrome review waived: no visible layout change. Repeated default-worker Vitest runs exhausted local resources; the final run used two workers, with failures recorded above rather than hidden.
+
+---
+
 ## 2026-12-04 — Year 7 coverage and dependency security release
 Git HEAD: `a9c44ce` (develop + main, tree dirty: this deployment entry)
 Done: overrode cross-spawn to ^7.1.0 and minimatch to ^11.0.8 (resolved 7.1.2/11.0.10), clearing five OSV findings. Deployed the completed 27-topic Year 7 mixed written coverage and security fix through DEV and PROD CI/CD.

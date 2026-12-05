@@ -87,7 +87,7 @@ export function buildOpenAlertsSummary(
   };
 }
 
-/** Human-readable event labels for the email (mirrors the dashboard's map). */
+/** Human-readable event labels for the email. */
 export const ANALYTICS_REPORT_EVENT_LABELS: Record<string, string> = {
   page_view: 'Page views',
   page_performance: 'Page performance metrics',
@@ -106,6 +106,8 @@ export const ANALYTICS_REPORT_EVENT_LABELS: Record<string, string> = {
   exam_started: 'Exams started',
   exam_completed: 'Exams completed',
   paper_marked_with_ai: 'Papers marked with AI',
+  ai_mark_quota_exceeded: 'AI-mark quota exhausted',
+  error: 'Runtime errors',
   ai_help_requested: 'AI help requests',
   ai_help_succeeded: 'AI help successes',
   ai_help_failed: 'AI help failures',

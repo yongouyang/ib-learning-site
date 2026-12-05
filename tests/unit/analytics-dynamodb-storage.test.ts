@@ -129,6 +129,24 @@ describe('DynamoAnalyticsStorage.recordEvent — command shapes', () => {
     expect(calls[5].input.Item).not.toHaveProperty('test');
   });
 
+  it('retains operational raw events but aggregates only non-test production events', async () => {
+    const calls: CommandLike[] = [];
+    const s = makeStorage((cmd) => {
+      calls.push(cmd);
+      return {};
+    });
+
+    await s.recordEvent(event({ name: 'error', test: true }));
+    await s.recordEvent(event({ name: 'error', host: 'dev.octavlearning.com' }));
+    await s.recordEvent(event({ name: 'error' }));
+
+    expect(calls).toHaveLength(7);
+    expect(calls.filter((cmd) => cmd.constructor.name === 'PutCommand')).toHaveLength(3);
+    const updates = calls.filter((cmd) => cmd.constructor.name === 'UpdateCommand');
+    expect(updates).toHaveLength(4);
+    expect(updates.map((cmd) => (cmd.input.Key as { s: string }).s)).toContain('2026-08-15#event#error');
+  });
+
   it('buckets an empty referrer under "direct" and truncates ua to 80 chars', async () => {
     const calls: CommandLike[] = [];
     const s = makeStorage((cmd) => {

@@ -85,6 +85,11 @@ test.describe('AI marking gate + quota (E2)', () => {
 
   test('quota exhausted: premium tease with pricing link, self-marking unaffected', async ({ page }) => {
     await signIn(page);
+    const analyticsEvents: Array<{ name: string; props: Record<string, unknown> }> = [];
+    await page.route('**/api/analytics/event', async (route) => {
+      analyticsEvents.push(route.request().postDataJSON());
+      await route.continue();
+    });
     // Force the account's monthly counter to the free limit (test-mode
     // injection — no 30 real marks needed).
     await page.route('**/api/feedback', async (route) => {
@@ -103,6 +108,9 @@ test.describe('AI marking gate + quota (E2)', () => {
     const upgrade = page.getByRole('link', { name: /See Premium plans/i });
     await expect(upgrade).toBeVisible();
     await expect(upgrade).toHaveAttribute('href', '/pricing');
+    await expect.poll(() => analyticsEvents.filter((event) => event.name === 'ai_mark_quota_exceeded').length).toBe(1);
+    const quotaEvent = analyticsEvents.find((event) => event.name === 'ai_mark_quota_exceeded');
+    expect(quotaEvent?.props).toEqual({});
 
     // Self-marking stays available in every state.
     await page.locator('button[aria-pressed="false"]').first().click();

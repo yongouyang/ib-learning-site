@@ -34,7 +34,7 @@ GitHub push to develop
 ```
 
 - **S3**: private bucket, CloudFront Origin Access Control; no public bucket policy.
-- **CloudFront**: two origins. Behaviors: `sw.js` and `manifest.webmanifest` → `Cache-Control: no-cache` (via response-headers policy or S3 metadata); `/_next/static/*` → long immutable cache (content-hashed); everything else → short default. Price class 100 (US/EU edge only) is enough at our scale.
+- **CloudFront**: two origins. Behaviors: `sw.js` and `manifest.webmanifest` → `Cache-Control: no-cache` (via response-headers policy or S3 metadata); `/_next/static/*` → long immutable cache (content-hashed); everything else → short default. Price class 200 serves Hong Kong and other Asian edges for the target learners without South America/Oceania edge costs (changed 2026-12-05 after PriceClass_100 routed Hong Kong requests to Phoenix).
 - **Lambda**: Node 22, arm64, 256 MB, Function URL (no API Gateway — one endpoint, no need). Reuses `src/lib/feedback` verbatim; the Next route handler stays for dev/e2e only.
 - **Cost estimate** at family-use scale: **~$1–3/month** (CloudFront requests + S3 storage + Lambda free tier). Domain adds ~$0.50/mo (Route 53 zone) later.
 

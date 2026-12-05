@@ -1,7 +1,7 @@
 # Agentic Support Bot — Architecture & Implementation Plan
 
-> **Status:** Draft — awaiting user decisions on open questions (§9) before implementation.
-> **Last updated:** 2026-08-27
+> **Status:** v1 implemented 2026-09-26. Error-spike and AI-quota-exhaustion signals activated 2026-12-05 through anonymous-only analytics events; CloudWatch log polling, LLM triage and webhook delivery remain deferred to v1.1.
+> **Last updated:** 2026-12-05
 
 An agentic support bot that monitors user questions (contact form + email), platform stats, and error logs, then raises alerts with proposed resolutions through configurable delivery channels (email, webhook). Built entirely within the existing AWS Lambda + DynamoDB + Resend infrastructure and conventions established by the analytics-report and contact features.
 

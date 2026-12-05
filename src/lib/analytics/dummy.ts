@@ -20,6 +20,7 @@ import {
   aggregateSortKey,
   analyticsDateOf,
   buildSummary,
+  shouldAggregateAnalyticsEvent,
 } from './types';
 
 // In-memory analytics dummy — the controllable-dummy directive (AGENTS.md):
@@ -64,6 +65,7 @@ export class InMemoryAnalyticsStorage extends InMemoryProgressStorage implements
     });
 
     // Mirrors the DynamoDB ADD upsert: one counter per (date, kind, key).
+    if (!shouldAggregateAnalyticsEvent(event)) return;
     for (const kind of ANALYTICS_AGGREGATE_KINDS) {
       const key = this.aggregateKeyFor(event, kind);
       const s = aggregateSortKey(date, kind, key);
