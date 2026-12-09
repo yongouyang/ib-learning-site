@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Connected woodland food web</title>
+  <desc id="desc">Grass is food for grasshoppers and rabbits. Grasshoppers are eaten by frogs and birds, while foxes eat rabbits, showing interdependence.</desc>
+  <rect width="800" height="500" fill="#f0fdf4"/>
+  <g stroke="#65a30d" stroke-width="4" fill="none">
+    <path d="M400 350 L230 220"/><path d="M400 350 L570 220"/><path d="M230 220 L230 95"/><path d="M230 220 L420 95"/><path d="M570 220 L570 95"/>
+  </g>
+  <g fill="#65a30d"><path d="M230 220 L240 205 L250 215 Z"/><path d="M570 220 L560 205 L550 215 Z"/><path d="M230 95 L221 109 L239 109 Z"/><path d="M420 95 L409 108 L427 110 Z"/><path d="M570 95 L561 109 L579 109 Z"/></g>
+  <g font-family="system-ui, sans-serif" font-size="17" text-anchor="middle" fill="#1f2937">
+    <g><rect x="320" y="330" width="160" height="65" rx="15" fill="#dcfce7" stroke="#4d7c0f" stroke-width="2"/><text x="400" y="370">Grass</text></g>
+    <g><rect x="145" y="195" width="170" height="65" rx="15" fill="#ffffff" stroke="#4d7c0f" stroke-width="2"/><text x="230" y="235">Grasshoppers</text></g>
+    <g><rect x="500" y="195" width="140" height="65" rx="15" fill="#ffffff" stroke="#4d7c0f" stroke-width="2"/><text x="570" y="235">Rabbits</text></g>
+    <g><rect x="160" y="45" width="140" height="65" rx="15" fill="#ffffff" stroke="#15803d" stroke-width="2"/><text x="230" y="85">Frogs</text></g>
+    <g><rect x="350" y="45" width="140" height="65" rx="15" fill="#ffffff" stroke="#15803d" stroke-width="2"/><text x="420" y="85">Birds</text></g>
+    <g><rect x="500" y="45" width="140" height="65" rx="15" fill="#ffffff" stroke="#15803d" stroke-width="2"/><text x="570" y="85">Foxes</text></g>
+    <text x="400" y="460" font-size="19">One change can affect several linked populations</text>
+  </g>
+</svg>

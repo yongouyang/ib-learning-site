@@ -150,6 +150,27 @@ describe('sync-manager flush', () => {
     Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
   });
 
+  it('runs a reconnect flush requested while another request is in flight', async () => {
+    const debug = vi.spyOn(console, 'debug').mockImplementation(() => {});
+    initSyncManager(() => ({ userId: 'u1', profileId: 'p1' }));
+    seedQueue([{ userId: 'u1', profileId: 'p1', event: flashcardEvent('c1', 'p1') }]);
+    let rejectFirst!: (error: Error) => void;
+    fetchMock
+      .mockImplementationOnce(() => new Promise((_, reject) => { rejectFirst = reject; }))
+      .mockResolvedValueOnce({ status: 200, json: async () => ({ synced: 1 }) });
+
+    const firstFlush = flushNow();
+    await flushNow();
+    rejectFirst(new Error('offline'));
+
+    await firstFlush;
+    await vi.waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(readQueue()).toEqual([]);
+    });
+    debug.mockRestore();
+  });
+
   it('purgeQueue clears the queue', () => {
     initSyncManager(() => ({ userId: 'u1', profileId: 'p1' }));
     seedQueue([{ userId: 'u1', profileId: 'p1', event: flashcardEvent('c1', 'p1') }]);

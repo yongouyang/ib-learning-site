@@ -32,6 +32,7 @@ let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 let retryTimer: ReturnType<typeof setTimeout> | null = null;
 let retryCount = 0;
 let inFlight = false;
+let flushRequested = false;
 let boundOnline: (() => void) | null = null;
 let boundVisibility: (() => void) | null = null;
 
@@ -86,6 +87,7 @@ export function enqueueEvent(event: ProgressEvent): void {
 export function initSyncManager(provider: IdentityProvider): void {
   getIdentity = provider;
   retryCount = 0;
+  flushRequested = false;
   if (debounceTimer) {
     clearTimeout(debounceTimer);
     debounceTimer = null;
@@ -150,7 +152,10 @@ export async function flush(): Promise<void> {
   if (!id) return;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
   if (typeof window === 'undefined') return;
-  if (inFlight) return;
+  if (inFlight) {
+    flushRequested = true;
+    return;
+  }
 
   const entries = readQueue();
   const matching = entries.filter((e) => e.userId === id.userId && e.profileId === id.profileId);
@@ -224,6 +229,14 @@ export async function flush(): Promise<void> {
     scheduleRetry();
   } finally {
     inFlight = false;
+    if (flushRequested) {
+      flushRequested = false;
+      if (retryTimer) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+      if (typeof navigator === 'undefined' || navigator.onLine !== false) void flushNow();
+    }
   }
 }
 

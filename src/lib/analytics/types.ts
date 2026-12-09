@@ -115,6 +115,17 @@ const perNameProps: Record<AnalyticsEventName, z.ZodTypeAny> = {
     value: z.number().finite().min(0).max(120_000),
     rating: z.enum(['good', 'needs-improvement', 'poor']),
     navigationType: z.enum(PAGE_PERFORMANCE_NAVIGATION_TYPES),
+    navigationTiming: z.object({
+      redirectCount: boundedCount(20),
+      workerStartMs: z.number().finite().min(0).max(120_000),
+      fetchStartMs: z.number().finite().min(0).max(120_000),
+      dnsMs: z.number().finite().min(0).max(120_000),
+      connectMs: z.number().finite().min(0).max(120_000),
+      tlsMs: z.number().finite().min(0).max(120_000),
+      requestMs: z.number().finite().min(0).max(120_000),
+      responseMs: z.number().finite().min(0).max(120_000),
+      transferSizeBytes: boundedCount(100_000_000),
+    }).optional(),
   }),
   quiz_started: z.object({ ...quizContext, kind: z.enum(['initial', 'mistakes', 'all']).optional() }),
   quiz_question_answered: z.object({

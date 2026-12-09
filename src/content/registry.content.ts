@@ -163,6 +163,7 @@ import eng_igcse_accuracy_style_json from './data/topics/english/eng-igcse-accur
 import bio_practical_1_json from './data/topics/biology/bio-practical-1.json';
 import bio_cell_1_json from './data/topics/biology/bio-cell-1.json';
 import bio_body_1_json from './data/topics/biology/bio-body-1.json';
+import bio_yr7_ecosystems_json from './data/topics/biology/bio-yr7-ecosystems.json';
 import bio_nutrition_1_json from './data/topics/biology/bio-nutrition-1.json';
 import bio_photosynthesis_1_json from './data/topics/biology/bio-photosynthesis-1.json';
 import bio_respiration_1_json from './data/topics/biology/bio-respiration-1.json';
@@ -474,6 +475,7 @@ const eng_igcse_accuracy_style: Topic = topicSchema.parse(eng_igcse_accuracy_sty
 const bio_practical_1: Topic = topicSchema.parse(bio_practical_1_json);
 const bio_cell_1: Topic = topicSchema.parse(bio_cell_1_json);
 const bio_body_1: Topic = topicSchema.parse(bio_body_1_json);
+const bio_yr7_ecosystems: Topic = topicSchema.parse(bio_yr7_ecosystems_json);
 const bio_nutrition_1: Topic = topicSchema.parse(bio_nutrition_1_json);
 const bio_photosynthesis_1: Topic = topicSchema.parse(bio_photosynthesis_1_json);
 const bio_respiration_1: Topic = topicSchema.parse(bio_respiration_1_json);
@@ -659,7 +661,7 @@ const biologySubject: Subject = {
   name: biologyMeta.name,
   icon: biologyMeta.icon,
   accentColor: biologyMeta.accentColor,
-  topics: [bio_practical_1, bio_cell_1, bio_body_1, bio_nutrition_1, bio_photosynthesis_1, bio_respiration_1, bio_plants_1, bio_health_1, bio_human_reproduction_1, bio_classification_1, bio_genetics_1, bio_ecology_1, bio_microorganisms_1, bio_reproduction_1, bio_igcse_classification, bio_igcse_cells, bio_igcse_diffusion_osmosis, bio_igcse_molecules_enzymes, bio_igcse_photosynthesis, bio_igcse_human_nutrition, bio_igcse_digestion_extended, bio_igcse_plant_transport, bio_igcse_plant_physiology, bio_igcse_heart_circulation, bio_igcse_coordination, bio_igcse_homeostasis_extended, bio_igcse_inheritance, bio_igcse_genetics_extended, bio_igcse_inheritance_extended, bio_igcse_circulation_extended],
+  topics: [bio_practical_1, bio_cell_1, bio_body_1, bio_yr7_ecosystems, bio_nutrition_1, bio_photosynthesis_1, bio_respiration_1, bio_plants_1, bio_health_1, bio_human_reproduction_1, bio_classification_1, bio_genetics_1, bio_ecology_1, bio_microorganisms_1, bio_reproduction_1, bio_igcse_classification, bio_igcse_cells, bio_igcse_diffusion_osmosis, bio_igcse_molecules_enzymes, bio_igcse_photosynthesis, bio_igcse_human_nutrition, bio_igcse_digestion_extended, bio_igcse_plant_transport, bio_igcse_plant_physiology, bio_igcse_heart_circulation, bio_igcse_coordination, bio_igcse_homeostasis_extended, bio_igcse_inheritance, bio_igcse_genetics_extended, bio_igcse_inheritance_extended, bio_igcse_circulation_extended],
 };
 const chemistrySubject: Subject = {
   id: chemistryMeta.id as SubjectId,

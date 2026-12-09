@@ -6,8 +6,11 @@ const SAMPLES: Array<{ subjectId: string; topicId: string; title: string }> = [
   { subjectId: 'math', topicId: 'math-yr8-probability-trees', title: 'Probability & Tree Diagrams' },
   { subjectId: 'math', topicId: 'math-yr8-straight-line-graphs', title: 'Straight-Line Graphs' },
   { subjectId: 'biology', topicId: 'bio-microorganisms-1', title: 'Microorganisms & Biotechnology' },
+  { subjectId: 'biology', topicId: 'bio-practical-1', title: 'Practical Skills & Investigation Design' },
+  { subjectId: 'biology', topicId: 'bio-body-1', title: 'Human Body Systems' },
   { subjectId: 'physics', topicId: 'phys-forces-action-1', title: 'Forces in Action' },
   { subjectId: 'biology', topicId: 'bio-cell-1', title: 'Cell Structure & Microscopy' },
+  { subjectId: 'biology', topicId: 'bio-yr7-ecosystems', title: 'Ecosystems & Interdependence' },
   { subjectId: 'chemistry', topicId: 'chem-atomic-1', title: 'Atomic Structure' },
   { subjectId: 'physics', topicId: 'phys-forces-1', title: 'Forces & Motion' },
 ];
@@ -83,7 +86,7 @@ for (const sample of SAMPLES) {
   });
 }
 
-for (const sample of SAMPLES.filter((item) => item.topicId === 'math-yr7-calculations' || item.topicId === 'bio-cell-1')) {
+for (const sample of SAMPLES.filter((item) => ['math-yr7-calculations', 'bio-cell-1', 'bio-yr7-ecosystems'].includes(item.topicId))) {
   test(`${sample.subjectId} › ${sample.title}: full clickable journey on mobile`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await completeTopicJourney(page, sample.subjectId, sample.topicId, sample.title);

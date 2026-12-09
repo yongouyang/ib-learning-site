@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Adaptations and competition</title>
+  <desc id="desc">A cactus stores water in its stem, a fish has a streamlined body, and two plants compete for light.</desc>
+  <rect width="800" height="500" fill="#f0fdf4"/>
+  <g fill="#ffffff" stroke="#86c99b" stroke-width="2"><rect x="35" y="35" width="350" height="300" rx="20"/><rect x="415" y="35" width="350" height="300" rx="20"/><rect x="35" y="360" width="730" height="105" rx="20"/></g>
+  <g fill="#65a30d" stroke="#3f6212" stroke-width="3"><path d="M175 275 L175 125 Q175 95 205 95 Q235 95 235 125 L235 275 Z"/><path d="M175 180 L130 180 Q110 180 110 155 L110 135 Q110 120 95 120 Q80 120 80 135 L80 170 Q80 210 120 210 L175 210 Z"/><path d="M235 165 L280 165 Q300 165 300 140 L300 125 Q300 110 315 110 Q330 110 330 125 L330 150 Q330 195 285 195 L235 195 Z"/></g>
+  <g fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"><path d="M500 190 Q585 110 670 190 Q585 270 500 190 L455 140 L455 240 Z"/><circle cx="640" cy="175" r="6" fill="#1f2937" stroke="none"/><path d="M565 145 L585 110 L605 145"/></g>
+  <g stroke="#4d7c0f" stroke-width="5" fill="none"><path d="M200 435 L200 390 M200 405 L175 385 M200 415 L230 390"/><path d="M600 435 L600 380 M600 402 L570 380 M600 410 L630 385"/></g>
+  <g font-family="system-ui, sans-serif" fill="#1f2937" text-anchor="middle">
+    <text x="210" y="70" font-size="21" font-weight="600">Cactus</text><text x="210" y="305" font-size="17">Water-storing stem</text>
+    <text x="590" y="70" font-size="21" font-weight="600">Fish</text><text x="590" y="305" font-size="17">Streamlined body</text>
+    <text x="400" y="395" font-size="18" font-weight="600">Competition for light</text><text x="400" y="450" font-size="16">Taller leaves may capture more light</text>
+  </g>
+</svg>

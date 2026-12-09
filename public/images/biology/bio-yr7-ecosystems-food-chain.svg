@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Simple grassland food chain</title>
+  <desc id="desc">Grass is eaten by a grasshopper, which is eaten by a frog, which is eaten by a heron. Arrows show energy passing to each consumer.</desc>
+  <rect width="800" height="500" fill="#f0fdf4"/>
+  <g font-family="system-ui, sans-serif" fill="#1f2937">
+    <text x="400" y="55" text-anchor="middle" font-size="25" font-weight="600">Energy passes from food to consumer</text>
+  </g>
+  <g stroke="#86c99b" stroke-width="2" fill="#ffffff">
+    <rect x="30" y="130" width="150" height="230" rx="16"/><rect x="225" y="130" width="150" height="230" rx="16"/><rect x="420" y="130" width="150" height="230" rx="16"/><rect x="615" y="130" width="150" height="230" rx="16"/>
+  </g>
+  <g stroke="#4d7c0f" stroke-width="5" stroke-linecap="round"><path d="M105 245 L75 175 M105 245 L100 160 M105 245 L125 170 M105 245 L140 195"/></g>
+  <g fill="#65a30d" stroke="#3f6212" stroke-width="2"><ellipse cx="300" cy="220" rx="35" ry="18"/><path d="M280 230 L260 260 M310 230 L330 260 M285 207 L270 185 M315 207 L330 185" fill="none"/><circle cx="327" cy="210" r="12"/></g>
+  <g fill="#22c55e" stroke="#166534" stroke-width="2"><ellipse cx="495" cy="230" rx="48" ry="35"/><circle cx="470" cy="195" r="19"/><circle cx="520" cy="195" r="19"/><path d="M465 250 L440 275 M525 250 L550 275" fill="none" stroke-width="6"/></g>
+  <g fill="#f8fafc" stroke="#475569" stroke-width="2"><ellipse cx="690" cy="220" rx="28" ry="48"/><circle cx="700" cy="165" r="20"/><path d="M718 165 L750 174 L718 180 Z" fill="#f59e0b" stroke="none"/><path d="M680 265 L675 290 M700 265 L705 290" fill="none"/></g>
+  <g stroke="#15803d" stroke-width="4" fill="none"><path d="M180 245 L215 245"/><path d="M375 245 L410 245"/><path d="M570 245 L605 245"/></g>
+  <g fill="#15803d"><path d="M215 245 L202 237 L202 253 Z"/><path d="M410 245 L397 237 L397 253 Z"/><path d="M605 245 L592 237 L592 253 Z"/></g>
+  <g font-family="system-ui, sans-serif" font-size="18" fill="#1f2937" text-anchor="middle">
+    <text x="105" y="320">Grass</text><text x="105" y="343" font-size="14">producer</text>
+    <text x="300" y="320">Grasshopper</text><text x="300" y="343" font-size="14">primary consumer</text>
+    <text x="495" y="320">Frog</text><text x="495" y="343" font-size="14">secondary consumer</text>
+    <text x="690" y="320">Heron</text><text x="690" y="343" font-size="14">higher consumer</text>
+    <text x="400" y="425" font-size="19">grass → grasshopper → frog → heron</text>
+  </g>
+</svg>

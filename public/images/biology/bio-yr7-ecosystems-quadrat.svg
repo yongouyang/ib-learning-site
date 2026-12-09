@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Random quadrat sampling</title>
+  <desc id="desc">A field grid contains five randomly positioned quadrat samples. Their daisy counts are two, four, three, three and three, giving a mean of three and an estimate of 150 daisies in 50 square metres.</desc>
+  <rect width="800" height="500" fill="#f0fdf4"/>
+  <rect x="35" y="55" width="450" height="360" rx="18" fill="#dcfce7" stroke="#4d7c0f" stroke-width="2"/>
+  <g stroke="#a7c9a2" stroke-width="1"><path d="M125 55 L125 415 M215 55 L215 415 M305 55 L305 415 M395 55 L395 415"/><path d="M35 145 L485 145 M35 235 L485 235 M35 325 L485 325"/></g>
+  <g fill="#ffffff" stroke="#15803d" stroke-width="3"><rect x="45" y="65" width="70" height="70"/><rect x="315" y="65" width="70" height="70"/><rect x="135" y="155" width="70" height="70"/><rect x="225" y="245" width="70" height="70"/><rect x="405" y="335" width="70" height="70"/></g>
+  <g font-family="system-ui, sans-serif" font-size="25" font-weight="600" fill="#15803d" text-anchor="middle"><text x="80" y="110">2</text><text x="350" y="110">4</text><text x="170" y="200">3</text><text x="260" y="290">3</text><text x="440" y="380">3</text></g>
+  <g font-family="system-ui, sans-serif" fill="#1f2937">
+    <text x="260" y="455" text-anchor="middle" font-size="18">Random quadrats across the habitat</text>
+    <rect x="525" y="75" width="240" height="290" rx="18" fill="#ffffff" stroke="#86c99b" stroke-width="2"/>
+    <text x="645" y="115" text-anchor="middle" font-size="20" font-weight="600">Daisy sample</text>
+    <text x="550" y="155" font-size="17">Counts</text><text x="735" y="155" text-anchor="end" font-size="17">2, 4, 3, 3, 3</text>
+    <text x="550" y="200" font-size="17">Mean</text><text x="735" y="200" text-anchor="end" font-size="17">3 per m²</text>
+    <text x="550" y="245" font-size="17">Field area</text><text x="735" y="245" text-anchor="end" font-size="17">50 m²</text>
+    <text x="550" y="305" font-size="18" font-weight="600">Estimate</text><text x="735" y="305" text-anchor="end" font-size="18" font-weight="600">150 daisies</text>
+    <text x="645" y="340" text-anchor="middle" font-size="14">3 × 50 = 150</text>
+  </g>
+</svg>

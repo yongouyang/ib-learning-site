@@ -19,7 +19,7 @@
     {
       "id": "bio-practical-1-n2",
       "heading": "Hypotheses and Predictions",
-      "body": "A hypothesis is a testable, scientific explanation for an observation. It is NOT a guess — it is based on prior knowledge and reasoning. A good hypothesis: (1) States the relationship between the IV and DV. (2) Is specific and measurable. (3) Can be tested and potentially falsified (proven wrong). Format: 'If [change in IV], then [change in DV], because [scientific reasoning].' Example: 'If light intensity increases, then the rate of photosynthesis will increase, because more light energy is available for the light-dependent reactions.' A prediction is the specific outcome you expect if the hypothesis is correct. It should include numbers or a trend direction. A null hypothesis states there will be NO relationship between the variables — this is what statistical tests attempt to disprove. In MYP, you are expected to: state a clear hypothesis with reasoning, design an experiment to test it, and evaluate whether your results support or refute the hypothesis. Remember: data can SUPPORT a hypothesis but never 'prove' it absolutely — future experiments could produce different results.",
+      "body": "A hypothesis is a testable explanation for an observation, not just a guess. It links the independent variable to the dependent variable and gives a scientific reason. A useful pattern is: 'If I change [independent variable], then [dependent variable] will change, because [reason].' For example: 'If light intensity increases, then pondweed will produce more bubbles per minute, because photosynthesis can happen faster when more light is available.' A prediction says what you expect to observe, ideally with a measurable trend such as 'more bubbles per minute'. The investigation should then test the idea fairly. Results can support or contradict a hypothesis, but one experiment does not prove it for every situation.",
       "illustration": {
         "src": "/images/biology/bio-practical-1-hypothesis.svg",
         "alt": "Flow diagram of the if-then-because hypothesis format with an example about light intensity and photosynthesis.",
@@ -39,7 +39,7 @@
     {
       "id": "bio-practical-1-n4",
       "heading": "Biological Drawing Rules",
-      "body": "Biological drawings are scientific records, not artwork. Key rules: (1) Use a sharp pencil — never a pen. (2) Draw clean, continuous lines — no sketching, no shading, no colouring. (3) Draw only what you SEE — do not copy textbook diagrams; do not include structures you cannot actually observe. (4) Include a title (underlined) stating what the specimen is, the view (e.g., transverse section, T.S.), and the magnification. (5) Label all visible structures using straight, horizontal ruled lines (use a ruler!). Labels should be to the right of the drawing. (6) No arrows at the ends of label lines. (7) Include a scale bar, not just a magnification number — a scale bar remains accurate if the drawing is resized. (8) Draw the specimen large — it should fill at least half the available space. (9) Indicate the magnification: Mag = size of drawing ÷ size of specimen. (10) Annotate if necessary — brief notes explaining the function of labelled structures can be added. Marks in MYP and DP are awarded for: accuracy, proportion, clear labels, scale, and appropriate detail — not for artistic merit.",
+      "body": "A biological drawing is a clear scientific record, not a piece of artwork. Use a sharp pencil and draw large, smooth, continuous lines without shading or colouring. Draw only the structures you can actually observe, and keep their sizes and positions as accurate as possible. Give the drawing a title and label the important visible structures with straight ruled lines that do not cross. Label lines should touch the structure clearly and should not end in arrows. Add the magnification or a scale bar when the size matters. A scale bar is especially useful because it still shows the correct size if the image is enlarged or reduced. The goal is accuracy, clear labels and useful detail, not decoration.",
       "illustration": {
         "src": "/images/biology/bio-practical-1-biological-drawing.svg",
         "alt": "Example of a correct biological drawing of onion epidermis cells with a title, ruled labels, and a scale bar.",
@@ -49,7 +49,7 @@
     {
       "id": "bio-practical-1-n5",
       "heading": "Collecting and Recording Data",
-      "body": "Good data collection is the foundation of reliable science. Guidelines: (1) Use a results table with clear headings including units (e.g., 'Temperature (°C)' not just 'Temperature'). (2) Record data to an appropriate number of decimal places/significant figures — be consistent. (3) Repeat measurements — at least 3 replicates for each condition. (4) Calculate a mean (average) for repeat measurements, excluding anomalous results (outliers). An outlier is a result that does not fit the pattern — it should be identified, excluded from the mean calculation, and its exclusion noted. (5) Qualitative observations (colour changes, appearance) are also data — record them systematically. (6) Identify anomalies and suggest reasons (e.g., measurement error, apparatus malfunction, uncontrolled variable). (7) Calculate the range of repeat measurements (max − min) to assess precision. A small range indicates high precision (repeat measurements are close together). (8) Distinguish between accuracy (how close a measurement is to the true value) and precision (how close repeat measurements are to each other). You can be precise without being accurate (e.g., a poorly calibrated thermometer giving consistently wrong readings).",
+      "body": "Good data collection makes an investigation more reliable. Record results in a table with clear headings and units, and use a consistent level of precision. Repeat each measurement at least three times when practical, then calculate a mean so one unusual reading does not dominate the result. Look for anomalies: values that do not fit the pattern of the other readings. Check a possible cause, record the anomaly, and leave it out of the mean only when there is a good reason to do so. Qualitative observations, such as colour or appearance, are also useful data and should be recorded carefully. Accuracy describes how close a result is to the true value. Precision describes how close repeated measurements are to one another. A badly adjusted balance might give results that are close together but consistently wrong.",
       "illustration": {
         "src": "/images/biology/bio-practical-1-data-table.svg",
         "alt": "A results table with repeat measurements, a highlighted anomalous result, and mean and range calculations.",
@@ -59,7 +59,7 @@
     {
       "id": "bio-practical-1-n6",
       "heading": "Graphing and Data Presentation",
-      "body": "Graphs visualise relationships between variables. Choosing the right graph: Line graph — when both IV and DV are continuous numerical data (e.g., temperature vs. photosynthesis rate). Plot points precisely with small '×' marks, then draw a line or curve of best fit (not dot-to-dot). Bar chart — when the IV is categorical (e.g., comparing different antimicrobials, different mineral deficiencies). Leave gaps between bars. Histogram — when the IV is continuous but grouped into intervals/bins (e.g., frequency of plant heights in ranges: 0-10 cm, 11-20 cm). Bars touch — no gaps. Scatter graph — when investigating correlation between two continuous variables (e.g., height vs. hand span). Plot points; do NOT join them. Add a line of best fit if trend is present. Key rules for ALL graphs: (1) Title describing what the graph shows. (2) Axes labelled with quantity AND units. (3) Sensible scales — use most of the graph paper; do NOT start all axes at zero if it wastes space (but clearly indicate if axes don't start at zero). (4) Independent variable on x-axis; dependent variable on y-axis. (5) Points plotted accurately. (6) Line/curve of best fit — smooth, ignoring anomalous points. It does NOT need to pass through every point, nor through the origin (unless the relationship dictates it should).",
+      "body": "Graphs help us see patterns in results. Use a bar chart when the independent variable is in separate categories, such as different types of seed. Leave gaps between the bars. Use a line graph when both variables are continuous numerical measurements, such as temperature and rate of reaction. Plot the independent variable on the x-axis and the dependent variable on the y-axis. Give every graph a clear title, label both axes with quantities and units, and choose a scale that uses the available space. For a line graph, a line or curve of best fit shows the overall trend rather than joining every point exactly. It does not have to pass through every point or through the origin. Extension: scatter graphs can reveal a relationship between two measured variables, while histograms display continuous data grouped into ranges.",
       "illustration": {
         "src": "/images/biology/bio-practical-1-graph-types.svg",
         "alt": "Four example graphs: line graph, bar chart, histogram, and scatter graph with best-fit lines.",
@@ -69,7 +69,7 @@
     {
       "id": "bio-practical-1-n7",
       "heading": "Evaluation and Conclusion Writing",
-      "body": "A strong conclusion in MYP biology: (1) State clearly what your data shows — refer to specific data points or trends from your graph. (2) State whether the results support or refute your hypothesis. Use 'support' not 'prove' — science never absolutely proves anything. (3) Explain the results using scientific knowledge — link back to the biology (e.g., 'Photosynthesis rate increased because light provides energy for the light-dependent reactions'). (4) If results are unexpected, suggest biological reasons — do not just say 'human error'. Evaluation (reflection): (1) Identify sources of error — systematic errors (same error every time, e.g., poorly calibrated equipment — affects accuracy) and random errors (unpredictable variations, e.g., slight timing differences — affects precision). (2) Identify limitations of the method (e.g., 'Counting bubbles is subjective — some were very small'). (3) Suggest realistic, specific improvements (not just 'be more careful' but 'Use a gas syringe to measure oxygen volume precisely instead of counting bubbles'). (4) Suggest extensions — related experiments that would provide further evidence (e.g., 'Investigate the effect of different wavelengths (colours) of light on photosynthesis rate'). (5) Discuss reliability — do your repeats agree? How many replicates did you have? (6) Discuss validity — did you actually measure what you intended to measure? Was it a fair test? Were all controls properly managed?",
+      "body": "A conclusion should begin with the pattern shown by the results, using specific values or trends as evidence. Say whether those results support or contradict the hypothesis, and explain the pattern using relevant biology. Avoid saying that one experiment 'proves' an idea. Evaluation then considers how trustworthy the method and results are. Identify a specific limitation, such as difficulty counting very small bubbles, rather than writing only 'human error'. Suggest a matching improvement, such as collecting gas in a measuring cylinder instead of counting bubbles. Check whether repeated results are similar and whether important variables were controlled. Finally, propose a useful extension, such as testing another light intensity or repeating the investigation with a different plant.",
       "illustration": {
         "src": "/images/biology/bio-practical-1-evaluation.svg",
         "alt": "Flow diagram showing the stages of writing a conclusion and an evaluation for an investigation.",
@@ -163,7 +163,8 @@
       ],
       "correctIndex": 2,
       "explanation": "The independent variable is what the student deliberately changes — in this case, the temperature. The rate of enzyme activity is the dependent variable (what is being measured).",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-independent-variable"
     },
     {
       "id": "bio-practical-1-q2",
@@ -176,7 +177,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Total magnification = eyepiece × objective = 10 × 40 = ×400.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-total-magnification"
     },
     {
       "id": "bio-practical-1-q3",
@@ -189,7 +191,8 @@
       ],
       "correctIndex": 0,
       "explanation": "At high power, the objective lens is very close to the slide (working distance of ~0.5 mm). The coarse focus knob moves the stage large distances — it is easy to crash the lens into the slide, breaking both.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-high-power-safety"
     },
     {
       "id": "bio-practical-1-q4",
@@ -202,7 +205,8 @@
       ],
       "correctIndex": 1,
       "explanation": "A good hypothesis includes the relationship between IV and DV, AND a scientific explanation (reasoning). The first and third options are too vague. Textbooks provide evidence, not hypotheses.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-testable-hypothesis"
     },
     {
       "id": "bio-practical-1-q5",
@@ -215,7 +219,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Magnification = image size ÷ actual size = 50 ÷ 0.05 = ×1000. Both measurements must be in the same units.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-drawing-magnification"
     },
     {
       "id": "bio-practical-1-q6",
@@ -228,7 +233,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Biological drawing conventions require: pencil only, clear continuous lines, no shading/colouring/sketching, and horizontal ruled label lines (no arrows). These rules ensure drawings are clear, reproducible scientific records.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-drawing-conventions"
     },
     {
       "id": "bio-practical-1-q7",
@@ -241,7 +247,8 @@
       ],
       "correctIndex": 0,
       "explanation": "An anomalous result should be transparently identified, excluded from the mean, and the exclusion should be explained with a plausible reason. Never alter data to fit expectations — this is scientific fraud.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-anomalous-results"
     },
     {
       "id": "bio-practical-1-q8",
@@ -254,7 +261,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Blood type is categorical data. Bar charts (with gaps between bars) display categorical independent variables. Line graphs are for continuous data; histograms are for grouped continuous data.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-graph-selection"
     },
     {
       "id": "bio-practical-1-q9",
@@ -267,7 +275,8 @@
       ],
       "correctIndex": 2,
       "explanation": "If a drawing labelled '×400' is photocopied at 200%, the actual magnification is now ×800 — the label is wrong. A scale bar represents an actual length and scales proportionally with the image, remaining accurate.",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "variantOf": "bio-practical-1-scale-bar"
     },
     {
       "id": "bio-practical-1-q10",
@@ -280,7 +289,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Science is provisional — conclusions are always open to revision with new evidence. Use 'support' not 'prove'. One experiment provides evidence, not absolute proof.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-supported-conclusion"
     },
     {
       "id": "bio-practical-1-q11",
@@ -293,7 +303,8 @@
       ],
       "correctIndex": 0,
       "explanation": "A systematic error affects all measurements equally in one direction. The measurements may be precise (consistent) but they are inaccurate (offset from the true value). Recalibrating the balance would fix this.",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "variantOf": "bio-practical-1-systematic-error"
     },
     {
       "id": "bio-practical-1-q12",
@@ -306,7 +317,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Line graphs show trends and relationships between two continuous numerical variables. Bar charts are for categorical or discrete independent variables with no intermediate values between categories.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-line-versus-bar"
     },
     {
       "id": "bio-practical-1-q13",
@@ -319,7 +331,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Temperature affects the rate of photosynthesis independently of light. If temperature fluctuates, you cannot attribute changes in the DV solely to your IV. All other factors that could affect the DV must be controlled.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-controlled-variable"
     },
     {
       "id": "bio-practical-1-q14",
@@ -332,7 +345,8 @@
       ],
       "correctIndex": 3,
       "explanation": "A line of best fit should follow the actual data, not preconceived expectations. If it does not pass through the origin where theory predicts it should, this is a finding to discuss in the evaluation — not something to hide or force.",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "variantOf": "bio-practical-1-best-fit-line"
     },
     {
       "id": "bio-practical-1-q15",
@@ -345,7 +359,218 @@
       ],
       "correctIndex": 0,
       "explanation": "Repeats enable you to (1) calculate a more representative mean, (2) spot outliers, and (3) assess how consistent your measurements are (small range = high precision). They increase the reliability of your findings.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-repeat-measurements"
+    },
+    {
+      "id": "bio-practical-1-q16",
+      "stem": "A student investigates how the amount of fertiliser affects plant growth. What is the independent variable?",
+      "choices": [
+        "The amount of fertiliser applied",
+        "The mean height of the plants",
+        "The type of plant used",
+        "The light intensity"
+      ],
+      "correctIndex": 0,
+      "explanation": "The independent variable is the factor deliberately changed. Here, the student changes the amount of fertiliser and measures plant growth.",
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-independent-variable"
+    },
+    {
+      "id": "bio-practical-1-q17",
+      "stem": "A microscope has a ×10 eyepiece and a ×20 objective lens. What is the total magnification?",
+      "choices": [
+        "×30",
+        "×200",
+        "×2000",
+        "×20"
+      ],
+      "correctIndex": 1,
+      "explanation": "Total magnification is eyepiece magnification multiplied by objective magnification: 10 × 20 = ×200.",
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-total-magnification"
+    },
+    {
+      "id": "bio-practical-1-q18",
+      "stem": "Why should a student switch from coarse focus to fine focus when using a high-power objective?",
+      "choices": [
+        "To make the specimen produce more light",
+        "To increase the total magnification",
+        "To avoid driving the objective lens into the slide",
+        "To change the independent variable"
+      ],
+      "correctIndex": 2,
+      "explanation": "At high power, the objective is close to the slide. A large coarse-focus movement could push the lens into the slide and damage it.",
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-high-power-safety"
+    },
+    {
+      "id": "bio-practical-1-q19",
+      "stem": "Which hypothesis is both testable and scientifically reasoned?",
+      "choices": [
+        "Plants are interesting organisms",
+        "Warm rooms are always best",
+        "All seeds will grow quickly",
+        "If temperature rises from 10°C to 20°C, seed germination will be faster because enzyme-controlled reactions occur more quickly"
+      ],
+      "correctIndex": 3,
+      "explanation": "This hypothesis identifies a measurable change, predicts its effect and gives a biological reason. The other statements are vague or are not testable predictions.",
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-testable-hypothesis"
+    },
+    {
+      "id": "bio-practical-1-q20",
+      "stem": "A biological drawing is 45 mm wide. The specimen is 0.05 mm wide. What is the magnification?",
+      "choices": [
+        "×900",
+        "×0.0011",
+        "×45.05",
+        "×225"
+      ],
+      "correctIndex": 0,
+      "explanation": "Both sizes are already in millimetres. Magnification = image size ÷ actual size = 45 ÷ 0.05 = ×900.",
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-drawing-magnification"
+    },
+    {
+      "id": "bio-practical-1-q21",
+      "stem": "Which method follows the rules for a biological drawing?",
+      "choices": [
+        "Use shading and coloured pencils to show depth",
+        "Use a sharp pencil, clear outlines and straight ruled label lines",
+        "Copy an ideal textbook cell instead of the observed specimen",
+        "Add arrowheads to every label line"
+      ],
+      "correctIndex": 1,
+      "explanation": "Biological drawings should record the observed specimen using clear pencil outlines and ruled labels, without artistic shading or invented structures.",
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-drawing-conventions"
+    },
+    {
+      "id": "bio-practical-1-q22",
+      "stem": "Repeated measurements of a seedling's height are 8, 9, 41, 8 and 10 cm. How should the student treat the 41 cm value?",
+      "choices": [
+        "Include it without comment because every value must be used",
+        "Change it to 14 cm so it fits the pattern",
+        "Record it as anomalous, investigate a cause and justify excluding it from the mean",
+        "Delete the entire investigation"
+      ],
+      "correctIndex": 2,
+      "explanation": "The 41 cm value is far from the other readings. It should be recorded and checked, and it may be excluded from the mean when an anomaly is justified.",
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-anomalous-results"
+    },
+    {
+      "id": "bio-practical-1-q23",
+      "stem": "A student compares the numbers of daisies growing in three named fields. Which graph is most appropriate?",
+      "choices": [
+        "Line graph",
+        "Scatter graph",
+        "Histogram",
+        "Bar chart"
+      ],
+      "correctIndex": 3,
+      "explanation": "The fields are separate categories, so a bar chart is appropriate. A line graph is used for continuous numerical changes.",
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-graph-selection"
+    },
+    {
+      "id": "bio-practical-1-q24",
+      "stem": "A photograph of a cell is enlarged for a poster. Why does its scale bar remain useful?",
+      "choices": [
+        "The scale bar enlarges with the image, so it still represents the same actual size",
+        "The scale bar prevents the image from changing size",
+        "The scale bar measures the number of cells",
+        "The scale bar increases the microscope's magnification"
+      ],
+      "correctIndex": 0,
+      "explanation": "The scale bar and image are enlarged together, preserving their relationship. A written magnification calculated for the original image would no longer apply.",
+      "difficulty": "hard",
+      "variantOf": "bio-practical-1-scale-bar"
+    },
+    {
+      "id": "bio-practical-1-q25",
+      "stem": "Results match a student's prediction. Which conclusion is most scientifically accurate?",
+      "choices": [
+        "The results prove the hypothesis for every organism",
+        "The results support the hypothesis under the conditions tested",
+        "The hypothesis has become a law",
+        "No further investigations are needed"
+      ],
+      "correctIndex": 1,
+      "explanation": "Evidence supports a hypothesis under the tested conditions. Further investigations could test different conditions or reveal other explanations.",
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-supported-conclusion"
+    },
+    {
+      "id": "bio-practical-1-q26",
+      "stem": "A thermometer gives readings exactly 1.5°C too high at every temperature. What kind of error is this?",
+      "choices": [
+        "Random error, because temperature always changes",
+        "No error, because the readings are consistent",
+        "Systematic error, because every reading has the same bias",
+        "An anomalous result, because only one reading is affected"
+      ],
+      "correctIndex": 2,
+      "explanation": "A consistent bias in every measurement is a systematic error. It affects accuracy even when repeated readings agree closely.",
+      "difficulty": "hard",
+      "variantOf": "bio-practical-1-systematic-error"
+    },
+    {
+      "id": "bio-practical-1-q27",
+      "stem": "Which pair of variables is best shown on a line graph?",
+      "choices": [
+        "Blood type and number of students",
+        "Eye colour and number of students",
+        "Plant species and number of flowers",
+        "Time and the temperature of cooling water"
+      ],
+      "correctIndex": 3,
+      "explanation": "Time and temperature are continuous numerical variables, so a line graph can show how temperature changes over time.",
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-line-versus-bar"
+    },
+    {
+      "id": "bio-practical-1-q28",
+      "stem": "A student changes light intensity and measures plant growth. Which variable should be controlled?",
+      "choices": [
+        "The plant species",
+        "The light intensity",
+        "The amount of growth",
+        "The dependent variable"
+      ],
+      "correctIndex": 0,
+      "explanation": "Using the same plant species removes another factor that could affect growth. Light intensity is deliberately changed and growth is measured.",
+      "difficulty": "medium",
+      "variantOf": "bio-practical-1-controlled-variable"
+    },
+    {
+      "id": "bio-practical-1-q29",
+      "stem": "Theory suggests a line should pass through the origin, but a student's data indicate a different intercept. What is the best response?",
+      "choices": [
+        "Move the data points so they fit the theory",
+        "Draw the trend shown by the data and discuss possible reasons for the intercept",
+        "Delete the lowest reading",
+        "Always connect the first and last points"
+      ],
+      "correctIndex": 1,
+      "explanation": "A best-fit line should represent the evidence rather than force an expected result. The unexpected intercept can be examined in the evaluation.",
+      "difficulty": "hard",
+      "variantOf": "bio-practical-1-best-fit-line"
+    },
+    {
+      "id": "bio-practical-1-q30",
+      "stem": "What is the main benefit of repeating measurements in an investigation?",
+      "choices": [
+        "It guarantees that the hypothesis is correct",
+        "It removes every possible experimental error",
+        "It helps identify anomalies and calculate a more reliable mean",
+        "It makes the independent variable stay constant"
+      ],
+      "correctIndex": 2,
+      "explanation": "Repeats reveal how consistent results are, help identify anomalous readings and allow a mean to be calculated. They do not remove every error.",
+      "difficulty": "easy",
+      "variantOf": "bio-practical-1-repeat-measurements"
     }
   ],
   "templates": [

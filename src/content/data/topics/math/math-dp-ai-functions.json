@@ -382,7 +382,7 @@
     },
     {
       "id": "math-dp-functions-fun-q19",
-      "stem": "A function is defined by $f(x) = \\begin{cases} 3 & \\text{for } 0 < d \\leq 2 \\\\ 3 + 2(d - 2) & \\text{for } d > 2 \\end{cases}$. What is the cost $C(4)$ in dollars?",
+      "stem": "A delivery's cost in dollars is $C(d) = 3$ for $0 < d \\leq 2$ and $C(d) = 3 + 2(d - 2)$ for $d > 2$, where $d$ is distance in km. Find $C(4)$.",
       "choices": [
         "$3$",
         "$5$",

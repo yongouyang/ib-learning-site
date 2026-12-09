@@ -50,6 +50,46 @@ describe('WebVitals', () => {
     }, { url: 'https://octavlearning.com/subjects/math?x=1' });
   });
 
+  it('adds bounded navigation phases to TTFB events only', () => {
+    const navigation = {
+      redirectCount: 1,
+      workerStart: 12,
+      fetchStart: 20,
+      domainLookupStart: 20,
+      domainLookupEnd: 35,
+      connectStart: 35,
+      secureConnectionStart: 45,
+      connectEnd: 90,
+      requestStart: 100,
+      responseStart: 450,
+      responseEnd: 475,
+      transferSize: 0,
+    } as PerformanceNavigationTiming;
+    const entries = vi.spyOn(performance, 'getEntriesByType').mockReturnValue([navigation]);
+    render(<WebVitals />);
+    const callback = useReportWebVitals.mock.calls[0][0];
+    callback(metric({ name: 'TTFB', value: 450 }));
+
+    expect(trackEvent).toHaveBeenCalledWith('page_performance', {
+      metric: 'TTFB',
+      value: 450,
+      rating: 'good',
+      navigationType: 'navigate',
+      navigationTiming: {
+        redirectCount: 1,
+        workerStartMs: 12,
+        fetchStartMs: 20,
+        dnsMs: 15,
+        connectMs: 55,
+        tlsMs: 45,
+        requestMs: 350,
+        responseMs: 25,
+        transferSizeBytes: 0,
+      },
+    }, { url: 'https://octavlearning.com/subjects/math?x=1' });
+    entries.mockRestore();
+  });
+
   it('skips admin paths, custom metrics and malformed navigation URLs', () => {
     render(<WebVitals />);
     const callback = useReportWebVitals.mock.calls[0][0];

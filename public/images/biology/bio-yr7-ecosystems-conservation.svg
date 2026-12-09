@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Wildlife corridor connecting habitats</title>
+  <desc id="desc">Two separated woodland habitats are connected by a planted corridor that provides food, shelter and a route for animals.</desc>
+  <rect width="800" height="500" fill="#f0fdf4"/>
+  <rect x="35" y="65" width="245" height="330" rx="22" fill="#dcfce7" stroke="#4d7c0f" stroke-width="2"/>
+  <rect x="520" y="65" width="245" height="330" rx="22" fill="#dcfce7" stroke="#4d7c0f" stroke-width="2"/>
+  <path d="M275 260 Q400 175 525 260 L525 330 Q400 250 275 330 Z" fill="#bbf7d0" stroke="#22c55e" stroke-width="3"/>
+  <g fill="#65a30d" stroke="#3f6212" stroke-width="2"><rect x="90" y="230" width="18" height="95" fill="#8b5a2b"/><circle cx="99" cy="185" r="65"/><rect x="195" y="245" width="16" height="85" fill="#8b5a2b"/><circle cx="203" cy="205" r="55"/><rect x="575" y="235" width="18" height="95" fill="#8b5a2b"/><circle cx="584" cy="185" r="65"/><rect x="675" y="245" width="16" height="85" fill="#8b5a2b"/><circle cx="683" cy="205" r="55"/></g>
+  <g fill="#22c55e"><circle cx="330" cy="270" r="22"/><circle cx="380" cy="250" r="25"/><circle cx="430" cy="250" r="25"/><circle cx="480" cy="275" r="22"/></g>
+  <g stroke="#15803d" stroke-width="4" fill="none"><path d="M280 150 Q400 105 520 150"/></g><path d="M520 150 L500 132 L497 154 Z" fill="#15803d"/>
+  <g font-family="system-ui, sans-serif" fill="#1f2937" text-anchor="middle">
+    <text x="157" y="105" font-size="21" font-weight="600">Woodland A</text><text x="642" y="105" font-size="21" font-weight="600">Woodland B</text>
+    <rect x="300" y="330" width="200" height="45" rx="9" fill="#ffffff"/><text x="400" y="359" font-size="18">Wildlife corridor</text>
+    <text x="400" y="450" font-size="19">Connected habitats support movement and survival</text>
+  </g>
+</svg>

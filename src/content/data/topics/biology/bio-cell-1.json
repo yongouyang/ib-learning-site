@@ -9,7 +9,7 @@
     {
       "id": "bio-cell-1-n1",
       "heading": "The Cell Theory",
-      "body": "Three principles form the foundation of biology: (1) All living things are made of one or more cells. (2) The cell is the basic structural and functional unit of life — all life processes happen inside cells. (3) All cells arise from pre-existing cells through cell division. There are two main types of cells: eukaryotic cells have a membrane-bound nucleus (animals, plants, fungi, protists); prokaryotic cells (bacteria) have no nucleus — their DNA floats freely in the cytoplasm. Common misconception: viruses are NOT cells and do not fit the cell theory, as they cannot reproduce on their own.",
+      "body": "Cell theory gives three central ideas: (1) Living things are made of one or more cells. (2) The cell is the basic unit of structure and function in living things. (3) New cells are produced when existing cells divide. Some organisms, such as bacteria, are unicellular, meaning that one cell carries out all their life processes. Plants and animals are multicellular and contain many cells that can specialise for different jobs. Most plant, animal and fungal cells have a nucleus containing genetic material. Bacterial cells do not have a nucleus; their genetic material is loose in the cytoplasm. Viruses are not cells and cannot reproduce without using a living cell.",
       "illustration": {
         "src": "/images/biology/bio-cell-1-cell-theory.svg",
         "alt": "Diagram comparing a prokaryotic cell and a eukaryotic cell, with the three principles of cell theory summarised below.",
@@ -39,7 +39,7 @@
     {
       "id": "bio-cell-1-n4",
       "heading": "Microscopy: Light vs Electron Microscopes",
-      "body": "Light microscopes use visible light and glass lenses to magnify specimens up to about ×1500. They can view living cells and are what you use in a school lab. Stain (like iodine or methylene blue) is often used to make structures visible. Electron microscopes use beams of electrons and can magnify up to ×2,000,000. They reveal ultrastructure — organelles like ribosomes and internal membranes. However, specimens must be dead and in a vacuum. The formula for magnification is: magnification = size of image ÷ size of real object. Always use the same units! Example: an image of a cell measures 50 mm and the real cell is 0.05 mm. Magnification = 50 ÷ 0.05 = ×1000.",
+      "body": "A school light microscope shines visible light through a thin specimen and uses lenses to magnify it. A stain such as iodine can make some cell structures easier to see. Begin with the lowest-power objective lens, focus the image, and only then move to a higher power. Total magnification is found by multiplying the eyepiece and objective magnifications. You can also calculate magnification from an image: magnification = image size ÷ actual size, with both sizes in the same units. For example, a 50 mm image of a 0.05 mm cell represents 50 ÷ 0.05 = ×1000 magnification. Extension: electron microscopes use electrons rather than light and reveal much smaller cell details, but they cannot be used to view living specimens in the same way as a school light microscope.",
       "illustration": {
         "src": "/images/biology/bio-cell-1-microscopes.svg",
         "alt": "Comparison of a light microscope and an electron microscope, including magnification limits and the magnification formula.",
@@ -49,7 +49,7 @@
     {
       "id": "bio-cell-1-n5",
       "heading": "Specialised Animal Cells",
-      "body": "In multicellular organisms, cells differentiate (specialise) to perform specific functions. Key examples: (1) Red blood cells — no nucleus to maximise space for haemoglobin, biconcave disc shape for large surface area to absorb oxygen. (2) Sperm cells — streamlined head with acrosome (containing enzymes to penetrate egg), many mitochondria in the midpiece for energy, and a long tail (flagellum) for swimming. (3) Nerve cells (neurons) — long axon to carry electrical impulses over distances, branched dendrites to connect with many other neurons, myelin sheath for insulation. (4) Ciliated epithelial cells — have tiny hair-like cilia that sweep mucus and trapped particles away, found lining airways and oviducts.",
+      "body": "In multicellular organisms, cells can become specialised to perform a particular job. Their structures help them carry out that job efficiently. Red blood cells have no nucleus, leaving more room for haemoglobin, and their disc shape gives them a large surface area for taking up oxygen. Sperm cells have a tail for swimming and many mitochondria to release energy for movement. Nerve cells are long and branched, allowing electrical impulses to travel between different parts of the body and connect with other cells. Ciliated cells line some tubes, such as the airways. Their tiny hair-like cilia move mucus and trapped particles along the tube. In every example, the useful question is: how does this cell's structure help its function?",
       "illustration": {
         "src": "/images/biology/bio-cell-specialised.svg",
         "alt": "Diagrams of specialised cells: red blood cell, sperm cell, root hair cell, and palisade cell.",
@@ -59,7 +59,7 @@
     {
       "id": "bio-cell-1-n6",
       "heading": "Specialised Plant Cells",
-      "body": "Plants also have highly specialised cells: (1) Root hair cell — long finger-like projection that massively increases surface area for absorbing water and mineral ions from soil. Has no chloroplasts (roots are underground). Has many mitochondria to power active transport of minerals. (2) Palisade cell — found in the upper layer of leaves, packed with chloroplasts for maximum light absorption. Regular column shape allows close packing. (3) Xylem vessel — dead, hollow tubes with lignin-strengthened walls that transport water and dissolved minerals upwards from roots. No cytoplasm or nucleus at maturity. (4) Guard cells — pair of kidney-shaped cells surrounding each stoma (pore). They swell or shrink to open/close stomata, controlling gas exchange and water loss.",
+      "body": "Plant cells also specialise for particular functions. A root hair cell has a long projection that increases its surface area for absorbing water and mineral ions from the soil. It does not contain chloroplasts because underground roots receive no light for photosynthesis. Palisade cells near the upper surface of a leaf are packed with chloroplasts, helping them absorb light efficiently. Xylem cells join to form hollow tubes that carry water and dissolved minerals from the roots to other parts of the plant. Guard cells surround leaf pores called stomata. By changing shape, they help control the opening of each pore, which affects gas exchange and water loss. For each cell, connect one visible feature to the job it performs.",
       "illustration": {
         "src": "/images/biology/bio-cell-1-plant-specialised.svg",
         "alt": "Diagrams of four specialised plant cells: root hair cell, palisade cell, xylem vessel, and guard cells.",
@@ -69,7 +69,7 @@
     {
       "id": "bio-cell-1-n7",
       "heading": "Movement Across Membranes: Diffusion and Osmosis",
-      "body": "Diffusion is the net movement of particles from a region of high concentration to low concentration (down a concentration gradient) until equilibrium is reached. It is a passive process — no energy required. Examples: oxygen diffusing from alveoli into blood, CO₂ diffusing into leaves through stomata. Factors affecting diffusion rate: temperature (faster when warmer — particles have more kinetic energy), concentration gradient (steeper gradient = faster), and surface area (larger surface area = faster — why alveoli and villi are adapted this way). Osmosis is a special case of diffusion: the movement of water molecules through a selectively permeable membrane from a dilute solution (high water potential) to a concentrated solution (low water potential). In animal cells — too much water causes bursting (lysis); too little causes shrivelling (crenation). In plant cells — too much water makes them turgid (healthy); too little causes plasmolysis (wilting).",
+      "body": "Diffusion is the overall movement of particles from a region where they are more concentrated to a region where they are less concentrated. It happens because particles move randomly, and it does not require energy from the cell. Oxygen can diffuse from the lungs into the blood, while carbon dioxide can diffuse from the blood into the lungs. Diffusion is faster at higher temperatures, with a larger concentration difference and over a larger surface area. Osmosis is the diffusion of water across a partially permeable membrane, from a more dilute solution to a more concentrated solution. An animal cell in pure water may take in too much water and burst. A plant cell in a concentrated salt solution may lose water, causing the plant to wilt. Extension terms such as water potential and plasmolysis describe these effects in more detail at higher levels.",
       "illustration": {
         "src": "/images/biology/bio-cell-diffusion-osmosis.svg",
         "alt": "Diagrams comparing diffusion of particles and osmosis of water through a membrane.",
@@ -163,7 +163,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Mitochondria carry out aerobic respiration to produce ATP, the energy currency of the cell.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-mitochondria-function"
     },
     {
       "id": "bio-cell-1-q2",
@@ -176,7 +177,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Plant cells have a rigid cellulose cell wall outside the cell membrane for structural support. Animal cells only have a cell membrane.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-plant-cell-structures"
     },
     {
       "id": "bio-cell-1-q3",
@@ -189,7 +191,8 @@
       ],
       "correctIndex": 3,
       "explanation": "A core principle of cell theory: all cells arise from pre-existing cells through cell division.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-cell-division"
     },
     {
       "id": "bio-cell-1-q4",
@@ -202,7 +205,8 @@
       ],
       "correctIndex": 0,
       "explanation": "The cell membrane is selectively permeable — it controls the movement of substances into and out of the cell.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-membrane-function"
     },
     {
       "id": "bio-cell-1-q5",
@@ -215,7 +219,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Prokaryotic cells (bacteria) have no membrane-bound nucleus — their DNA floats freely in the cytoplasm.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-nucleus-comparison"
     },
     {
       "id": "bio-cell-1-q6",
@@ -228,7 +233,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Magnification = image size ÷ actual size = 40 ÷ 0.04 = ×1000. Make sure units match before dividing.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-cell-1-magnification"
     },
     {
       "id": "bio-cell-1-q7",
@@ -241,7 +247,8 @@
       ],
       "correctIndex": 3,
       "explanation": "The sperm cell has a long tail (flagellum) and many mitochondria in the midpiece to provide energy for swimming towards the egg.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-sperm-adaptation"
     },
     {
       "id": "bio-cell-1-q8",
@@ -254,7 +261,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Roots grow underground where there is no light, so there is no need for chloroplasts. Root hair cells have many mitochondria instead to power active transport of minerals.",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "variantOf": "bio-cell-1-root-hair-chloroplasts"
     },
     {
       "id": "bio-cell-1-q9",
@@ -267,7 +275,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Diffusion is the net movement of particles from high to low concentration. Perfume molecules spread out through the air by diffusion.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-cell-1-diffusion"
     },
     {
       "id": "bio-cell-1-q10",
@@ -280,7 +289,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Water moves into the cell by osmosis (from the dilute outside to the more concentrated cytoplasm). Without a cell wall, the animal cell may burst (lyse).",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "variantOf": "bio-cell-1-animal-cell-water"
     },
     {
       "id": "bio-cell-1-q11",
@@ -293,7 +303,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Ribosomes are the sites of protein synthesis, reading mRNA instructions and linking amino acids together.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-ribosome-function"
     },
     {
       "id": "bio-cell-1-q12",
@@ -306,7 +317,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Palisade cells are tightly packed in the upper leaf layer and contain many chloroplasts, maximising light absorption for photosynthesis.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-palisade-adaptation"
     },
     {
       "id": "bio-cell-1-q13",
@@ -319,7 +331,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Electron microscopes have much higher resolution and magnification (up to ×2,000,000), allowing scientists to see ultrastructure like the cristae inside mitochondria.",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "variantOf": "bio-cell-1-microscope-choice"
     },
     {
       "id": "bio-cell-1-q14",
@@ -332,7 +345,8 @@
       ],
       "correctIndex": 2,
       "explanation": "An amoeba is a single-celled (unicellular) organism. All its life processes — feeding, respiration, reproduction — happen within one cell.",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-unicellular-organisms"
     },
     {
       "id": "bio-cell-1-q15",
@@ -345,7 +359,218 @@
       ],
       "correctIndex": 3,
       "explanation": "Water leaves the cell by osmosis (moving towards the concentrated salt solution outside). The vacuole shrinks and the cell membrane pulls away from the cell wall — this is called plasmolysis.",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "variantOf": "bio-cell-1-plant-cell-water"
+    },
+    {
+      "id": "bio-cell-1-q16",
+      "stem": "Muscle cells need to release energy quickly for contraction. Which organelles should be especially numerous in these cells?",
+      "choices": [
+        "Chloroplasts",
+        "Cell walls",
+        "Large central vacuoles",
+        "Mitochondria"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mitochondria are the sites of aerobic respiration, which transfers energy. Many mitochondria help meet a muscle cell's high energy demand.",
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-mitochondria-function"
+    },
+    {
+      "id": "bio-cell-1-q17",
+      "stem": "A cell has a nucleus, cytoplasm, a cell membrane and a cellulose cell wall. Which feature identifies it as a plant cell?",
+      "choices": [
+        "Cellulose cell wall",
+        "Nucleus",
+        "Cytoplasm",
+        "Cell membrane"
+      ],
+      "correctIndex": 0,
+      "explanation": "The cellulose cell wall is a plant-cell feature. Both plant and animal cells contain a nucleus, cytoplasm and a cell membrane.",
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-plant-cell-structures"
+    },
+    {
+      "id": "bio-cell-1-q18",
+      "stem": "According to cell theory, how does a new skin cell form?",
+      "choices": [
+        "It forms spontaneously from nutrients",
+        "An existing cell divides",
+        "A red blood cell changes into a skin cell",
+        "It is produced by a virus"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cell theory states that new cells arise from pre-existing cells through cell division, including the cells needed for skin growth and repair.",
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-cell-division"
+    },
+    {
+      "id": "bio-cell-1-q19",
+      "stem": "Oxygen enters a cell while carbon dioxide leaves it. Which structure controls this movement?",
+      "choices": [
+        "Nucleus",
+        "Ribosome",
+        "Cell membrane",
+        "Cell wall"
+      ],
+      "correctIndex": 2,
+      "explanation": "The cell membrane is selectively permeable and controls which substances enter and leave the cell.",
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-membrane-function"
+    },
+    {
+      "id": "bio-cell-1-q20",
+      "stem": "A student observes a bacterial cell. Which feature should distinguish it from a typical plant cell?",
+      "choices": [
+        "It contains cytoplasm",
+        "It has a cell membrane",
+        "It contains genetic material",
+        "It has no membrane-bound nucleus"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bacteria are prokaryotic: their genetic material is loose in the cytoplasm rather than enclosed in a nucleus. Both cell types have cytoplasm and membranes.",
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-nucleus-comparison"
+    },
+    {
+      "id": "bio-cell-1-q21",
+      "stem": "A cell image is 45 mm wide and the actual cell is 0.05 mm wide. What is the magnification?",
+      "choices": [
+        "×900",
+        "×90",
+        "×9000",
+        "×0.0011"
+      ],
+      "correctIndex": 0,
+      "explanation": "Using the same units, magnification = image size ÷ actual size = 45 ÷ 0.05 = ×900.",
+      "difficulty": "medium",
+      "variantOf": "bio-cell-1-magnification"
+    },
+    {
+      "id": "bio-cell-1-q22",
+      "stem": "Which feature of a sperm cell directly helps it reach an egg?",
+      "choices": [
+        "A cellulose cell wall",
+        "A tail that enables swimming",
+        "A large central vacuole",
+        "Chloroplasts for photosynthesis"
+      ],
+      "correctIndex": 1,
+      "explanation": "The sperm cell's tail moves to propel it towards the egg. Its many mitochondria support this movement by transferring energy.",
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-sperm-adaptation"
+    },
+    {
+      "id": "bio-cell-1-q23",
+      "stem": "Why is the absence of chloroplasts an advantage rather than a defect in root hair cells?",
+      "choices": [
+        "Root cells obtain all their energy from flowers",
+        "Chloroplasts would prevent water entering",
+        "Roots receive no light underground, so chloroplasts would not photosynthesise",
+        "Root cells do not contain organelles"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chloroplasts absorb light for photosynthesis. Underground roots receive no light, so root hair cells specialise in absorption instead.",
+      "difficulty": "hard",
+      "variantOf": "bio-cell-1-root-hair-chloroplasts"
+    },
+    {
+      "id": "bio-cell-1-q24",
+      "stem": "The scent from an opened perfume bottle spreads across a room. Which process explains this?",
+      "choices": [
+        "Active transport",
+        "Osmosis",
+        "Photosynthesis",
+        "Diffusion"
+      ],
+      "correctIndex": 3,
+      "explanation": "Perfume particles spread from a higher concentration near the bottle to lower concentrations elsewhere by diffusion.",
+      "difficulty": "medium",
+      "variantOf": "bio-cell-1-diffusion"
+    },
+    {
+      "id": "bio-cell-1-q25",
+      "stem": "A red blood cell is placed in pure water. What is the most likely outcome?",
+      "choices": [
+        "Water enters by osmosis and the cell may burst",
+        "Water leaves and the cell shrinks",
+        "Salt enters and the cell becomes a plant cell",
+        "No water moves because the cell has no cell wall"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pure water is more dilute than the cell contents. Water enters through the partially permeable membrane, and without a cell wall the cell may burst.",
+      "difficulty": "hard",
+      "variantOf": "bio-cell-1-animal-cell-water"
+    },
+    {
+      "id": "bio-cell-1-q26",
+      "stem": "A cell is producing large quantities of a protein enzyme. Which organelles are directly responsible for making the protein?",
+      "choices": [
+        "Mitochondria",
+        "Ribosomes",
+        "Vacuoles",
+        "Chloroplasts"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ribosomes synthesise proteins. Mitochondria support this process by transferring energy, but they do not assemble the protein themselves.",
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-ribosome-function"
+    },
+    {
+      "id": "bio-cell-1-q27",
+      "stem": "How does the structure of a palisade cell support photosynthesis?",
+      "choices": [
+        "It has no nucleus so more light enters",
+        "It contains only a large vacuole",
+        "It contains many chloroplasts near the upper leaf surface",
+        "It has a long tail for movement"
+      ],
+      "correctIndex": 2,
+      "explanation": "Many chloroplasts and a position near the leaf's upper surface help palisade cells absorb the light needed for photosynthesis.",
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-palisade-adaptation"
+    },
+    {
+      "id": "bio-cell-1-q28",
+      "stem": "A scientist needs to examine the internal membranes of a mitochondrion. Which instrument is most suitable?",
+      "choices": [
+        "A hand lens",
+        "A school light microscope at low power",
+        "A telescope",
+        "An electron microscope"
+      ],
+      "correctIndex": 3,
+      "explanation": "Electron microscopes have sufficient magnification and resolution to reveal tiny internal cell structures that light microscopes cannot show clearly.",
+      "difficulty": "medium",
+      "variantOf": "bio-cell-1-microscope-choice"
+    },
+    {
+      "id": "bio-cell-1-q29",
+      "stem": "Which organism completes all its life processes within one cell?",
+      "choices": [
+        "Amoeba",
+        "Human",
+        "Oak tree",
+        "Earthworm"
+      ],
+      "correctIndex": 0,
+      "explanation": "An amoeba is unicellular, so its single cell performs all life processes. Humans, oak trees and earthworms are multicellular.",
+      "difficulty": "easy",
+      "variantOf": "bio-cell-1-unicellular-organisms"
+    },
+    {
+      "id": "bio-cell-1-q30",
+      "stem": "A plant is placed in a very concentrated salt solution. Why might its leaves begin to wilt?",
+      "choices": [
+        "Water enters the plant cells and makes them too firm",
+        "Water leaves the plant cells by osmosis, reducing support",
+        "The salt directly destroys every chloroplast",
+        "The plant stops respiring immediately"
+      ],
+      "correctIndex": 1,
+      "explanation": "Water moves from the more dilute cell contents towards the concentrated external solution. Loss of water reduces cell turgor and the support it provides.",
+      "difficulty": "hard",
+      "variantOf": "bio-cell-1-plant-cell-water"
     }
   ],
   "templates": [

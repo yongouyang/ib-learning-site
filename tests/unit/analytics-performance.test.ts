@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildPerformanceReport, type PagePerformanceEvent } from '@/lib/analytics/performance';
+import { buildPerformanceReport, type NavigationTiming, type PagePerformanceEvent } from '@/lib/analytics/performance';
 
 function event(metric: string, value: number, overrides: {
   path?: string;
@@ -7,6 +7,7 @@ function event(metric: string, value: number, overrides: {
   navigationType?: string;
   name?: string;
   test?: boolean;
+  navigationTiming?: NavigationTiming;
 } = {}): PagePerformanceEvent {
   return {
     name: overrides.name ?? 'page_performance',
@@ -17,7 +18,22 @@ function event(metric: string, value: number, overrides: {
       value,
       rating: overrides.rating ?? 'good',
       navigationType: overrides.navigationType ?? 'navigate',
+      ...(overrides.navigationTiming ? { navigationTiming: overrides.navigationTiming } : {}),
     },
+  };
+}
+
+function timing(requestMs: number): NavigationTiming {
+  return {
+    redirectCount: 0,
+    workerStartMs: 0,
+    fetchStartMs: 5,
+    dnsMs: 10,
+    connectMs: 20,
+    tlsMs: 15,
+    requestMs,
+    responseMs: 5,
+    transferSizeBytes: 1000,
   };
 }
 
@@ -86,6 +102,20 @@ describe('page performance report', () => {
       includesTest: true,
       byMetric: { LCP: { count: 2, p75: 9000 } },
     });
+  });
+
+  it('summarises TTFB phases overall and by navigation type', () => {
+    const report = buildPerformanceReport([
+      event('TTFB', 450, { navigationTiming: timing(300) }),
+      event('TTFB', 650, { navigationTiming: timing(500) }),
+      event('TTFB', 80, { navigationType: 'reload', navigationTiming: timing(20) }),
+      event('LCP', 900),
+    ]);
+
+    expect(report.ttfbTiming.overall.requestMs).toEqual({ count: 3, p50: 300, p75: 500, p95: 500 });
+    expect(report.ttfbTiming.overall.dnsMs).toMatchObject({ count: 3, p75: 10 });
+    expect(report.ttfbTiming.byNavigation.navigate.requestMs).toMatchObject({ count: 2, p50: 300, p75: 500 });
+    expect(report.ttfbTiming.byNavigation.reload.requestMs).toMatchObject({ count: 1, p50: 20 });
   });
 
   it('keeps legacy raw events in overall totals without inventing a path bucket', () => {

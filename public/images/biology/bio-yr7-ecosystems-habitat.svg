@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Pond habitats and populations</title>
+  <desc id="desc">A pond with reeds at the bank, fish in open water and a bird at the margin, showing several habitats within one ecosystem.</desc>
+  <rect width="800" height="500" fill="#f0fdf4"/>
+  <rect x="35" y="35" width="730" height="430" rx="24" fill="#dcfce7" stroke="#86c99b" stroke-width="2"/>
+  <path d="M85 280 Q180 180 390 220 T710 280 L710 410 Q560 450 350 425 T85 410 Z" fill="#bfdbfe" stroke="#60a5fa" stroke-width="3"/>
+  <path d="M85 360 Q250 320 420 365 T710 350 L710 410 Q560 450 350 425 T85 410 Z" fill="#c7a978"/>
+  <g stroke="#3f7f4f" stroke-width="5" stroke-linecap="round">
+    <path d="M140 320 L135 175 M155 320 L165 160 M175 325 L190 195 M125 325 L115 205"/>
+  </g>
+  <g fill="#8b5a2b"><ellipse cx="135" cy="175" rx="8" ry="28"/><ellipse cx="165" cy="160" rx="8" ry="28"/><ellipse cx="190" cy="195" rx="8" ry="28"/><ellipse cx="115" cy="205" rx="8" ry="28"/></g>
+  <g fill="#f97316" stroke="#c2410c" stroke-width="2">
+    <path d="M300 290 Q345 255 390 290 Q345 325 300 290 L275 270 L275 310 Z"/>
+    <circle cx="370" cy="282" r="4" fill="#1f2937" stroke="none"/>
+  </g>
+  <g fill="#f8fafc" stroke="#475569" stroke-width="2">
+    <ellipse cx="590" cy="185" rx="42" ry="27"/><circle cx="620" cy="160" r="17"/>
+    <path d="M635 160 L662 168 L635 174 Z" fill="#f59e0b" stroke="none"/>
+    <path d="M570 205 L565 240 M595 205 L600 240" fill="none"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#1f2937">
+    <rect x="60" y="60" width="170" height="42" rx="8" fill="#ffffff"/><text x="145" y="87" text-anchor="middle">Reed-bed habitat</text>
+    <rect x="300" y="60" width="180" height="42" rx="8" fill="#ffffff"/><text x="390" y="87" text-anchor="middle">Open-water habitat</text>
+    <rect x="555" y="60" width="175" height="42" rx="8" fill="#ffffff"/><text x="642" y="87" text-anchor="middle">Pond-margin habitat</text>
+    <text x="250" y="460">One ecosystem • several habitats • interacting populations</text>
+  </g>
+  <g stroke="#6b7280" stroke-width="1.5" fill="none"><path d="M150 105 L155 145"/><path d="M390 105 L360 245"/><path d="M630 105 L610 140"/></g>
+</svg>

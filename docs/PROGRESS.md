@@ -4,13 +4,41 @@
 
 ---
 
+## 2026-12-09 — Biology release, reconnect sync and navigation diagnostics
+Git HEAD: `62229da` (develop, tree dirty: Biology, sync/telemetry fixes, tests and docs)
+Done: carried the 304-topic / 5,212-question Year 7 Biology batch forward; fixed the reconnect race where an online event during an in-flight sync waited for backoff, with unit and repeated browser regressions. Rewrote `math-dp-ai-functions` q19 to preserve piecewise evaluation without 320px overflow. Made mobile breadcrumb checks wait for exactly one settled nav. Added optional bounded TTFB redirect/worker/DNS/connect/TLS/request/response/transfer phases, report percentiles, schema coverage and privacy/design docs; no cache policy change.
+Verified: registry/content 0/0, illustrations/layout, 1873 unit, tsc, lint 0 errors (35 baseline), 11 Lambdas, Semgrep/OSV PASS. Static 436 URLs / 1,180 pages + leak PASS. Static Desktop 166/4 skipped, iPhone 153/17, iPad 154/16, journeys 319 PASS. Dev Desktop 160/10 skipped, iPhone 148/22, iPad 149/21 PASS. Full 320px overflow sweep 912/912 PASS; offline reconnect 5/5 PASS. Four privacy screenshots reviewed by a fresh UX agent, no findings.
+Next: commit/push, watch CI, live-smoke Biology/sync/telemetry and promote main. Collect fresh TTFB phase data before any optimisation; resume live AI quality and first-question funnel review.
+Notes: cold local production navigations measured ~200–300ms and service-worker repeats 2–3ms, so existing aggregates do not localise the slow cohort. New phase data is diagnostic, not evidence of an optimisation. No local Terraform apply.
+
+---
+
+## 2026-12-07 — Year 7 Biology calibration and ecosystem foundations
+Git HEAD: `62229da` (develop, tree dirty: Biology content, illustrations, tests and progress entries)
+Done: recalibrated `bio-practical-1`, `bio-cell-1` and `bio-body-1` for Year 7, retaining labelled extension ideas and replacing three over-advanced body questions. Added 45 authored same-skill variants: each existing topic is now 30 questions / 15 pairs, with matching difficulty and distinct answer positions within each pair. Mapped and added `bio-yr7-ecosystems` (7 notes / 12 flashcards / 15 questions / 7 SVGs), distinct from Year 9 energy transfer, biomes, cycles and advanced conservation. Registry is now 304 topics / 5,212 questions; updated count pins and full clickable journeys.
+Verified: registry, content 0/0, illustrations/layout, 1870 unit, tsc, lint 0 errors (35 baseline), 11 Lambdas, Semgrep/OSV PASS. Static 436 URLs / 1,180 pages + leak PASS. Static Desktop 166/4 skipped, iPhone 153/17, iPad 154/16, journeys 319 PASS. All seven new PNGs visually reviewed; one overlap fixed and rerendered. Focused 320px overflow: 12/12 changed Biology pages PASS.
+  Dev Desktop 158 passed / 2 failed / 10 skipped: error-order flake passed alone; offline-sync fails alone too. Dev iPhone 147/1/22 and iPad 147/2/21: duplicate-breadcrumb strict-mode locator plus an iPad AI-feedback fill timeout. Dev journeys reached 12/319 with all four changed topic journeys completed before the local timeout; none failed.
+Next: commit/push when requested and let CI establish a clean deploy. Triage the unrelated dev-only progress-sync and duplicate-breadcrumb failures and the pre-existing 320px `math-dp-ai-functions` quiz-badge overflow. Resume live AI quality and first-question funnel review.
+Notes: four new numeric answers were hand-derived. Full 320px sweep checked 910/912 pages and found two unrelated load timeouts plus that maths overflow. UX chrome review waived: content/SVG/test changes only. No deploy or local Terraform apply.
+
+---
+
+## 2026-12-06 — Production operations and performance verification
+Git HEAD: `62229da` (develop, tree dirty: progress entries)
+Done: read-only production verification. Support bot is Active with its 5-minute rule enabled; 457 runs since 2026-12-05 were all ok, with 0 Lambda errors/throttles and 0 per-signal errors. The real 2026-11-26 traffic-drop alert logged `newAlerts:1, delivered:1`, proving Resend API acceptance (not inbox receipt). Analytics, contact and content health passed; no production runtime-error or AI-quota events occurred on 2026-12-05/06.
+Verified: 7d RUM excluded 25 test events: TTFB n=56 p50/p75 1062/1192 ms; FCP n=54 p50/p75 1832/2272 ms. Post-deploy RUM has only 3 TTFB samples (p50 923 ms), insufficient for a verdict. Synthetic Chromium hit HKG54-P1 with TTFB 475 ms on `/` and 214/143 ms on two cache misses; automation is marked test=true.
+Next: collect more post-deploy RUM before changing performance code; investigate the persistent ~1s RUM TTFB if sufficient samples confirm it. Resume live AI quality and first-question funnel review.
+Notes: no application, infrastructure or production-data changes; no local Terraform apply.
+
+---
+
 ## 2026-12-05 — CloudFront Asian edges and operational alerts
-Git HEAD: `8e66b1e` (develop, tree dirty: Round 3 + 4 changes and this entry)
-Done: proved Hong Kong requests hit CloudFront Phoenix because both distributions used PriceClass_100; changed the shared default to PriceClass_200 for Asian edges and pinned it with tests. Added anonymous-only runtime-error and AI-quota events, excluding message/stack/account data and opted-in journeys. Activated both support-bot detectors with production/non-test-only alert aggregates so DEV/QA cannot alert production. Updated architecture, support and privacy docs.
-Verified: content 0/0, 1870 unit (`--maxWorkers=2`), tsc, lint 0 errors (35 baseline), illustrations/layout, 11 Lambdas, Terraform fmt/validate and read-only in-place price-class plan, static 435 URLs + leak, Semgrep/OSV PASS. Legal pages and focused analytics/quota routes PASS.
+Git HEAD: `62229da` (develop + main, tree dirty: this deployment verification)
+Done: proved Hong Kong requests hit CloudFront Phoenix because both distributions used PriceClass_100; changed the shared default to PriceClass_200 for Asian edges and pinned it with tests. Added anonymous-only runtime-error and AI-quota events, excluding message/stack/account data and opted-in journeys. Activated both support-bot detectors with production/non-test-only alert aggregates so DEV/QA cannot alert production. Updated architecture, support and privacy docs. Committed/pushed `62229da`, deployed through DEV CI/CD 47499104024, then fast-forwarded main and deployed through PROD CI/CD 47526614299.
+Verified: content 0/0, 1870 unit (`--maxWorkers=2`), tsc, lint 0 errors (35 baseline), illustrations/layout, 11 Lambdas, Terraform fmt/validate and read-only in-place price-class plan, static 435 URLs + leak, Semgrep/OSV PASS. Both CI runs passed build, security, all e2e/illustration jobs, deploy smoke and live SEO. DEV serves `62229da` with PriceClass_200 and HKG61-P1; cold TTFB 415 ms, three warm hits 51–89 ms. PROD serves `62229da` with PriceClass_200 and HKG54-P1; cold TTFB 214 ms, three warm hits 38–63 ms.
   Static Desktop 166/4 skipped, iPhone 153/17; iPad 152/16 with two load timeouts passed in a focused 8-test rerun; journeys 312 with two timeouts passed in isolation. Final full unit run had no competing browser work.
-Next: commit/push when requested, watch DEV CI, confirm Hong Kong edge selection and fresh TTFB/FCP, then promote and observe alert ingestion. Resume live AI quality and first-question funnel review.
-Notes: no local Terraform apply; live edge improvement awaits CI deployment. UX chrome review waived: no visible layout change. Repeated default-worker Vitest runs exhausted local resources; the final run used two workers, with failures recorded above rather than hidden.
+Next: observe fresh real-user TTFB/FCP plus production alert ingestion. Resume live AI quality and first-question funnel review.
+Notes: no local Terraform apply. UX chrome review waived: no visible layout change. Repeated default-worker Vitest runs exhausted local resources; the final run used two workers, with failures recorded above rather than hidden. Real-production alert delivery remains unverified; QA events are deliberately excluded from alert aggregates.
 
 ---
 

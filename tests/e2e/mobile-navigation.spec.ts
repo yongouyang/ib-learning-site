@@ -57,7 +57,9 @@ test.describe('Mobile / tablet navigation', () => {
 
     for (const surface of ['study', 'quiz', 'flashcards']) {
       await page.goto(`/subjects/${topic.subject}/${topic.id}/${surface}`);
-      await expect(page.locator('nav[aria-label="Breadcrumb"]')).toBeVisible();
+      const breadcrumb = page.locator('nav[aria-label="Breadcrumb"]');
+      await expect(breadcrumb).toHaveCount(1);
+      await expect(breadcrumb).toBeVisible();
 
       const { scrollWidth, clientWidth } = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,

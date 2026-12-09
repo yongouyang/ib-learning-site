@@ -1,0 +1,364 @@
+{
+  "id": "bio-yr7-ecosystems",
+  "subjectId": "biology",
+  "title": "Ecosystems & Interdependence",
+  "description": "Foundations of ecology — habitats, populations, simple food chains and webs, adaptation, competition, quadrat sampling, and protecting local ecosystems.",
+  "stage": "ks3",
+  "year": 7,
+  "notes": [
+    {
+      "id": "bio-yr7-ecosystems-n1",
+      "heading": "Habitats, Populations and Ecosystems",
+      "body": "A habitat is the place where an organism lives, such as a pond, woodland or hedgerow. A population is all the members of one species living in the same area at the same time, such as the dandelions in a field. Different populations living together form a community. An ecosystem includes the community and the non-living surroundings with which it interacts. Within a habitat, organisms need food, water, shelter and suitable conditions for survival and reproduction. A single ecosystem can contain many smaller habitats: a pond's surface, open water, muddy bottom and bank each support different organisms. Studying one defined area helps ecologists compare populations and understand how living and non-living factors connect.",
+      "illustration": {
+        "src": "/images/biology/bio-yr7-ecosystems-habitat.svg",
+        "alt": "A pond ecosystem with labelled habitats and populations of reeds, fish and birds.",
+        "caption": "An ecosystem contains interacting populations and their non-living surroundings."
+      }
+    },
+    {
+      "id": "bio-yr7-ecosystems-n2",
+      "heading": "Food Chains: Producers and Consumers",
+      "body": "A food chain describes feeding relationships using arrows that show the direction in which energy passes from food to the organism eating it. Green plants and algae are producers because they make food by photosynthesis. Animals are consumers because they obtain food by eating other organisms. A herbivore that eats a producer is a primary consumer; a carnivore eating that herbivore is a secondary consumer. For example, grass → grasshopper → frog → heron. The arrow means 'is eaten by', not 'goes and eats'. Decomposers, including many bacteria and fungi, break down dead material and waste. This releases substances that plants can use again. Food chains are useful simplified models, but most animals eat more than one type of food.",
+      "illustration": {
+        "src": "/images/biology/bio-yr7-ecosystems-food-chain.svg",
+        "alt": "A food chain from grass to grasshopper to frog to heron, with arrows showing energy transfer.",
+        "caption": "Food-chain arrows point from the organism being eaten to the consumer receiving energy."
+      }
+    },
+    {
+      "id": "bio-yr7-ecosystems-n3",
+      "heading": "Food Webs and Interdependence",
+      "body": "A food web joins several food chains to show that organisms often have more than one food source or predator. Organisms are interdependent because a change in one population can affect many others. If grasshoppers become scarce, frogs that eat them may have less food, while birds that eat frogs may also be affected. If rabbits increase, they may eat more plants and provide more food for foxes, although the actual result depends on the whole ecosystem. Removing one species does not always cause every other population to fall; some consumers can switch to alternative prey. Food webs therefore help us make reasoned predictions, not certain forecasts. The Year 9 ecology topic develops these relationships using energy transfer and biodiversity.",
+      "illustration": {
+        "src": "/images/biology/bio-yr7-ecosystems-food-web.svg",
+        "alt": "A simple woodland food web linking grass, grasshoppers, rabbits, frogs, foxes and birds.",
+        "caption": "Several feeding links mean that a change in one population can affect others."
+      }
+    },
+    {
+      "id": "bio-yr7-ecosystems-n4",
+      "heading": "Adaptation and Competition",
+      "body": "An adaptation is a feature that helps an organism survive and reproduce in its habitat. Structural adaptations are physical features, such as a cactus's water-storing stem or a fish's streamlined body. Behavioural adaptations are actions, such as a desert animal being active at night to avoid daytime heat. Adaptations improve the match between an organism and its conditions; they are not deliberate changes made because an organism wants them. Competition occurs when organisms need the same limited resource. Plants may compete for light, water or mineral salts, while animals may compete for food, territory or mates. Individuals with features that help them obtain resources are more likely to survive, but competition can also limit population growth.",
+      "illustration": {
+        "src": "/images/biology/bio-yr7-ecosystems-adaptation.svg",
+        "alt": "A cactus with a water-storing stem and a fish with a streamlined body, plus plants competing for light.",
+        "caption": "Adaptations help organisms obtain resources and survive in particular habitats."
+      }
+    },
+    {
+      "id": "bio-yr7-ecosystems-n5",
+      "heading": "Non-living Factors and Environmental Change",
+      "body": "Abiotic factors are the non-living features of an ecosystem. Important examples include light intensity, temperature, water availability, oxygen concentration and soil conditions. These factors affect where organisms can live and how large their populations can become. Plants in deep shade may grow slowly because they receive less light for photosynthesis. Aquatic animals may struggle when warm, stagnant water contains too little oxygen. Environmental changes can be natural, such as a drought, or caused by people, such as draining a wetland. A population may increase, decrease or move if conditions change. Scientists look for evidence before claiming that one factor caused a change, because several biotic and abiotic factors often act together.",
+      "illustration": {
+        "src": "/images/biology/bio-yr7-ecosystems-abiotic.svg",
+        "alt": "Plants under different light and water conditions, with labels for light, temperature and water.",
+        "caption": "Light, temperature and water are abiotic factors that affect living organisms."
+      }
+    },
+    {
+      "id": "bio-yr7-ecosystems-n6",
+      "heading": "Sampling Habitats with Quadrats",
+      "body": "It is usually impractical to count every organism in a habitat, so ecologists take samples. A quadrat is a square frame placed on the ground to define a known area. It is useful for counting plants or counting slow-moving animals such as snails. Place several quadrats at random positions so the samples represent the whole habitat rather than only an interesting patch. Count the target species in each quadrat and calculate a mean. To estimate a total population, multiply the mean count by the number of quadrat areas that fit into the habitat. More random samples usually give a more reliable estimate. A transect is a line used to sample changes across a habitat, such as from a dry path into damp grassland.",
+      "illustration": {
+        "src": "/images/biology/bio-yr7-ecosystems-quadrat.svg",
+        "alt": "A field divided into a grid with randomly placed quadrats and a table of daisy counts.",
+        "caption": "Random quadrat samples help ecologists estimate a population without counting the whole habitat."
+      }
+    },
+    {
+      "id": "bio-yr7-ecosystems-n7",
+      "heading": "Human Effects and Protecting Habitats",
+      "body": "People change ecosystems through building, farming, pollution, waste and the removal of habitats. Cutting a hedgerow can remove food, shelter and nesting sites, affecting several species rather than just the plants. Pollution can alter water or soil conditions and harm organisms that are sensitive to those changes. People can also reduce damage and restore habitats. Planting native vegetation, creating wildlife corridors, reducing pollution and protecting ponds or woodland all help populations survive. A wildlife corridor connects separated habitats so organisms can move between food sources and breeding areas. Conservation decisions should use evidence about local species and conditions. The Year 9 ecology topic extends this foundation to global human impacts and conservation strategies.",
+      "illustration": {
+        "src": "/images/biology/bio-yr7-ecosystems-conservation.svg",
+        "alt": "A separated habitat reconnecting through a planted wildlife corridor, with birds and small animals using it.",
+        "caption": "Wildlife corridors reconnect habitats and help organisms reach food, shelter and breeding sites."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "bio-yr7-ecosystems-f1",
+      "term": "Habitat",
+      "definition": "The place where an organism lives and obtains the conditions and resources it needs.",
+      "example": "A pond is the habitat of a pond snail."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f2",
+      "term": "Population",
+      "definition": "All the members of one species living in the same area at the same time.",
+      "example": "All the daisies in one meadow form a population."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f3",
+      "term": "Community",
+      "definition": "All the populations of different species living and interacting in one area.",
+      "example": "The plants, insects, birds and fungi in a woodland form a community."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f4",
+      "term": "Ecosystem",
+      "definition": "A community of organisms together with the non-living environment in which they interact.",
+      "example": "A pond ecosystem includes its organisms, water, light, oxygen and mud."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f5",
+      "term": "Producer",
+      "definition": "An organism that makes its own food, usually by photosynthesis.",
+      "example": "Grass is the producer at the start of many land food chains."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f6",
+      "term": "Consumer",
+      "definition": "An organism that obtains energy and nutrients by eating other organisms.",
+      "example": "A grasshopper is a primary consumer when it eats grass."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f7",
+      "term": "Food web",
+      "definition": "A network of connected food chains showing feeding relationships in an ecosystem.",
+      "example": "A bird may appear in several chains because it eats seeds and insects."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f8",
+      "term": "Interdependence",
+      "definition": "The way populations in an ecosystem affect one another through resources and interactions.",
+      "example": "Fewer insects can mean less food for the birds that eat them."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f9",
+      "term": "Adaptation",
+      "definition": "An inherited feature or behaviour that helps an organism survive and reproduce in its habitat.",
+      "example": "A cactus stores water in its thick stem."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f10",
+      "term": "Competition",
+      "definition": "The contest between organisms that need the same limited resource.",
+      "example": "Neighbouring plants may compete for light and water."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f11",
+      "term": "Abiotic factor",
+      "definition": "A non-living feature of an environment that can affect organisms.",
+      "example": "Temperature, light intensity and water availability are abiotic factors."
+    },
+    {
+      "id": "bio-yr7-ecosystems-f12",
+      "term": "Quadrat",
+      "definition": "A square frame used to sample plants or slow-moving animals within a known area.",
+      "example": "Random quadrats can estimate the number of daisies in a field."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bio-yr7-ecosystems-q1",
+      "stem": "Which description best defines an ecosystem?",
+      "choices": [
+        "A community interacting with its non-living surroundings",
+        "All members of one species in one area",
+        "A single animal and the food it eats",
+        "Only the plants growing in a habitat"
+      ],
+      "correctIndex": 0,
+      "explanation": "An ecosystem includes both the interacting community and non-living features such as water, light, soil and temperature.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q2",
+      "stem": "Which organism is the producer in the chain grass → rabbit → fox?",
+      "choices": [
+        "Fox",
+        "Grass",
+        "Rabbit",
+        "Soil"
+      ],
+      "correctIndex": 1,
+      "explanation": "Grass is a producer because it makes food by photosynthesis. The rabbit and fox are consumers, and soil is non-living.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q3",
+      "stem": "What does the arrow represent in the chain algae → tadpole → fish?",
+      "choices": [
+        "The fish swims towards the tadpole",
+        "The tadpole produces algae",
+        "Energy passes from algae to the tadpole when it feeds",
+        "The tadpole changes directly into a fish"
+      ],
+      "correctIndex": 2,
+      "explanation": "Food-chain arrows point from food to the consumer. Algae are eaten by the tadpole, so energy passes from algae to the tadpole.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q4",
+      "stem": "In a food web, a disease greatly reduces the insects eaten by frogs. What is one likely effect?",
+      "choices": [
+        "Frogs must increase because fewer insects compete with them",
+        "All plants must disappear immediately",
+        "Fish must begin eating insects even if they never did before",
+        "Frog numbers may fall because their food supply has decreased"
+      ],
+      "correctIndex": 3,
+      "explanation": "Frogs depend on insects as a food source, so a decline in insects can reduce frog survival or reproduction. Effects on other species depend on the whole web.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q5",
+      "stem": "Which feature is an adaptation of a cactus to dry conditions?",
+      "choices": [
+        "A thick stem that stores water",
+        "Large thin leaves that lose water quickly",
+        "A tail for swimming",
+        "Bright flowers that attract every predator"
+      ],
+      "correctIndex": 0,
+      "explanation": "A cactus's thick stem stores water, helping it survive periods with little rainfall. Large thin leaves would generally increase water loss.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q6",
+      "stem": "Two neighbouring plants grow taller and spread their leaves. Which resource are they most likely competing for?",
+      "choices": [
+        "Oxygen from the atmosphere",
+        "Light for photosynthesis",
+        "Space in an animal's nest",
+        "Prey for hunting"
+      ],
+      "correctIndex": 1,
+      "explanation": "Plants need light for photosynthesis. Taller growth and spreading leaves can capture more light but shade neighbouring competitors.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q7",
+      "stem": "Five random 1 m² quadrats contain 2, 4, 3, 3 and 3 daisies. Estimate the population in a 50 m² field.",
+      "choices": [
+        "75",
+        "100",
+        "150",
+        "300"
+      ],
+      "correctIndex": 2,
+      "explanation": "The mean is (2 + 4 + 3 + 3 + 3) ÷ 5 = 3 daisies per m². The estimate is 3 × 50 = 150 daisies.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q8",
+      "stem": "A student counts daisies only in the greenest part of a field. Why is this estimate likely to be unreliable?",
+      "choices": [
+        "Quadrats cannot be used for plants",
+        "Every field contains the same number of daisies",
+        "Counting more than one quadrat always gives the wrong result",
+        "The chosen area may contain more daisies than the field as a whole"
+      ],
+      "correctIndex": 3,
+      "explanation": "Choosing only the greenest patch biases the sample. Several randomly positioned quadrats are more likely to represent variation across the field.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q9",
+      "stem": "What is the role of a decomposer in an ecosystem?",
+      "choices": [
+        "It breaks down dead material and waste, releasing substances for reuse",
+        "It makes food by photosynthesis",
+        "It eats only living herbivores",
+        "It prevents all nutrients from being recycled"
+      ],
+      "correctIndex": 0,
+      "explanation": "Decomposers such as many bacteria and fungi break down dead organisms and waste, allowing substances to return to the environment.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q10",
+      "stem": "Why could a decline in pollinating insects reduce fruit production on a farm?",
+      "choices": [
+        "Insects eat all the ripe fruit",
+        "Fewer flowers may be pollinated and therefore able to form fruit",
+        "Plants stop photosynthesising whenever insects are absent",
+        "Pollinators provide water to plant roots"
+      ],
+      "correctIndex": 1,
+      "explanation": "Many plants rely on insects to transfer pollen between flowers. Less pollination can reduce fertilisation and subsequent fruit formation.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q11",
+      "stem": "Which event is an abiotic change that could reduce a plant population?",
+      "choices": [
+        "An increase in herbivores eating the plants",
+        "A new predator entering the habitat",
+        "A drought reducing water availability",
+        "More pollinators visiting flowers"
+      ],
+      "correctIndex": 2,
+      "explanation": "A drought changes water availability, which is a non-living or abiotic factor. Herbivores, predators and pollinators are living factors.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q12",
+      "stem": "An insecticide reduces aphids on roses. Ladybirds eat aphids and birds eat ladybirds. Which prediction is most reasonable?",
+      "choices": [
+        "Rose, ladybird and bird populations must all increase",
+        "Only the aphids can be affected",
+        "Birds must become producers",
+        "Roses may benefit, while ladybirds and then birds may lose food"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fewer aphids can reduce feeding damage to roses, but ladybirds may then have less prey. Birds can be affected indirectly if ladybirds decline.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q13",
+      "stem": "Which place is a habitat for a water flea?",
+      "choices": [
+        "A pond",
+        "A desert rock",
+        "A tree trunk in a dry woodland",
+        "A bird's nest"
+      ],
+      "correctIndex": 0,
+      "explanation": "A water flea is an aquatic organism, so a pond provides the water and other conditions it needs to survive.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q14",
+      "stem": "How can a planted wildlife corridor help animals living in two separated woodland areas?",
+      "choices": [
+        "It removes all predators from both areas",
+        "It provides shelter and a safer route for movement between the habitats",
+        "It turns the woodland into one large field",
+        "It guarantees that every population will double"
+      ],
+      "correctIndex": 1,
+      "explanation": "A corridor connects habitats and can provide food and shelter along the route, helping animals reach resources and breeding partners.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-yr7-ecosystems-q15",
+      "stem": "A hedgerow is removed from farmland. Why might bird numbers fall even if no birds are directly harmed?",
+      "choices": [
+        "Birds immediately become herbivores",
+        "All fields become ponds",
+        "Food, shelter and nesting sites supplied by the hedgerow have been lost",
+        "Birds can survive only in dense forest"
+      ],
+      "correctIndex": 2,
+      "explanation": "Removing a habitat can reduce several resources at once. Birds may decline because they have less food, fewer nesting places or less shelter.",
+      "difficulty": "hard"
+    }
+  ],
+  "templates": [
+    {
+      "generator": "flashcard-match",
+      "source": "flashcards",
+      "params": {
+        "direction": [
+          "term-to-definition",
+          "definition-to-term"
+        ],
+        "maxLength": 140
+      }
+    }
+  ]
+}

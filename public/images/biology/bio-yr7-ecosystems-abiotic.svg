@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Abiotic factors affecting plants</title>
+  <desc id="desc">Three panels show how light, water availability and temperature affect growing plants.</desc>
+  <rect width="800" height="500" fill="#f0fdf4"/>
+  <g fill="#ffffff" stroke="#86c99b" stroke-width="2"><rect x="35" y="45" width="220" height="380" rx="20"/><rect x="290" y="45" width="220" height="380" rx="20"/><rect x="545" y="45" width="220" height="380" rx="20"/></g>
+  <g stroke="#4d7c0f" stroke-width="5" fill="none"><path d="M145 335 L145 225 M145 265 L115 240 M145 285 L180 250"/><path d="M400 335 L400 225 M400 265 L370 240 M400 285 L435 250"/><path d="M655 335 L655 225 M655 265 L625 240 M655 285 L690 250"/></g>
+  <g fill="#65a30d"><ellipse cx="115" cy="240" rx="25" ry="12" transform="rotate(35 115 240)"/><ellipse cx="180" cy="250" rx="25" ry="12" transform="rotate(-35 180 250)"/><ellipse cx="370" cy="240" rx="25" ry="12" transform="rotate(35 370 240)"/><ellipse cx="435" cy="250" rx="25" ry="12" transform="rotate(-35 435 250)"/><ellipse cx="625" cy="240" rx="25" ry="12" transform="rotate(35 625 240)"/><ellipse cx="690" cy="250" rx="25" ry="12" transform="rotate(-35 690 250)"/></g>
+  <circle cx="145" cy="140" r="38" fill="#fbbf24"/><g stroke="#f59e0b" stroke-width="4"><path d="M145 80 L145 65 M145 215 L145 200 M85 140 L70 140 M220 140 L205 140 M102 97 L90 85 M200 195 L188 183 M102 183 L90 195 M200 85 L188 97"/></g>
+  <g fill="#60a5fa"><path d="M400 100 Q355 165 400 190 Q445 165 400 100 Z"/></g>
+  <g stroke="#ef4444" stroke-width="7" fill="none"><path d="M655 100 L655 175"/><circle cx="655" cy="190" r="18" fill="#ef4444" stroke="none"/></g>
+  <g font-family="system-ui, sans-serif" fill="#1f2937" text-anchor="middle">
+    <text x="145" y="85" font-size="20" font-weight="600">Light</text><text x="145" y="385" font-size="16">Needed for photosynthesis</text>
+    <text x="400" y="85" font-size="20" font-weight="600">Water</text><text x="400" y="385" font-size="16">Needed for cell processes</text>
+    <text x="655" y="85" font-size="20" font-weight="600">Temperature</text><text x="655" y="385" font-size="16">Affects growth and survival</text>
+    <text x="400" y="470" font-size="19">Abiotic = non-living environmental factors</text>
+  </g>
+</svg>

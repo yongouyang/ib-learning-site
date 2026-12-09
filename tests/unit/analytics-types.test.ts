@@ -107,6 +107,19 @@ describe('analyticsEventSchema', () => {
     expect(accepted({ ...valid, value: Number.NaN })).toBe(false);
     expect(accepted({ ...valid, rating: 'unknown' })).toBe(false);
     expect(accepted({ ...valid, navigationType: 'unknown' })).toBe(false);
+    const navigationTiming = {
+      redirectCount: 0,
+      workerStartMs: 0,
+      fetchStartMs: 5,
+      dnsMs: 10,
+      connectMs: 20,
+      tlsMs: 15,
+      requestMs: 300,
+      responseMs: 5,
+      transferSizeBytes: 1000,
+    };
+    expect(accepted({ ...valid, navigationTiming })).toBe(true);
+    expect(accepted({ ...valid, navigationTiming: { ...navigationTiming, requestMs: -1 } })).toBe(false);
   });
 
   it('leaderboard events (D8): rejects bad scope, week key and action', () => {

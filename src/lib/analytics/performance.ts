@@ -11,6 +11,21 @@ export const PAGE_PERFORMANCE_NAVIGATION_TYPES = [
 
 export type PagePerformanceMetric = (typeof PAGE_PERFORMANCE_METRICS)[number];
 
+export const TTFB_TIMING_FIELDS = [
+  'redirectCount',
+  'workerStartMs',
+  'fetchStartMs',
+  'dnsMs',
+  'connectMs',
+  'tlsMs',
+  'requestMs',
+  'responseMs',
+  'transferSizeBytes',
+] as const;
+
+export type TtfbTimingField = (typeof TTFB_TIMING_FIELDS)[number];
+export type NavigationTiming = Record<TtfbTimingField, number>;
+
 export interface PagePerformanceEvent {
   name: string;
   props: Record<string, unknown>;
@@ -30,6 +45,15 @@ export interface PagePerformanceStats {
 
 type MetricStats = Partial<Record<PagePerformanceMetric, PagePerformanceStats>>;
 
+export interface TimingStats {
+  count: number;
+  p50: number;
+  p75: number;
+  p95: number;
+}
+
+type TtfbTimingStats = Partial<Record<TtfbTimingField, TimingStats>>;
+
 export interface PagePerformanceReport {
   samples: number;
   testEventsExcluded: number;
@@ -38,6 +62,10 @@ export interface PagePerformanceReport {
   byMetric: MetricStats;
   byNavigation: Record<string, MetricStats>;
   byPath: Record<string, MetricStats>;
+  ttfbTiming: {
+    overall: TtfbTimingStats;
+    byNavigation: Record<string, TtfbTimingStats>;
+  };
 }
 
 interface Sample {
@@ -46,6 +74,7 @@ interface Sample {
   rating: string;
   navigationType: string;
   path: string | null;
+  navigationTiming?: NavigationTiming;
 }
 
 function percentile(values: number[], fraction: number): number {
@@ -79,6 +108,31 @@ function addMetric(target: MetricStats, samples: Sample[]): void {
   }
 }
 
+function addTiming(target: TtfbTimingStats, samples: Sample[]): void {
+  for (const field of TTFB_TIMING_FIELDS) {
+    const values = samples
+      .map((sample) => sample.navigationTiming?.[field])
+      .filter((value): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0);
+    if (values.length === 0) continue;
+    target[field] = {
+      count: values.length,
+      p50: Math.round(percentile(values, 0.5)),
+      p75: Math.round(percentile(values, 0.75)),
+      p95: Math.round(percentile(values, 0.95)),
+    };
+  }
+}
+
+function timingFrom(props: Record<string, unknown>): NavigationTiming | undefined {
+  const timing = props.navigationTiming;
+  if (!timing || typeof timing !== 'object') return undefined;
+  const values = timing as Record<string, unknown>;
+  if (!TTFB_TIMING_FIELDS.every((field) => typeof values[field] === 'number' && Number.isFinite(values[field]) && values[field] >= 0)) {
+    return undefined;
+  }
+  return Object.fromEntries(TTFB_TIMING_FIELDS.map((field) => [field, values[field]])) as NavigationTiming;
+}
+
 export function buildPerformanceReport(events: PagePerformanceEvent[], pathLimit = 20, includeTest = false): PagePerformanceReport {
   const performanceEvents = events.filter((event) => event.name === 'page_performance');
   const includedEvents = includeTest ? performanceEvents : performanceEvents.filter((event) => event.test !== true);
@@ -100,6 +154,7 @@ export function buildPerformanceReport(events: PagePerformanceEvent[], pathLimit
       rating,
       navigationType,
       path: typeof event.urlPath === 'string' ? event.urlPath : null,
+      navigationTiming: timingFrom(event.props),
     });
   }
 
@@ -111,14 +166,20 @@ export function buildPerformanceReport(events: PagePerformanceEvent[], pathLimit
     byMetric: {},
     byNavigation: {},
     byPath: {},
+    ttfbTiming: { overall: {}, byNavigation: {} },
   };
   addMetric(report.byMetric, samples);
+  const ttfbSamples = samples.filter((sample) => sample.metric === 'TTFB');
+  addTiming(report.ttfbTiming.overall, ttfbSamples);
 
   const navigations = [...new Set(samples.map((sample) => sample.navigationType))].sort();
   for (const navigation of navigations) {
     const target: MetricStats = {};
     addMetric(target, samples.filter((sample) => sample.navigationType === navigation));
     report.byNavigation[navigation] = target;
+    const timingTarget: TtfbTimingStats = {};
+    addTiming(timingTarget, ttfbSamples.filter((sample) => sample.navigationType === navigation));
+    if (Object.keys(timingTarget).length > 0) report.ttfbTiming.byNavigation[navigation] = timingTarget;
   }
 
   const paths = [...new Set(samples.map((sample) => sample.path).filter((path): path is string => path !== null))]

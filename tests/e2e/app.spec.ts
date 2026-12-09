@@ -81,9 +81,9 @@ test.describe('Subject pages', () => {
     await expect(page.getByRole('heading', { name: 'Cell Structure & Microscopy' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Genetics, Inheritance & Variation' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Ecology & Ecosystems' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Ecosystems & Interdependence' })).toBeVisible();
     // The IGCSE 0610 block (wave 3c) renders alongside the KS3 topics.
     await expect(page.getByRole('heading', { name: 'Cell Structure, Specialisation & Magnification' })).toBeVisible();
-    // Should now show 11 topics after enrichment (was 5)
     const topicLinks = page.locator('a[href*="/biology/"]');
     await expect(topicLinks.first()).toBeVisible();
   });

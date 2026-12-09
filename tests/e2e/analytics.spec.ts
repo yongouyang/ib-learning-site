@@ -48,6 +48,12 @@ test.describe('analytics', () => {
     expect(performance?.props.value).toEqual(expect.any(Number));
     expect(performance?.props.rating).toMatch(/^(good|needs-improvement|poor)$/);
     expect(performance?.props.navigationType).toBe('navigate');
+    const ttfb = events.find((event) => event.name === 'page_performance' && event.props.metric === 'TTFB');
+    expect(ttfb?.props.navigationTiming).toMatchObject({
+      redirectCount: expect.any(Number),
+      requestMs: expect.any(Number),
+      responseMs: expect.any(Number),
+    });
   });
 
   test('runtime listeners ingest bounded anonymous error events', async ({ page }) => {
