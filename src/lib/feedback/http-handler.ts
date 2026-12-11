@@ -7,13 +7,13 @@ import {
 } from '../entitlements/features';
 import { getFeedbackDeps, type FeedbackDeps } from './deps';
 import {
+  enforceMarkDependencies,
   getFeedbackProvider,
   isFeedbackConfigured,
   markRequestSchema,
   markResultSchema,
   marksFromPerPoint,
   FeedbackNotConfiguredError,
-  type MarkResult,
 } from './index';
 import { aiMarkMonthKey, aiMarkResetAt } from './types';
 
@@ -181,7 +181,7 @@ export async function handleFeedbackPost(
     );
   }
 
-  // 5. Provider call + result validation (unchanged).
+  // 5. Provider call + result validation.
   // Test-mode injection: only with the dummy provider (never production).
   let rawResult: unknown;
   if (deps.testMode && process.env.FEEDBACK_PROVIDER === 'dummy' && _testResponse !== undefined) {
@@ -201,7 +201,8 @@ export async function handleFeedbackPost(
   }
 
   // Validate the result shape (same schema for provider output and injections)
-  // and enforce the contract: one entry per markscheme point, marks recomputed.
+  // and enforce the contract: one entry per markscheme point, marks recomputed,
+  // and A awards withheld when their nearest preceding M point was not awarded.
   const parsedResult = markResultSchema.safeParse(rawResult);
   if (!parsedResult.success || parsedResult.data.perPoint.length !== request.markscheme.length) {
     const status = deps.testMode && _testResponse !== undefined ? 400 : 502;
@@ -211,9 +212,9 @@ export async function handleFeedbackPost(
     );
   }
 
-  const result: MarkResult = {
+  const result = enforceMarkDependencies({
     ...parsedResult.data,
     marks: marksFromPerPoint(parsedResult.data),
-  };
+  });
   return withCookie(json(result), auth.refreshCookie);
 }

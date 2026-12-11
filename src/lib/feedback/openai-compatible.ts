@@ -1,4 +1,5 @@
-import { markResultSchema, type FeedbackProvider, type MarkRequest, type MarkResult } from './types';
+import { enforceMarkDependencies, markResultSchema, type FeedbackProvider, type MarkRequest, type MarkResult } from './types';
+import { parseProviderJson } from '../provider-json';
 
 interface OpenAICompatibleOptions {
   apiKey: string;
@@ -11,11 +12,13 @@ const SYSTEM_PROMPT = `You are a strict but fair exam marker for a student learn
 
 Rules:
 - Award each markscheme point INDEPENDENTLY — one point per array entry, in the same order.
-- Points prefixed M (method) require the correct method/approach; points prefixed A (accuracy) require a correct final value AND may only be awarded if the associated method is present; points prefixed B are independent facts/content points.
+- Points prefixed M (method) require the correct method/approach to be SHOWN in the student's answer. Never infer an unwritten method from a correct final answer.
+- Points prefixed A (accuracy) require a correct final value AND the nearest preceding M point must be awarded. If that method is absent or not awarded, the A point must not be awarded.
+- Points prefixed B are independent facts/content points.
 - Judge the student's answer, not its presentation. Ignore spelling/grammar unless the meaning is unclear.
 - For each point, give a one-sentence comment (max 280 chars) explaining the award decision.
 - End with brief overall feedback (max 1000 chars): what was good, what to revise.
-- Respond ONLY with a JSON object of this exact shape, no prose around it:
+- Respond ONLY with a JSON object of this exact shape, no prose around it. The response MUST begin exactly with {"perPoint":[ and MUST preserve that complete key and opening bracket:
 {"perPoint":[{"point":"<the markscheme point>","awarded":true,"comment":"..."}],"feedback":"..."}
 Do not include a "marks" field — it is computed server-side.`;
 
@@ -60,9 +63,11 @@ export class OpenAICompatibleProvider implements FeedbackProvider {
 
   private parse(content: string): MarkResult | null {
     try {
-      const json = JSON.parse(content);
+      const trimmed = content.trim();
+      const repairable = trimmed.startsWith('{"point":') ? `{"perPoint":[${trimmed}` : trimmed;
+      const json = parseProviderJson(repairable) as Record<string, unknown>;
       const result = markResultSchema.safeParse({ marks: 0, ...json });
-      return result.success ? result.data : null;
+      return result.success ? enforceMarkDependencies(result.data) : null;
     } catch {
       return null;
     }

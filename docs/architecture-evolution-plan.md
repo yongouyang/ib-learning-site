@@ -619,10 +619,10 @@ page_performance:
 
 # User journey events (custom)
 quiz_started:
-  subjectId, topicId, source: "topic_page" | "diagnostic" | "mixed_review" | "ladder" | "custom_test", attemptId?, kind?
+  subjectId, topicId, source: "topic_page" | "diagnostic" | "mixed_review" | "ladder" | "custom_test", attemptId?, kind?, sourceTopicId?
 
 quiz_question_answered:
-  subjectId, topicId, source, attemptId?, questionNumber, totalCount, correct: boolean
+  subjectId, topicId, source, attemptId?, questionNumber, totalCount, correct: boolean, sourceTopicId?
 
 quiz_completed:
   subjectId, topicId, attemptId?, correctCount, totalCount, durationSeconds

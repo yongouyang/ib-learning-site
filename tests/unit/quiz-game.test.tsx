@@ -239,6 +239,31 @@ describe('QuizGame onNewSet', () => {
 });
 
 
+describe('QuizGame custom-test analytics', () => {
+  it('attributes the first shuffled question and each answer to its source topic', async () => {
+    const user = userEvent.setup();
+    vi.mocked(trackEvent).mockClear();
+    render(
+      <QuizGame
+        questions={[questions[0]]}
+        backHref="/back"
+        onComplete={vi.fn()}
+        analytics={{ subjectId: 'math', topicId: 'custom-test', source: 'custom_test' }}
+        getSourceTopicId={() => 'math-source-topic'}
+      />
+    );
+
+    expect(trackEvent).toHaveBeenCalledWith('quiz_started', expect.objectContaining({
+      topicId: 'custom-test', sourceTopicId: 'math-source-topic', kind: 'initial',
+    }));
+    await user.click(screen.getAllByRole('button')[0]);
+    expect(trackEvent).toHaveBeenCalledWith('quiz_question_answered', expect.objectContaining({
+      topicId: 'custom-test', sourceTopicId: 'math-source-topic', questionNumber: 1, correct: false,
+    }));
+  });
+});
+
+
 describe('QuizGame mistake review', () => {
   it('reviews the selected answer and retries only mistakes', async () => {
     const user = userEvent.setup();

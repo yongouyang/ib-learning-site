@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { handleAiHelpPost } from '@/lib/ai-help/http-handler';
-import { OpenAICompatibleHelpProvider } from '@/lib/ai-help/openai-compatible';
+import { OpenAICompatibleHelpProvider, normalizeHelpNotation } from '@/lib/ai-help/openai-compatible';
 import { AI_HELP_FREE_MONTHLY_QUOTA, type AiHelpRequest } from '@/lib/ai-help/types';
 import { InMemoryFeedbackStorage } from '@/lib/feedback/dummy';
 import type { FeedbackDeps } from '@/lib/feedback/deps';
@@ -110,5 +110,33 @@ describe('AI help', () => {
       usage: { inputTokens: 500, outputTokens: 40, totalTokens: 540 },
     });
     vi.unstubAllGlobals();
+  });
+
+  it('normalizes unsupported provider delimiters to the one inline-math grammar', () => {
+    expect(normalizeHelpNotation('Use \\(3\\,462\\), then \\[x + 1\\].')).toBe('Use $3\\,462$, then $x + 1$.');
+  });
+
+  it('repairs single-backslash LaTeX escapes inside provider JSON', async () => {
+    const content = String.raw`{"help":"Use $3\,462$ and $x\^2$."}`;
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      choices: [{ message: { content } }],
+    })));
+    vi.stubGlobal('fetch', fetchMock);
+    const provider = new OpenAICompatibleHelpProvider({ apiKey: 'test', model: 'test-model', baseUrl: 'https://provider.test/v1' });
+    const result = await provider.help(BODY, { topicTitle: 'Calculations', year: 7, notes: 'Place value.' });
+    expect(result.help).toBe(String.raw`Use $3\,462$ and $x\^2$.`);
+  });
+
+  it('requires dollar delimiters and a non-revealing hint in the provider prompt', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      choices: [{ message: { content: '{"help":"Check the place-value columns."}' } }],
+    })));
+    vi.stubGlobal('fetch', fetchMock);
+    const provider = new OpenAICompatibleHelpProvider({ apiKey: 'test', model: 'test-model', baseUrl: 'https://provider.test/v1' });
+    await provider.help({ ...BODY, action: 'hint' }, { topicTitle: 'Angles', year: 7, notes: 'Reflex angles are over 180 degrees.' });
+    const requestBody = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    expect(requestBody.messages[0].content).toContain('use ONLY $...$ delimiters');
+    expect(requestBody.messages[0].content).toContain('\\(...\\)');
+    expect(requestBody.messages[1].content).toContain('Do not state or imply the correct choice or value');
   });
 });

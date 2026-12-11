@@ -75,6 +75,14 @@ describe('analyticsEventSchema', () => {
     expect(analyticsEventSchema.safeParse(envelope({ name: 'quiz_started', props })).success).toBe(true);
   });
 
+  it('accepts bounded source topics for custom tests without requiring them for old clients', () => {
+    const started = { ...validProps.quiz_started, topicId: 'custom-test', source: 'custom_test', sourceTopicId: 'math-yr7-decimals' };
+    const answered = { ...validProps.quiz_question_answered, topicId: 'custom-test', source: 'custom_test', sourceTopicId: 'math-yr7-decimals' };
+    expect(analyticsEventSchema.safeParse(envelope({ name: 'quiz_started', props: started })).success).toBe(true);
+    expect(analyticsEventSchema.safeParse(envelope({ name: 'quiz_question_answered', props: answered })).success).toBe(true);
+    expect(analyticsEventSchema.safeParse(envelope({ name: 'quiz_started', props: { ...started, sourceTopicId: 'not a topic id' } })).success).toBe(false);
+  });
+
   it('rejects an unknown event name', () => {
     expect(analyticsEventSchema.safeParse(envelope({ name: 'nope' })).success).toBe(false);
   });

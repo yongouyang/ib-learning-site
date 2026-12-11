@@ -81,17 +81,31 @@ export function metaForTierHub(tier: TierKey): Metadata {
   return hubMeta(tierHubPath(tier), `${label} revision`, description);
 }
 
+export function tierSubjectSummary(tier: TierKey, subjectId: string, count: number): string {
+  if (subjectId === 'chemistry' && tier === 'igcse') {
+    return 'Revise Cambridge IGCSE Chemistry 0620 with illustrated notes, flashcards and quizzes on chemical analysis, ion tests, bonding, reactions and more.';
+  }
+  if (subjectId === 'chemistry' && tier === 'ks3') {
+    return 'KS3 Chemistry revision for Years 7–9: chemical reactions, separation techniques, ion tests and more, with illustrated notes, flashcards and marked quizzes.';
+  }
+  if (subjectId === 'math' && tier === 'ks3') {
+    return 'KS3 Maths revision for Years 7–9 with illustrated notes, flashcards and quizzes, plus Year 7 and Year 8 practice tests and free-response papers.';
+  }
+  const hub = tierSubject(tier, subjectId);
+  const seo = subjectSeoName(hub?.subject.name ?? subjectId);
+  return tier === 'ks3'
+    ? `${count} KS3 ${seo} topics — illustrated notes, flashcards and a marked quiz on every topic.`
+    : tier === 'igcse'
+      ? `${count} IGCSE ${seo} topics — illustrated notes, flashcards and a marked quiz on every topic.`
+      : `${count} IB DP ${seo} topics — illustrated notes, flashcards and practice questions with worked answers.`;
+}
+
 /** /ks3/<subjectId> | /igcse/<subjectId> | /ibdp/<subjectId> — tier×subject hub ("KS3 Maths"). Undefined when the subject has no topics in the tier (→ no route). */
 export function metaForTierSubject(tier: TierKey, subjectId: string): Metadata | undefined {
   const hub = tierSubject(tier, subjectId);
   if (!hub) return undefined;
   const label = TIERS[tier].label;
   const seo = subjectSeoName(hub.subject.name);
-  const description =
-    tier === 'ks3'
-      ? `${hub.topics.length} KS3 ${seo} topics — illustrated notes, flashcards and a marked quiz on every topic. Free to start.`
-      : tier === 'igcse'
-        ? `${hub.topics.length} IGCSE ${seo} topics — illustrated notes, flashcards and a marked quiz on every topic. Free to start.`
-        : `${hub.topics.length} IB DP ${seo} topics — illustrated notes, flashcards and practice questions with worked answers. Free to start.`;
+  const description = `${tierSubjectSummary(tier, subjectId, hub.topics.length)} Free to start.`;
   return hubMeta(tierSubjectPath(tier, hub.subject.id), `${label} ${seo}`, description);
 }

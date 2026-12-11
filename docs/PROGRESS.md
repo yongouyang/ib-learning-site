@@ -4,6 +4,33 @@
 
 ---
 
+## 2026-12-10 — Round 1 AI, funnel and discovery follow-up
+Git HEAD: `a801daf` (develop, tree dirty: follow-up + prior entries)
+Done: tightened AI M/A marking policy, provider JSON repair and help notation/hints; added repeatable live marking evaluation. Added custom-test source-topic events and session/per-topic funnel reports. Revised chemistry hub/topic discovery copy; added measured Year 7/8 maths test links, year-prefilled builders and clearer exams copy. No topic/question/paper count changes.
+Verified: registry/content 0/0, 1884 unit, tsc, lint 0 errors (35 baseline), 11 Lambdas. Static 436 URLs + sitemap/leak PASS. Desktop full 166 passed/4 skipped; its one wrong test expectation was corrected, final custom-test 5/5 and exams/SEO 19/19 PASS. iPhone 154/17 skipped, iPad 155/16, journeys 319 PASS. Live marking 32/32 with 28/28 determinate agreements; help 12/12. Forty UX shots reviewed; one copy finding fixed and rechecked, no findings/waivers.
+Next: commit/push when requested and deploy through CI; collect attributed funnels, assessment CTA use, real AI outcomes and fresh Search Console data before selecting Round 2 topics.
+Notes: borderline biology marking remains variable and documented; real-learner AI quality is still unmeasured. No production writes, deploy or local Terraform apply.
+
+---
+
+## 2026-12-10 — Round 1 content evidence and live AI baseline
+Git HEAD: `a801daf` (develop, tree dirty: Round 1 docs + prior deployment entry)
+Done: reviewed 30/90-day production funnels and raw attempt aggregates, Search Console, 12 live AI-help outputs and 29 live marking calls. Recorded results in `content-gap-roadmap.md` and `ai-feedback.md`.
+Verified: 21 linked attempts came from only 3 sessions; 12 answered question 1 and 6 completed, so no general abandonment inference. Search (9 Sep–8 Dec): 19 clicks / 1.13K impressions; chemistry and assessment intent lead. Help facts were correct but `\(...\)` rendering and an over-revealing hint failed review. Answer-only maths marking varied across 2/1/0 marks.
+Next: fix and rerun AI marking/help calibration; add source-topic funnel detail for custom tests; review existing chemistry discovery/content and Y7/Y8 assessment entry points before Round 2 depth work.
+Notes: no production writes, content changes or local Terraform apply. Real-user AI quality remains unmeasured: one 90-day help request failed login; no successful marking/help events. Search groupings are non-exclusive and directional.
+
+---
+
+## 2026-12-10 — Biology and navigation diagnostics released
+Git HEAD: `a801daf` (develop + main, tree dirty: this deployment entry)
+Done: committed/pushed `a801daf`, deployed through DEV CI/CD 48336537313, then fast-forwarded main and deployed through PROD CI/CD 48340185050. Released 304 topics / 5,212 questions, the offline reconnect fix, mobile overflow/test fixes and TTFB phase diagnostics.
+Verified: both CI runs passed build, security, all e2e/illustration jobs, deploy smoke and live SEO. DEV and PROD serve `a801daf`; public Ecosystems study renders seven illustrations and its quiz four choices without overflow. Live TTFB posts returned 204 and raw DEV/PROD rows persisted `navigationTiming`; the analysis command reports their phase percentiles. Progress and analytics health are OK.
+Next: collect fresh real-user TTFB phase data before changing cache or performance code; resume live AI quality and first-question funnel review.
+Notes: QA telemetry is marked `test=true` and excluded by default. Reconnect coverage used five real-route local browser runs plus full static/dev suites, not a disposable live-account offline test. No local Terraform apply.
+
+---
+
 ## 2026-12-09 — Biology release, reconnect sync and navigation diagnostics
 Git HEAD: `62229da` (develop, tree dirty: Biology, sync/telemetry fixes, tests and docs)
 Done: carried the 304-topic / 5,212-question Year 7 Biology batch forward; fixed the reconnect race where an online event during an in-flight sync waited for backoff, with unit and repeated browser regressions. Rewrote `math-dp-ai-functions` q19 to preserve piecewise evaluation without 320px overflow. Made mobile breadcrumb checks wait for exactly one settled nav. Added optional bounded TTFB redirect/worker/DNS/connect/TLS/request/response/transfer phases, report percentiles, schema coverage and privacy/design docs; no cache policy change.

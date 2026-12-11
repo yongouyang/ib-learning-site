@@ -46,6 +46,7 @@ export {
   markRequestSchema,
   markResultSchema,
   marksFromPerPoint,
+  enforceMarkDependencies,
   MAX_STUDENT_ANSWER_LENGTH,
   MAX_MARKS_PER_QUESTION,
 } from './types';

@@ -34,7 +34,7 @@ async function main(): Promise<void> {
 
   console.log(JSON.stringify({
     window: { days, from: from.slice(0, 10), to: to.slice(0, 10), host },
-    note: 'bySource/byDevice contain attempt-linked journeys only. Legacy tab/topic groups remain separate. Marked automation is excluded by default (--include-test overrides); unmarked legacy QA cannot be removed retroactively.',
+    note: 'bySource/byDevice contain attempt-linked journeys only. byTopic is non-exclusive for multi-topic tests and includes only source topics present in the events. Legacy tab/topic groups remain separate. Marked automation is excluded by default (--include-test overrides); unmarked legacy QA cannot be removed retroactively.',
     ...buildQuizFunnel(events, includeTest),
   }, null, 2));
 }

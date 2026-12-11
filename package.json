@@ -27,6 +27,7 @@
     "audit:ai:markscheme-coverage": "tsx scripts/audit-content-ai.ts --mode=markscheme-coverage",
     "audit:ai:answerkeys": "tsx scripts/audit-content-ai.ts --mode=answerkey --sample=30",
     "evaluate:ai-help": "tsx scripts/evaluate-ai-help.ts",
+    "evaluate:ai-marking": "tsx scripts/evaluate-ai-marking.ts",
     "generate:registry": "tsx scripts/generate-registry.ts",
     "generate:sitemaps": "tsx scripts/generate-sitemaps.ts",
     "check:sitemaps": "tsx scripts/generate-sitemaps.ts --check",

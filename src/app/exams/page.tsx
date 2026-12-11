@@ -14,8 +14,8 @@ import { pageMeta } from '@/lib/seo/page-meta';
  */
 export const metadata: Metadata = pageMeta({
   path: '/exams',
-  title: 'Mock exams & revision ladder',
-  description: 'Timed mock exams, a five-level revision ladder and free-response practice papers with tick-point mark schemes and model answers — for KS3, IGCSE and IB DP. Levels 1–2 and the first paper set per course are free.',
+  title: 'Practice tests & mock exams',
+  description: 'Year 7 and Year 8 maths tests, timed mock exams, revision ladders and free-response papers with mark schemes and model answers for KS3, IGCSE and IB DP.',
 });
 import { LockedFeature } from '@/components/LockedFeature';
 import { splitPaperSetsByAccess } from '@/lib/entitlements/exam-access';
@@ -29,8 +29,8 @@ export default function ExamsPage() {
     <div className="max-w-2xl mx-auto px-4 py-6">
       <Breadcrumbs items={[{ href: '/', label: 'Home' }, { label: 'Mock Exams' }]} currentAsHeading />
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
-        Timed practice papers — one countdown for the whole paper, unanswered questions
-        count as incorrect when time runs out. All papers are non-calculator.
+        Start with a Year 7 or Year 8 maths paper, or choose another course below.
+        Non-calculator timed papers use one countdown; unanswered questions count as incorrect.
       </p>
 
       {/* Cross-link to Diagnostics — natural pair: diagnose weak areas → practice with exams.

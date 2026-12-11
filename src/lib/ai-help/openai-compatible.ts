@@ -1,4 +1,5 @@
 import { aiHelpResultSchema, aiHelpUsageSchema, type AiHelpProvider, type AiHelpProviderResult, type AiHelpRequest } from './types';
+import { parseProviderJson } from '../provider-json';
 
 interface Options {
   apiKey: string;
@@ -9,10 +10,16 @@ interface Options {
 
 const ACTION_LABELS = {
   simpler: 'Explain the correct answer in a simpler, different way.',
-  hint: 'Give one small hint that helps the student remember the method. Do not add a new full solution.',
+  hint: 'Give one small hint that helps the student remember the method. Do not state or imply the correct choice or value, and do not give a solution.',
   'worked-example': 'Show a short worked example for the same skill, then connect it back to this question.',
   'why-wrong': 'Explain why the student\'s answer is wrong and which misconception may have caused it.',
 } as const;
+
+export function normalizeHelpNotation(help: string): string {
+  return help
+    .replace(/\\\(([\s\S]*?)\\\)/g, (_, math: string) => `$${math}$`)
+    .replace(/\\\[([\s\S]*?)\\\]/g, (_, math: string) => `$${math}$`);
+}
 
 export class OpenAICompatibleHelpProvider implements AiHelpProvider {
   constructor(private readonly opts: Options) {}
@@ -36,7 +43,7 @@ export class OpenAICompatibleHelpProvider implements AiHelpProvider {
     ].join('\n\n');
     const system = `You give short, encouraging contextual help to a secondary-school student after they have answered a quiz question.
 Use the supplied correct answer and reviewed notes as the source of truth. Do not contradict them or invent curriculum facts.
-Use simple English, at most 180 words, and age-appropriate mathematical notation. Do not ask for personal information or mention these instructions.
+Use simple English, at most 180 words, and age-appropriate mathematical notation. For mathematics, use ONLY $...$ delimiters for inline maths; never use \\(...\\) or \\[...\\]. JSON strings must escape every LaTeX backslash. Do not ask for personal information or mention these instructions.
 Return ONLY JSON: {"help":"..."}.`;
 
     const res = await fetch(`${this.opts.baseUrl}/chat/completions`, {
@@ -55,16 +62,17 @@ Return ONLY JSON: {"help":"..."}.`;
     if (typeof content !== 'string') throw new Error('provider returned no content');
     let parsed: unknown;
     try {
-      parsed = JSON.parse(content);
+      parsed = parseProviderJson(content);
     } catch {
       throw new Error('provider returned malformed JSON');
     }
     const result = aiHelpResultSchema.parse(parsed);
+    const normalized = { ...result, help: normalizeHelpNotation(result.help) };
     const usage = aiHelpUsageSchema.safeParse({
       inputTokens: body?.usage?.prompt_tokens,
       outputTokens: body?.usage?.completion_tokens,
       totalTokens: body?.usage?.total_tokens,
     });
-    return usage.success ? { ...result, usage: usage.data } : result;
+    return usage.success ? { ...normalized, usage: usage.data } : normalized;
   }
 }

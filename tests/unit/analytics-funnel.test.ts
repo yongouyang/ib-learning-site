@@ -30,6 +30,7 @@ describe('quiz funnel', () => {
       reachedFirstQuestion: 2,
       completed: 1,
       completionRate: 50,
+      uniqueSessions: 2,
       furthestQuestion: { '1': 1, '3': 1 },
     });
     expect(result.byDevice.iPhone.completed).toBe(1);
@@ -52,6 +53,37 @@ describe('quiz funnel', () => {
       completed: 1,
     });
     expect(result.legacyByDevice.iPhone.completed).toBe(1);
+  });
+
+  it('attributes custom-test starts and answers to source topics without inventing missing topic data', () => {
+    const result = buildQuizFunnel([
+      event('quiz_started', { attemptId: 'a1', source: 'custom_test', topicId: 'custom-test', sourceTopicId: 'math-1' }),
+      event('quiz_question_answered', { attemptId: 'a1', source: 'custom_test', topicId: 'custom-test', sourceTopicId: 'math-1', questionNumber: 1, correct: false }),
+      event('quiz_question_answered', { attemptId: 'a1', source: 'custom_test', topicId: 'custom-test', sourceTopicId: 'math-2', questionNumber: 2, correct: true }),
+      event('quiz_started', { attemptId: 'a2', source: 'custom_test', topicId: 'custom-test', sourceTopicId: 'math-1' }, { sessionId: 'tab-2', s: '2026-11-09#1001#event' }),
+      event('quiz_started', { attemptId: 'unattributed', source: 'custom_test', topicId: 'custom-test' }, { sessionId: 'tab-3', s: '2026-11-09#1002#event' }),
+    ]);
+
+    expect(result).toMatchObject({ attempts: 3, uniqueSessions: 3, linkedSessions: 3, legacySessions: 0 });
+    expect(result.byTopic['math-1']).toEqual({
+      attempts: 2,
+      uniqueSessions: 2,
+      startedFirst: 2,
+      firstQuestionAnswered: 1,
+      firstQuestionCorrect: 0,
+      answeredQuestions: 1,
+      incorrectQuestions: 1,
+    });
+    expect(result.byTopic['math-2']).toEqual({
+      attempts: 1,
+      uniqueSessions: 1,
+      startedFirst: 0,
+      firstQuestionAnswered: 0,
+      firstQuestionCorrect: 0,
+      answeredQuestions: 1,
+      incorrectQuestions: 0,
+    });
+    expect(result.byTopic['custom-test']).toBeUndefined();
   });
 
   it('excludes marked automation by default and can include it explicitly', () => {

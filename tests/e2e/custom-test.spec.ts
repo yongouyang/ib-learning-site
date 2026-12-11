@@ -1,6 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { completeQuiz } from './quiz-session';
 
+test('opens a year-specific maths test from the KS3 hub', async ({ page }) => {
+  await page.goto('/ks3/math');
+  await expect(page.getByRole('heading', { name: 'Year 7 & Year 8 maths tests' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Year 8 practice paper' })).toHaveAttribute('href', '/exams/math-y8/paper-1');
+  await page.getByRole('link', { name: 'Build a Year 7 test' }).click();
+  await expect(page).toHaveURL('/custom-test?year=7');
+  await expect(page.getByLabel('Year group or course')).toHaveValue('7');
+});
+
+
 test('builds a scoped test and measures its complete review and retry funnel', async ({ page }) => {
   const events: Array<{ name: string; props: Record<string, unknown> }> = [];
   await page.route('**/api/analytics/event', async (route) => {
@@ -24,8 +34,10 @@ test('builds a scoped test and measures its complete review and retry funnel', a
   const start = events.find((event) => event.name === 'quiz_started');
   const completion = events.find((event) => event.name === 'quiz_completed');
   expect(start?.props.attemptId).toEqual(expect.any(String));
+  expect(['math-yr7-angles', 'math-fractions-1']).toContain(start?.props.sourceTopicId);
   expect(completion?.props.attemptId).toBe(start?.props.attemptId);
   expect(events.filter((event) => event.name === 'quiz_question_answered').every((event) => event.props.attemptId === start?.props.attemptId)).toBe(true);
+  expect(events.filter((event) => event.name === 'quiz_question_answered').every((event) => ['math-yr7-angles', 'math-fractions-1'].includes(String(event.props.sourceTopicId)))).toBe(true);
 
   await page.getByRole('button', { name: /Review answers/ }).click();
   await expect(page.getByText('Correct answer:').first()).toBeVisible();

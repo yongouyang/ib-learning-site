@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { TIERS, STUDY_PATH, tierHubPath } from '@/lib/seo/curriculum';
 import { subjectSeoName } from '@/lib/seo/meta';
-import { metaForTierSubject, tierSubject, tierSubjects } from '@/lib/seo/hubs';
+import { metaForTierSubject, tierSubject, tierSubjectSummary, tierSubjects } from '@/lib/seo/hubs';
 import { groupTopicsByStage } from '@/lib/topic-groups';
 import InlineMath from '@/components/InlineMath';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -42,7 +42,7 @@ export default async function IgcseSubjectHubPage(props: { params: Promise<{ sub
         currentAsHeading
       />
       <p className="text-base text-gray-600 dark:text-gray-400 mb-6">
-        {hub.topics.length} International GCSE {subjectSeoName(hub.subject.name)} topics, in syllabus order — open one to start studying.
+        {tierSubjectSummary('igcse', subjectId, hub.topics.length)}
       </p>
       <div className="space-y-6">
         {groups.map((group) => (

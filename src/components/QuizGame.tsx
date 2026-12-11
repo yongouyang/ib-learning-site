@@ -64,6 +64,7 @@ interface QuizGameProps {
   /** Draw new questions practising the same skills as the supplied mistakes. */
   onSimilarQuestions?: (mistakes: Question[]) => void;
   getHelpContext?: (question: Question) => { subjectId: SubjectId; topicId: string };
+  getSourceTopicId?: (question: Question) => string;
   onContinue?: { label: string; onClick: () => void };
   onBack?: () => void;
 }
@@ -90,6 +91,7 @@ export default function QuizGame({
   accessibleTitle = 'Practice test',
   onSimilarQuestions,
   getHelpContext,
+  getSourceTopicId,
   onContinue,
   onBack,
 }: QuizGameProps) {
@@ -116,15 +118,19 @@ export default function QuizGame({
   const attemptIdRef = useRef('');
   const startedAtRef = useRef(0);
   const mountedRef = useRef(false);
+  const initialQuestionRef = useRef(sessionQuestions[0]);
   const helpedSkillsRef = useRef(new Map<string, { action: AiHelpAction; subjectId: SubjectId; topicId: string }>());
   const analyticsSubject = analytics?.subjectId;
   const analyticsTopic = analytics?.topicId;
   const analyticsSource = analytics?.source;
 
-  const startSession = useCallback((kind: 'initial' | 'mistakes' | 'all') => {
+  const startSession = useCallback((kind: 'initial' | 'mistakes' | 'all', firstQuestion?: Question) => {
     const attemptId = randomSeed();
     attemptIdRef.current = attemptId;
     startedAtRef.current = Date.now();
+    const sourceTopicId = analyticsSource === 'custom_test' && firstQuestion
+      ? getSourceTopicId?.(firstQuestion)
+      : undefined;
     if (analyticsSubject && analyticsTopic && analyticsSource) {
       trackEvent('quiz_started', {
         subjectId: analyticsSubject,
@@ -132,15 +138,16 @@ export default function QuizGame({
         source: analyticsSource,
         attemptId,
         kind,
+        ...(sourceTopicId ? { sourceTopicId } : {}),
       });
     }
     return attemptId;
-  }, [analyticsSubject, analyticsTopic, analyticsSource]);
+  }, [analyticsSubject, analyticsTopic, analyticsSource, getSourceTopicId]);
 
   useEffect(() => {
     if (mountedRef.current) return;
     mountedRef.current = true;
-    startSession('initial');
+    startSession('initial', initialQuestionRef.current);
   }, [startSession]);
 
   useEffect(() => {
@@ -185,6 +192,7 @@ export default function QuizGame({
     };
     setResults((current) => [...current, result]);
     if (analyticsSubject && analyticsTopic && analyticsSource) {
+      const sourceTopicId = analyticsSource === 'custom_test' ? getSourceTopicId?.(question) : undefined;
       trackEvent('quiz_question_answered', {
         subjectId: analyticsSubject,
         topicId: analyticsTopic,
@@ -193,6 +201,7 @@ export default function QuizGame({
         questionNumber: position,
         totalCount: sessionQuestions.length,
         correct,
+        ...(sourceTopicId ? { sourceTopicId } : {}),
       });
     }
     const helped = helpedSkillsRef.current.get(groupKeyOf(question));
@@ -201,10 +210,10 @@ export default function QuizGame({
       helpedSkillsRef.current.delete(groupKeyOf(question));
     }
     onQuestionResult?.(question.id, correct, position, sessionQuestions.length, result);
-  }, [analyticsSubject, analyticsTopic, analyticsSource, answerMode, onQuestionResult, sessionQuestions.length]);
+  }, [analyticsSubject, analyticsTopic, analyticsSource, answerMode, getSourceTopicId, onQuestionResult, sessionQuestions.length]);
 
   const resetSession = (nextQuestions: Question[], kind: 'mistakes' | 'all') => {
-    const attemptId = startSession(kind);
+    const attemptId = startSession(kind, nextQuestions[0]);
     setSessionKind(kind);
     setSessionQuestions(nextQuestions);
     setResults([]);

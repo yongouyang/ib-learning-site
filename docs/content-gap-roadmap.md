@@ -131,6 +131,16 @@ flashcard sessions. These signals selected `math-y8`, `math-dp-ai`, `chin-ks3` a
 They remain small, session-clustered and potentially test-contaminated, not evidence of market
 size or paid conversion.
 
+## Round 1 evidence review (2026-12-10)
+
+Read-only production analytics (11 Nov–10 Dec) found **21 attempt-linked journeys plus one legacy group**. Of the linked attempts, **12 answered question 1 and 6 completed**; topic-page quizzes were 2/5 first answers and 1/5 completions, custom tests 5/10 and 2/10, vocabulary quizzes 5/6 and 3/6. These are **not cohort conversion rates**: all 21 attempts sit in just **three sessions**, the five no-answer maths custom-test starts share one session, and every linked attempt is desktop-classified. Custom-test events also use only `topicId: "custom-test"`, so the actual source topic of an unanswered or incorrect question is unavailable. Do not rank content defects from these numbers; add bounded source-topic detail and accumulate more independent sessions first.
+
+The 90-day production stream contains one AI-help request, rejected as `login_required`, and no successful AI-help or AI-marking events. The synthetic live baseline and its marking-variance findings are recorded in `docs/ai-feedback.md`; there is no real-user helpfulness, retry-outcome or cost verdict yet.
+
+**Round 1 follow-up implemented (2026-12-10):** AI marking now requires shown M-method working and enforces nearest-preceding-M dependencies for A marks; repeatable live marking cases, provider JSON repairs, math-notation normalisation and non-revealing hint prompts address every observed baseline failure class. Custom-test starts/answers carry optional bounded source-topic IDs, and the funnel reports independent sessions plus per-topic first-answer/correctness counts. Discovery work stayed on existing surfaces: chemistry hub copy plus four reviewed topic descriptions target the measured query clusters, `/ks3/math` adds analytics-tagged Year 7/8 custom-test and paper links, `/custom-test?year=7|8|9` preselects the requested year, and `/exams` copy names those assessment routes. No topic, question or paper counts changed. Deployment and fresh usage/Search Console measurement are the next evidence gate; they do not justify another authoring wave by themselves.
+
+Search Console is now connected. For **9 Sep–8 Dec 2026**, Web search reports **19 clicks / 1.13K impressions / 1.7% CTR / average position 27.1**. Non-exclusive query groupings over all 148 visible queries: chemistry **75 queries / 173 impressions**, maths **36 / 56**, DP/IB **17 / 38**, biology **14 / 25**, ICT **5 / 24**. Assessment-intent wording (test/exam/assessment/paper/quiz/worksheet/question/diagnostic/mock) accounts for **67 queries / 110 impressions**. The largest query is `igcse chemistry` (**42 impressions, 0 clicks, position 64.1**); repeated long-tail demand clusters around ion tests, separation, chemical reactions and Year 7/8 maths assessment. This favours improving discovery and query fit of **existing** chemistry and assessment pages, not another automatic topic or paper wave. It does not establish market size or paid demand.
+
 ## Targeted IGCSE wave — Chemistry 0620 (implemented 2026-11-03)
 
 **Implementation result:** added all three topics at the full standard with one reviewed SVG
@@ -188,11 +198,12 @@ wave is planned. DP sciences and further 0580 maths remain deferred until demand
 
 | # | Item | Size | Why first / what it depends on |
 |---|---|---|---|
-| 1 | **Maths + mixed-review completion investigation, then discovery measurement** | small UX/analytics investigation | Locate abandonment in the two largest start buckets and obtain Search Console data before funding another large wave |
-| 2 | **Ship and evaluate the current illustration pilot** | 20 topics / 40 figures, done | All figures reviewed; expand only if the live pilot proves useful |
-| 3 | **Evaluate the two set-3 batches before another** | usage review | 11 courses remain, but current paper usage is too low to justify a blanket programme; require fresh demand evidence |
-| 4 | **Chemistry 0620 wave done; assess Biology 0610 only after discovery review** | usage review, then per-subject plan | Chemistry shipped 2026-11-03; no current science demand signal, so do not launch the larger Biology wave automatically |
-| 5 | DP sciences / further 0580 maths waves | open | Deferred: no measured demand and no Search Console evidence |
+| 1 | **Deploy the Round 1 fixes, then collect attributed funnel and real AI usage** | deployment + measurement | Calibration, source-topic funnels and discovery changes are implemented; fresh independent sessions remain the evidence gate |
+| 2 | **Evaluate the existing-chemistry and Y7/Y8 assessment changes before more content** | CTA/funnel + Search Console review | Compare query fit, CTA use and first-question behaviour before selecting Round 2 topics |
+| 3 | **Ship and evaluate the current illustration pilot** | 20 topics / 40 figures, done | All figures reviewed; expand only if the live pilot proves useful |
+| 4 | **Evaluate the two set-3 batches before another** | usage review | 11 courses remain, but current paper usage is too low to justify a blanket programme; require fresh demand evidence |
+| 5 | **Assess Biology 0610 only after the chemistry/discovery pass** | usage review, then per-subject plan | Chemistry has the larger measured search cluster; do not launch the larger Biology wave automatically |
+| 6 | DP sciences / further 0580 maths waves | open | Deferred: query evidence now exists, but the small signals do not justify a new coverage wave |
 
 **Standing rules for every iteration:** one subject per wave; Phase-0-style validator
 hardening first if the wave introduces a new defect class; the count-churn checklist

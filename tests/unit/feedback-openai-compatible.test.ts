@@ -128,4 +128,33 @@ describe('OpenAICompatibleProvider', () => {
     );
     await expect(makeProvider().markAnswer(REQ)).rejects.toThrow('no content');
   });
+
+  it('repairs the observed missing perPoint prefix and still validates the result', async () => {
+    const content = '{"point":"M1: correct column-addition method","awarded":true,"comment":"Method shown."},{"point":"A1: 933","awarded":true,"comment":"Correct."}],"feedback":"Full marks."}';
+    vi.stubGlobal('fetch', fetchReturning(content));
+
+    const result = await makeProvider().markAnswer(REQ);
+    expect(result.perPoint.map((point) => point.awarded)).toEqual([true, true]);
+    expect(result.marks).toBe(2);
+    expect(result.feedback).toBe('Full marks.');
+  });
+
+  it('enforces accuracy dependencies and states the answer-only policy in the prompt', async () => {
+    const content = JSON.stringify({
+      perPoint: [
+        { point: 'M1: correct column-addition method', awarded: false, comment: 'No working.' },
+        { point: 'A1: 933', awarded: true, comment: 'Correct answer.' },
+      ],
+      feedback: 'Show working.',
+    });
+    const mock = fetchReturning(content);
+    vi.stubGlobal('fetch', mock);
+
+    const result = await makeProvider().markAnswer(REQ);
+    expect(result.perPoint.map((point) => point.awarded)).toEqual([false, false]);
+    expect(result.marks).toBe(0);
+    const body = JSON.parse((mock as unknown as ReturnType<typeof vi.fn>).mock.calls[0][1].body as string);
+    expect(body.messages[0].content).toContain('Never infer an unwritten method');
+    expect(body.messages[0].content).toContain('MUST begin exactly with {"perPoint":[');
+  });
 });

@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { DummyFeedbackProvider, InMemoryFeedbackStorage, dummyDefaultFromEnv } from '@/lib/feedback/dummy';
-import { markResultSchema, marksFromPerPoint } from '@/lib/feedback/types';
+import { enforceMarkDependencies, markResultSchema, marksFromPerPoint, type MarkResult } from '@/lib/feedback/types';
 
 const REQ = {
   stem: 'Work out $347 + 586$.',
@@ -63,5 +63,29 @@ describe('InMemoryFeedbackStorage — monthly AI-mark quota (E2)', () => {
     expect(await storage.incrementAiMarkCount('u1', 30, '2026-08')).toBe(false);
     await storage.setAiMarkCount('u1', '2026-08', 0);
     expect(await storage.incrementAiMarkCount('u1', 30, '2026-08')).toBe(true);
+  });
+});
+
+describe('mark dependencies', () => {
+  const result = (points: string[], awarded: boolean[]): MarkResult => ({
+    marks: 0,
+    perPoint: points.map((point, index) => ({ point, awarded: awarded[index], comment: 'provider comment' })),
+    feedback: 'Feedback.',
+  });
+
+  it('withholds an accuracy award when no preceding method was awarded', () => {
+    const normalized = enforceMarkDependencies(result(['M1: method', 'A1: answer'], [false, true]));
+    expect(normalized.perPoint.map((point) => point.awarded)).toEqual([false, false]);
+    expect(normalized.marks).toBe(0);
+    expect(normalized.perPoint[1].comment).toContain('method mark was not awarded');
+  });
+
+  it('uses the nearest preceding method and leaves independent B points alone', () => {
+    const normalized = enforceMarkDependencies(result(
+      ['M1: first method', 'A1: first answer', 'B1: independent fact', 'M2: second method', 'A2: second answer'],
+      [true, true, true, false, true]
+    ));
+    expect(normalized.perPoint.map((point) => point.awarded)).toEqual([true, true, true, false, false]);
+    expect(normalized.marks).toBe(3);
   });
 });

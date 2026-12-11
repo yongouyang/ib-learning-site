@@ -24,7 +24,10 @@ export default function CustomTestClient() {
   const searchParams = useSearchParams();
   const weakMode = searchParams.get('mode') === 'weak';
   const [subjectId, setSubjectId] = useState<SubjectId>('math');
-  const [scope, setScope] = useState<Scope>('all');
+  const [scope, setScope] = useState<Scope>(() => {
+    const year = searchParams.get('year');
+    return year === '7' || year === '8' || year === '9' ? year : 'all';
+  });
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [count, setCount] = useState<CustomTestCount>(10);
   const [difficulty, setDifficulty] = useState<DifficultyFilter>('all');
@@ -164,6 +167,7 @@ export default function CustomTestClient() {
           const source = questions.find((entry) => entry.question.id === question.id);
           return { subjectId: source?.subjectId ?? subjectId, topicId: source?.topicId ?? '' };
         }}
+        getSourceTopicId={(question) => questions.find((entry) => entry.question.id === question.id)?.topicId ?? ''}
       />
     );
   }

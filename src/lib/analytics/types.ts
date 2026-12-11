@@ -97,6 +97,7 @@ const quizContext = {
   source: quizSource(),
   // Optional so a Lambda deployed before the static site still accepts old clients.
   attemptId: idField().optional(),
+  sourceTopicId: idField().optional(),
 };
 const aiHelpContext = {
   action: z.enum(['simpler', 'hint', 'worked-example', 'why-wrong']),

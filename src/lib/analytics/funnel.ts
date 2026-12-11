@@ -13,7 +13,18 @@ export interface FunnelBucket {
   reachedFirstQuestion: number;
   completed: number;
   completionRate: number | null;
+  uniqueSessions: number;
   furthestQuestion: Record<string, number>;
+}
+
+export interface TopicFunnelBucket {
+  attempts: number;
+  uniqueSessions: number;
+  startedFirst: number;
+  firstQuestionAnswered: number;
+  firstQuestionCorrect: number;
+  answeredQuestions: number;
+  incorrectQuestions: number;
 }
 
 export interface QuizFunnel {
@@ -22,10 +33,28 @@ export interface QuizFunnel {
   includesTest: boolean;
   linkedAttempts: number;
   legacyAttempts: number;
+  uniqueSessions: number;
+  linkedSessions: number;
+  legacySessions: number;
   bySource: Record<string, FunnelBucket>;
   byDevice: Record<string, FunnelBucket>;
+  byTopic: Record<string, TopicFunnelBucket>;
   legacyBySource: Record<string, FunnelBucket>;
   legacyByDevice: Record<string, FunnelBucket>;
+}
+
+interface Attempt {
+  source: string;
+  device: string;
+  sessionId: string;
+  topicId: string;
+  startEvents: number;
+  maxQuestion: number;
+  completed: boolean;
+  firstSourceTopicId?: string;
+  firstAnsweredTopicId?: string;
+  firstAnsweredCorrect?: boolean;
+  topics: Map<string, { answeredQuestions: number; incorrectQuestions: number }>;
 }
 
 function deviceOf(ua: string): string {
@@ -36,39 +65,82 @@ function deviceOf(ua: string): string {
 }
 
 function emptyBucket(): FunnelBucket {
-  return { attempts: 0, startEvents: 0, reachedFirstQuestion: 0, completed: 0, completionRate: null, furthestQuestion: {} };
+  return {
+    attempts: 0,
+    startEvents: 0,
+    reachedFirstQuestion: 0,
+    completed: 0,
+    completionRate: null,
+    uniqueSessions: 0,
+    furthestQuestion: {},
+  };
 }
 
-function addAttempt(bucket: FunnelBucket, attempt: { startEvents: number; maxQuestion: number; completed: boolean }): void {
-  bucket.attempts += 1;
-  bucket.startEvents += attempt.startEvents;
-  if (attempt.maxQuestion > 0) bucket.reachedFirstQuestion += 1;
-  if (attempt.completed) bucket.completed += 1;
-  const furthest = String(attempt.maxQuestion);
-  bucket.furthestQuestion[furthest] = (bucket.furthestQuestion[furthest] ?? 0) + 1;
-  bucket.completionRate = bucket.attempts > 0 ? Math.round((bucket.completed / bucket.attempts) * 1000) / 10 : null;
+function emptyTopicBucket(): TopicFunnelBucket {
+  return {
+    attempts: 0,
+    uniqueSessions: 0,
+    startedFirst: 0,
+    firstQuestionAnswered: 0,
+    firstQuestionCorrect: 0,
+    answeredQuestions: 0,
+    incorrectQuestions: 0,
+  };
 }
 
 export function buildQuizFunnel(events: FunnelEvent[], includeTest = false): QuizFunnel {
-  const attempts = new Map<string, { source: string; device: string; startEvents: number; maxQuestion: number; completed: boolean }>();
+  const attempts = new Map<string, Attempt>();
   const funnelEvents = events.filter((event) => ['quiz_started', 'quiz_question_answered', 'quiz_completed'].includes(event.name));
   const includedEvents = includeTest ? funnelEvents : funnelEvents.filter((event) => event.test !== true);
   const sorted = [...includedEvents].sort((a, b) => a.s.localeCompare(b.s));
+  const linkedSessions = new Set<string>();
+  const legacySessions = new Set<string>();
+
   for (const event of sorted) {
     const attemptId = typeof event.props.attemptId === 'string' ? event.props.attemptId : null;
+    if (attemptId) linkedSessions.add(event.sessionId);
+    else legacySessions.add(event.sessionId);
     const topicId = typeof event.props.topicId === 'string' ? event.props.topicId : 'unknown';
     const key = attemptId ?? `legacy:${event.sessionId}:${topicId}`;
     const source = typeof event.props.source === 'string' ? event.props.source : topicId === 'mixed-review' ? 'mixed_review' : 'unknown';
     const current = attempts.get(key) ?? {
       source,
       device: deviceOf(event.ua),
+      sessionId: event.sessionId,
+      topicId,
       startEvents: 0,
       maxQuestion: 0,
       completed: false,
+      topics: new Map<string, { answeredQuestions: number; incorrectQuestions: number }>(),
     };
-    if (event.name === 'quiz_started') current.startEvents += 1;
+
+    if (event.name === 'quiz_started') {
+      current.startEvents += 1;
+      const sourceTopicId = typeof event.props.sourceTopicId === 'string'
+        ? event.props.sourceTopicId
+        : source === 'custom_test' ? undefined : current.topicId;
+      if (sourceTopicId) {
+        current.firstSourceTopicId ??= sourceTopicId;
+        if (!current.topics.has(sourceTopicId)) current.topics.set(sourceTopicId, { answeredQuestions: 0, incorrectQuestions: 0 });
+      }
+    }
+
     if (event.name === 'quiz_question_answered' && typeof event.props.questionNumber === 'number') {
-      current.maxQuestion = Math.max(current.maxQuestion, event.props.questionNumber);
+      const questionNumber = event.props.questionNumber;
+      current.maxQuestion = Math.max(current.maxQuestion, questionNumber);
+      const sourceTopicId = typeof event.props.sourceTopicId === 'string'
+        ? event.props.sourceTopicId
+        : source === 'custom_test' ? undefined : current.topicId;
+      if (sourceTopicId) {
+        const topic = current.topics.get(sourceTopicId) ?? { answeredQuestions: 0, incorrectQuestions: 0 };
+        topic.answeredQuestions += 1;
+        if (event.props.correct === false) topic.incorrectQuestions += 1;
+        current.topics.set(sourceTopicId, topic);
+        if (questionNumber === 1) {
+          current.firstAnsweredTopicId = sourceTopicId;
+          current.firstAnsweredCorrect = event.props.correct === true;
+        }
+      }
     }
     if (event.name === 'quiz_completed') current.completed = true;
     attempts.set(key, current);
@@ -76,9 +148,27 @@ export function buildQuizFunnel(events: FunnelEvent[], includeTest = false): Qui
 
   const bySource: Record<string, FunnelBucket> = {};
   const byDevice: Record<string, FunnelBucket> = {};
+  const byTopic: Record<string, TopicFunnelBucket> = {};
   const legacyBySource: Record<string, FunnelBucket> = {};
   const legacyByDevice: Record<string, FunnelBucket> = {};
+  const bucketSessions = new Map<FunnelBucket, Set<string>>();
+  const topicSessions = new Map<string, Set<string>>();
   let legacyAttempts = 0;
+
+  const addAttempt = (bucket: FunnelBucket, attempt: Attempt): void => {
+    bucket.attempts += 1;
+    bucket.startEvents += attempt.startEvents;
+    if (attempt.maxQuestion > 0) bucket.reachedFirstQuestion += 1;
+    if (attempt.completed) bucket.completed += 1;
+    const furthest = String(attempt.maxQuestion);
+    bucket.furthestQuestion[furthest] = (bucket.furthestQuestion[furthest] ?? 0) + 1;
+    bucket.completionRate = Math.round((bucket.completed / bucket.attempts) * 1000) / 10;
+    const sessions = bucketSessions.get(bucket) ?? new Set<string>();
+    sessions.add(attempt.sessionId);
+    bucketSessions.set(bucket, sessions);
+    bucket.uniqueSessions = sessions.size;
+  };
+
   for (const [key, attempt] of attempts) {
     const legacy = key.startsWith('legacy:');
     if (legacy) legacyAttempts += 1;
@@ -88,15 +178,39 @@ export function buildQuizFunnel(events: FunnelEvent[], includeTest = false): Qui
     const device = deviceBuckets[attempt.device] ?? (deviceBuckets[attempt.device] = emptyBucket());
     addAttempt(source, attempt);
     addAttempt(device, attempt);
+    if (legacy) continue;
+
+    for (const [topicId, topic] of attempt.topics) {
+      const bucket = byTopic[topicId] ?? (byTopic[topicId] = emptyTopicBucket());
+      bucket.attempts += 1;
+      bucket.answeredQuestions += topic.answeredQuestions;
+      bucket.incorrectQuestions += topic.incorrectQuestions;
+      if (attempt.firstSourceTopicId === topicId) {
+        bucket.startedFirst += 1;
+        if (attempt.firstAnsweredTopicId === topicId) {
+          bucket.firstQuestionAnswered += 1;
+          if (attempt.firstAnsweredCorrect) bucket.firstQuestionCorrect += 1;
+        }
+      }
+      const sessions = topicSessions.get(topicId) ?? new Set<string>();
+      sessions.add(attempt.sessionId);
+      topicSessions.set(topicId, sessions);
+      bucket.uniqueSessions = sessions.size;
+    }
   }
+
   return {
     attempts: attempts.size,
     testEventsExcluded: includeTest ? 0 : funnelEvents.length - includedEvents.length,
     includesTest: includeTest,
     linkedAttempts: attempts.size - legacyAttempts,
     legacyAttempts,
+    uniqueSessions: new Set([...linkedSessions, ...legacySessions]).size,
+    linkedSessions: linkedSessions.size,
+    legacySessions: legacySessions.size,
     bySource,
     byDevice,
+    byTopic,
     legacyBySource,
     legacyByDevice,
   };

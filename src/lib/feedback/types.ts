@@ -45,6 +45,26 @@ export function marksFromPerPoint(result: MarkResult): number {
   return result.perPoint.filter((p) => p.awarded).length;
 }
 
+export function enforceMarkDependencies(result: MarkResult): MarkResult {
+  let latestMethodAwarded = false;
+  const perPoint = result.perPoint.map((point) => {
+    if (/^M\d+\s*:/.test(point.point)) {
+      latestMethodAwarded = point.awarded;
+      return point;
+    }
+    if (/^A\d+\s*:/.test(point.point) && point.awarded && !latestMethodAwarded) {
+      return {
+        ...point,
+        awarded: false,
+        comment: 'Accuracy mark withheld because the required preceding method mark was not awarded.',
+      };
+    }
+    return point;
+  });
+  const normalized = { ...result, perPoint };
+  return { ...normalized, marks: marksFromPerPoint(normalized) };
+}
+
 // --- Phase E2 — durable monthly AI-mark quota ----------------------------------
 // 30 marks per calendar month per account (free) / 1000 safety cap (premium) —
 // the tier→limit numbers live in src/lib/entitlements/features.ts (single

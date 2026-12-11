@@ -133,6 +133,13 @@ describe('seo/hubs — tier hub routes (S3)', () => {
     expect(metaForTierSubject('ks3', 'no-such-subject')).toBeUndefined();
   });
 
+  it('uses the measured chemistry and maths assessment query themes in hub metadata', () => {
+    expect(metaForTierSubject('igcse', 'chemistry')?.description).toContain('Cambridge IGCSE Chemistry 0620');
+    expect(metaForTierSubject('igcse', 'chemistry')?.description).toContain('ion tests');
+    expect(metaForTierSubject('ks3', 'chemistry')?.description).toContain('separation techniques');
+    expect(metaForTierSubject('ks3', 'math')?.description).toContain('Year 7 and Year 8 practice tests');
+  });
+
   it('derives the hub route set from the registry — no hardcoding, no empty-tier routes', () => {
     const ks3 = tierSubjects('ks3');
     const registryKs3Subjects = subjects.filter((s) => s.topics.some((t) => tierOfTopic(t) === 'ks3')).map((s) => s.id);
