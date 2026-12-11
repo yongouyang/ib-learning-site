@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildQuizFunnel, type FunnelEvent } from '@/lib/analytics/funnel';
+import { buildCtaClicks, buildQuizFunnel, type FunnelEvent } from '@/lib/analytics/funnel';
 
 function event(name: string, props: Record<string, unknown>, overrides: Partial<FunnelEvent> = {}): FunnelEvent {
   return {
@@ -108,6 +108,22 @@ describe('quiz funnel', () => {
       includesTest: true,
       bySource: { topic_page: { completed: 1 } },
     });
+  });
+
+  it('counts CTA clicks by stable id and independent sessions while excluding marked automation', () => {
+    const events = [
+      event('cta_clicked', { ctaId: 'ks3_math_y7_custom_test' }),
+      event('cta_clicked', { ctaId: 'ks3_math_y7_custom_test' }, { s: '2026-11-09#1001#event' }),
+      event('cta_clicked', { ctaId: 'ks3_chemistry_mixtures' }, { sessionId: 'tab-2' }),
+      event('cta_clicked', { ctaId: 'ks3_chemistry_mixtures' }, { sessionId: 'tab-3', test: true }),
+      event('cta_clicked', {}, { sessionId: 'tab-4' }),
+    ];
+
+    expect(buildCtaClicks(events)).toEqual({
+      ks3_chemistry_mixtures: { clicks: 1, uniqueSessions: 1 },
+      ks3_math_y7_custom_test: { clicks: 2, uniqueSessions: 1 },
+    });
+    expect(buildCtaClicks(events, true).ks3_chemistry_mixtures).toEqual({ clicks: 2, uniqueSessions: 2 });
   });
 
   it('does not count legacy completions or missing question positions in the linked funnel', () => {

@@ -7,6 +7,7 @@ import { metaForTierSubject, tierSubject, tierSubjectSummary, tierSubjects } fro
 import { groupTopicsByStage } from '@/lib/topic-groups';
 import InlineMath from '@/components/InlineMath';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { ChemistryTopicShortcuts } from '@/components/ChemistryTopicShortcuts';
 
 // Tier×subject hub (docs/seo-technical-plan.md §1.1, step S3; IGCSE leg landed with
 // docs/igcse-pilot-plan.md Phase B): an index of the subject's IGCSE topic study pages,
@@ -44,6 +45,7 @@ export default async function IgcseSubjectHubPage(props: { params: Promise<{ sub
       <p className="text-base text-gray-600 dark:text-gray-400 mb-6">
         {tierSubjectSummary('igcse', subjectId, hub.topics.length)}
       </p>
+      {subjectId === 'chemistry' && <ChemistryTopicShortcuts tier="igcse" topics={hub.topics} />}
       <div className="space-y-6">
         {groups.map((group) => (
           <section key={group.key} aria-label={group.label}>

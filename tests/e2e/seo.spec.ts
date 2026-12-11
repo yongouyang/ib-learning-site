@@ -114,6 +114,33 @@ test.describe('SEO metadata wiring', () => {
     expect((await request.get('/igcse/geography')).status()).toBe(404);
   });
 
+  test('chemistry hubs expose direct shortcuts to the measured query topics', async ({ page }) => {
+    const hubs = [
+      {
+        path: '/ks3/chemistry',
+        topicIds: ['chem-mixtures-1', 'chem-changes-1', 'chem-ion-tests-1', 'chem-acids-1'],
+      },
+      {
+        path: '/igcse/chemistry',
+        topicIds: [
+          'chem-igcse-chemical-analysis',
+          'chem-igcse-acids-bases-salts',
+          'chem-igcse-formulae-equations',
+          'chem-igcse-organic-fuels',
+        ],
+      },
+    ];
+    for (const hub of hubs) {
+      await page.goto(hub.path, { waitUntil: 'domcontentloaded' });
+      const shortcuts = page.getByRole('region', { name: 'Chemistry topic shortcuts' });
+      await expect(shortcuts).toBeVisible();
+      for (const topicId of hub.topicIds) {
+        const href = `/subjects/chemistry/${topicId}/study`;
+        await expect(shortcuts.locator(`a[href="${href}"]`)).toBeVisible();
+      }
+    }
+  });
+
   test('every indexable tier hub is linked from the homepage', async ({ page }) => {
     // An indexable page that only the sitemap points at is orphaned for a crawler (and
     // for a student): `/igcse` and `/igcse/math` held 16 topics and zero internal links

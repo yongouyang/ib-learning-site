@@ -19,7 +19,7 @@
     {
       "id": "chem-mixtures-1-n2",
       "heading": "Filtration and Evaporation",
-      "body": "Filtration separates an insoluble solid from a liquid. The mixture is poured through filter paper in a funnel. The liquid (filtrate) passes through; the insoluble solid (residue) stays on the paper. Examples: separating sand from water, collecting a precipitate after a reaction. Filter paper has tiny pores that allow liquid molecules through but trap larger solid particles. Evaporation separates a dissolved solid from a liquid. The solution is heated in an evaporating dish. The liquid (solvent) evaporates, leaving the solid (solute) behind. This works because the solvent has a lower boiling point than the solute. Example: obtaining salt from seawater. Limitation: evaporation does NOT collect the solvent — it is lost to the air. For collecting both solute AND solvent, use distillation or crystallisation.",
+      "body": "Filtration separates an insoluble solid from a liquid. The mixture is poured through filter paper in a funnel. The liquid (filtrate) passes through; the insoluble solid (residue) stays on the paper. Examples: separating sand from water, collecting a precipitate after a reaction. Filter paper has tiny pores that allow liquid molecules through but trap larger solid particles. Evaporation separates a dissolved solid from a liquid. The solution is heated in an evaporating dish. The liquid (solvent) evaporates, leaving the solid (solute) behind. This works because the solvent has a lower boiling point than the solute. Example: obtaining salt from seawater. Limitation: evaporation does NOT collect the solvent — it is lost to the air. To collect the solvent while leaving the dissolved solid behind, use simple distillation; to obtain pure crystals of the dissolved solid, use crystallisation.",
       "illustration": {
         "src": "/images/chemistry/chem-mixtures-1-filtration-evaporation.svg",
         "alt": "Filtration apparatus with residue on filter paper and filtrate in a beaker, beside an evaporating dish being heated.",
@@ -29,11 +29,11 @@
     {
       "id": "chem-mixtures-1-n3",
       "heading": "Crystallisation",
-      "body": "Crystallisation separates a soluble solid from a solution while preserving the solvent AND producing pure, well-formed crystals. Method: (1) Gently heat the solution to evaporate some solvent until the solution is saturated (crystals begin to form at the edge — 'crystallisation point'). (2) Stop heating and allow to cool slowly. (3) As the solution cools, solubility decreases and pure crystals form. (4) Filter the crystals, wash with cold distilled water (removes impurities), and dry between filter paper or in a warm oven. Slow cooling produces larger, purer crystals because molecules have time to arrange properly. Rapid cooling traps impurities. Crystallisation is preferred over evaporation when: you want pure crystals (evaporation can trap impurities), the solid decomposes on heating, or you want well-defined crystals for analysis.",
+      "body": "Crystallisation obtains a soluble solid from a solution as pure, well-formed crystals; it does not collect the solvent that evaporates. Method: (1) Gently heat the solution to evaporate some solvent until the solution is saturated (crystals begin to form at the edge — 'crystallisation point'). (2) Stop heating and allow to cool slowly. (3) As the solution cools, solubility decreases and pure crystals form. (4) Filter the crystals, wash with cold distilled water (removes impurities), and dry between filter paper or in a warm oven. Slow cooling produces larger, purer crystals because molecules have time to arrange properly. Rapid cooling traps impurities. Crystallisation is preferred over evaporation when: you want pure crystals (evaporation can trap impurities), the solid decomposes on heating, or you want well-defined crystals for analysis.",
       "illustration": {
         "src": "/images/chemistry/chem-mixtures-1-crystallisation.svg",
         "alt": "Three-step crystallisation sequence: heating to saturation, slow cooling to form crystals, then filtering and drying.",
-        "caption": "Crystallisation gives pure crystals, keeps the solvent, and avoids overheating the solute."
+        "caption": "Crystallisation gives pure crystals and avoids overheating the solute; the evaporated solvent is not collected."
       }
     },
     {
@@ -69,7 +69,7 @@
     {
       "id": "chem-mixtures-1-n7",
       "heading": "Choosing the Right Separation Technique",
-      "body": "How to decide: (1) Identify what you are separating — solids from liquids? Two liquids? Dissolved solids? (2) Identify the relevant physical property difference. Decision flowchart: Insoluble solid + liquid → Filtration. Soluble solid dissolved in liquid → Crystallisation (keep both) OR Evaporation (only need solid). Liquid from a solution → Simple distillation. Two miscible liquids → Fractional distillation. Coloured dissolved substances → Chromatography. Magnetic solid + non-magnetic solid → Magnet. Two immiscible liquids → Separating funnel. Common exam scenarios: (a) Pure water from salt water → Simple distillation (collects water, leaves salt). (b) Pure salt from salt water → Crystallisation (or evaporation). (c) Sand + salt mixture → (i) Add water to dissolve salt, (ii) Filter — sand residue, salt filtrate, (iii) Crystallise/evaporate filtrate to get salt. (d) Identify dyes in a sweet → Chromatography. (e) Ethanol + water mixture → Fractional distillation.",
+      "body": "How to decide: (1) Identify what you are separating — solids from liquids? Two liquids? Dissolved solids? (2) Identify the relevant physical property difference. Decision flowchart: Insoluble solid + liquid → Filtration. Soluble solid dissolved in liquid → Crystallisation (pure crystals) OR Evaporation (solid only). Liquid from a solution → Simple distillation (collect the liquid). Two miscible liquids → Fractional distillation. Coloured dissolved substances → Chromatography. Magnetic solid + non-magnetic solid → Magnet. Two immiscible liquids → Separating funnel. Common exam scenarios: (a) Pure water from salt water → Simple distillation (collects water, leaves salt). (b) Pure salt from salt water → Crystallisation (or evaporation). (c) Sand + salt mixture → (i) Add water to dissolve salt, (ii) Filter — sand residue, salt filtrate, (iii) Crystallise/evaporate filtrate to get salt. (d) Identify dyes in a sweet → Chromatography. (e) Ethanol + water mixture → Fractional distillation.",
       "illustration": {
         "src": "/images/chemistry/chem-mixtures-1-choosing-technique.svg",
         "alt": "Decision flowchart matching mixture types to the correct separation technique.",
@@ -316,7 +316,7 @@
         "It requires expensive equipment"
       ],
       "correctIndex": 2,
-      "explanation": "Evaporation loses the solvent and can trap impurities in the solid crust. If heated too strongly, some solids decompose thermally. Crystallisation preserves purity and solvent.",
+      "explanation": "Evaporation loses the solvent and can trap impurities in the solid crust. If heated too strongly, some solids decompose thermally. Crystallisation forms purer crystals on cooling, but it does not collect the solvent that evaporates.",
       "difficulty": "medium",
       "variantOf": "crystallisation-principles"
     },

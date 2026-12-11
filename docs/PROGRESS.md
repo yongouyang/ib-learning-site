@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-11 — Round 1 released; Chemistry Round 2 targeted pass
+Git HEAD: `ba0eceb` (develop + main, tree dirty: Chemistry Round 2 + this entry)
+Done: released Round 1 through DEV CI/CD 48790805528 and PROD CI/CD 48793959096. Added four tracked topic shortcuts to each Chemistry hub; corrected crystallisation solvent claims in `chem-mixtures-1` notes/quiz/SVG and acidification explanations in `chem-ion-tests-1` + `chem-igcse-chemical-analysis`. Added per-CTA click/session reporting to `analyze:funnel`. No content counts changed.
+Verified: both release runs passed all gates, deploy smoke and live SEO; DEV/PROD serve `ba0eceb`. Live Chemistry copy, Year 7 CTA/prefill and 204 start/answer events with `math-yr7-angles` attribution PASS. Chemistry registry/content 0/0, illustrations/layout, 1885 unit, tsc, lint 0 errors (35 baseline), Semgrep/OSV, static 436 URLs + sitemap/leak and internal-link audit PASS. Static Desktop 166/4 skipped plus both initial unrelated failures cleared after the correct blank-Stripe-key rebuild; iPhone 155/17, iPad 156/16 and journeys 319 PASS. 147-page 320px overflow PASS; 16 UX shots reviewed, the SVG contradiction fixed/rechecked, no findings/waivers.
+Next: release Chemistry Round 2 separately when requested. Collect independent real-user CTA/funnel, AI outcome, Search Console and TTFB evidence before another content or performance wave.
+Notes: Chemistry Round 2 is local/uncommitted and not in either deployment. Live smoke analytics are marked `test=true`; the 30-day default report excludes 24 marked QA events and has no real CTA clicks yet. No local Terraform apply.
+
+---
+
 ## 2026-12-10 — Round 1 AI, funnel and discovery follow-up
 Git HEAD: `a801daf` (develop, tree dirty: follow-up + prior entries)
 Done: tightened AI M/A marking policy, provider JSON repair and help notation/hints; added repeatable live marking evaluation. Added custom-test source-topic events and session/per-topic funnel reports. Revised chemistry hub/topic discovery copy; added measured Year 7/8 maths test links, year-prefilled builders and clearer exams copy. No topic/question/paper count changes.

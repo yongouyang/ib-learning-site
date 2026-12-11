@@ -141,6 +141,12 @@ The 90-day production stream contains one AI-help request, rejected as `login_re
 
 Search Console is now connected. For **9 Sep–8 Dec 2026**, Web search reports **19 clicks / 1.13K impressions / 1.7% CTR / average position 27.1**. Non-exclusive query groupings over all 148 visible queries: chemistry **75 queries / 173 impressions**, maths **36 / 56**, DP/IB **17 / 38**, biology **14 / 25**, ICT **5 / 24**. Assessment-intent wording (test/exam/assessment/paper/quiz/worksheet/question/diagnostic/mock) accounts for **67 queries / 110 impressions**. The largest query is `igcse chemistry` (**42 impressions, 0 clicks, position 64.1**); repeated long-tail demand clusters around ion tests, separation, chemical reactions and Year 7/8 maths assessment. This favours improving discovery and query fit of **existing** chemistry and assessment pages, not another automatic topic or paper wave. It does not establish market size or paid demand.
 
+## Round 2 Chemistry targeted pass (2026-12-11)
+
+Implemented locally as a separate, unreleased batch: `/ks3/chemistry` and `/igcse/chemistry` each gained four `CtaLink` shortcuts to existing topics matching the measured query clusters, with stable per-topic `cta_clicked` IDs. Corrected `chem-mixtures-1` so its notes, caption, quiz explanation and SVG no longer claim that crystallisation collects or preserves the solvent; clarified the distinct acidification reasons in `chem-ion-tests-1` and `chem-igcse-chemical-analysis`. No topics, questions or paper sets were added, and the curated course order is unchanged.
+
+Next: release this batch separately, then use `npm run analyze:funnel` (`ctaClicks` plus source-topic buckets) and fresh Search Console page/query data to compare behaviour with the Round 1 baseline. Do not infer a content gap or launch another Chemistry wave from CTA counts alone.
+
 ## Targeted IGCSE wave — Chemistry 0620 (implemented 2026-11-03)
 
 **Implementation result:** added all three topics at the full standard with one reviewed SVG

@@ -8,6 +8,7 @@ import { groupTopicsByStage } from '@/lib/topic-groups';
 import InlineMath from '@/components/InlineMath';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CtaLink } from '@/components/CtaLink';
+import { ChemistryTopicShortcuts } from '@/components/ChemistryTopicShortcuts';
 
 // Tier×subject hub (docs/seo-technical-plan.md §1.1, step S3): an index of the subject's
 // KS3 topic study pages, grouped exactly like the subject page (year, then strand).
@@ -45,6 +46,7 @@ export default async function Ks3SubjectHubPage(props: { params: Promise<{ subje
       <p className="text-base text-gray-600 dark:text-gray-400 mb-6">
         {tierSubjectSummary('ks3', subjectId, hub.topics.length)}
       </p>
+      {subjectId === 'chemistry' && <ChemistryTopicShortcuts tier="ks3" topics={hub.topics} />}
       {subjectId === 'math' && (
         <section className="card p-4 mb-6 bg-blue-50/50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-900" aria-labelledby="ks3-maths-tests">
           <h2 id="ks3-maths-tests" className="font-semibold text-gray-900 dark:text-gray-50 mb-1">Year 7 &amp; Year 8 maths tests</h2>

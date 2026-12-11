@@ -215,3 +215,25 @@ export function buildQuizFunnel(events: FunnelEvent[], includeTest = false): Qui
     legacyByDevice,
   };
 }
+
+export function buildCtaClicks(
+  events: FunnelEvent[],
+  includeTest = false,
+): Record<string, { clicks: number; uniqueSessions: number }> {
+  const sessions = new Map<string, Set<string>>();
+  const clicks: Record<string, number> = {};
+  for (const event of events) {
+    if (event.name !== 'cta_clicked' || (!includeTest && event.test === true)) continue;
+    const ctaId = typeof event.props.ctaId === 'string' ? event.props.ctaId : '';
+    if (!ctaId) continue;
+    clicks[ctaId] = (clicks[ctaId] ?? 0) + 1;
+    const ctaSessions = sessions.get(ctaId) ?? new Set<string>();
+    ctaSessions.add(event.sessionId);
+    sessions.set(ctaId, ctaSessions);
+  }
+  return Object.fromEntries(
+    Object.entries(clicks)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([ctaId, count]) => [ctaId, { clicks: count, uniqueSessions: sessions.get(ctaId)!.size }]),
+  );
+}
