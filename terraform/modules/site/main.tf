@@ -136,6 +136,80 @@ resource "aws_s3_bucket_public_access_block" "site" {
   restrict_public_buckets = true
 }
 
+# --- CloudFront access logs (30-day retention) --------------------------------
+
+resource "aws_s3_bucket" "logs" {
+  bucket = "${var.name_prefix}-site-logs-${data.aws_caller_identity.current.account_id}"
+}
+
+resource "aws_s3_bucket_ownership_controls" "logs" {
+  bucket = aws_s3_bucket.logs.id
+  rule {
+    object_ownership = "BucketOwnerPreferred"
+  }
+}
+
+# CloudFront standard logging (legacy) delivers through the log-delivery ACL.
+resource "aws_s3_bucket_acl" "logs" {
+  bucket     = aws_s3_bucket.logs.id
+  acl        = "log-delivery-write"
+  depends_on = [aws_s3_bucket_ownership_controls.logs]
+}
+
+resource "aws_s3_bucket_public_access_block" "logs" {
+  bucket                  = aws_s3_bucket.logs.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "logs" {
+  bucket = aws_s3_bucket.logs.id
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
+resource "aws_s3_bucket_lifecycle_configuration" "logs" {
+  bucket = aws_s3_bucket.logs.id
+  rule {
+    id     = "expire-cloudfront-logs-after-30-days"
+    status = "Enabled"
+    filter {
+      prefix = "cloudfront/"
+    }
+    expiration {
+      days = 30
+    }
+  }
+}
+
+data "aws_iam_policy_document" "logs" {
+  statement {
+    sid       = "DenyInsecureTransport"
+    effect    = "Deny"
+    actions   = ["s3:*"]
+    resources = [aws_s3_bucket.logs.arn, "${aws_s3_bucket.logs.arn}/*"]
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = ["false"]
+    }
+  }
+}
+
+resource "aws_s3_bucket_policy" "logs" {
+  bucket = aws_s3_bucket.logs.id
+  policy = data.aws_iam_policy_document.logs.json
+}
+
 # --- Origin Access Control ----------------------------------------------------
 
 # OAC is how CloudFront authenticates to S3: every origin request is signed
@@ -172,6 +246,18 @@ data "aws_iam_policy_document" "site" {
 resource "aws_s3_bucket_policy" "site" {
   bucket = aws_s3_bucket.site.id
   policy = data.aws_iam_policy_document.site.json
+}
+
+# Shared with src/app/robots.ts and analytics ingestion. robots.txt stays
+# readable so cooperative crawlers can learn the disallow; everything else 403s.
+locals {
+  ai_crawler_tokens = [
+    for crawler in jsondecode(file("${path.module}/../../../src/lib/ai-crawlers.json")).crawlers :
+    crawler.userAgentToken if crawler.userAgentToken != ""
+  ]
+  ai_crawler_block = templatefile("${path.module}/ai-crawler-block.js", {
+    tokens = jsonencode(local.ai_crawler_tokens)
+  })
 }
 
 # --- URL rewrite: extensionless URLs → page.html ------------------------------
@@ -275,16 +361,30 @@ resource "aws_cloudfront_function" "dev_noindex" {
   EOT
 }
 
-resource "aws_cloudfront_function" "url_rewrite" {
-  name    = "${var.name_prefix}-url-rewrite"
+resource "aws_cloudfront_function" "ai_crawler_block" {
+  name    = "${var.name_prefix}-ai-crawler-block"
   runtime = "cloudfront-js-2.0"
-  comment = "Extensionless URLs → .html (Next static export)"
+  comment = "Return 403 to identified AI training/search crawlers; robots.txt remains readable"
   publish = true
 
   code = <<-EOT
     function handler(event) {
       var request = event.request;
-    ${local.dev_brand}${local.www_redirect}  var uri = request.uri;
+    ${local.ai_crawler_block}  return request;
+    }
+  EOT
+}
+
+resource "aws_cloudfront_function" "url_rewrite" {
+  name    = "${var.name_prefix}-url-rewrite"
+  runtime = "cloudfront-js-2.0"
+  comment = "AI crawler block + extensionless URLs → .html (Next static export)"
+  publish = true
+
+  code = <<-EOT
+    function handler(event) {
+      var request = event.request;
+    ${local.ai_crawler_block}${local.dev_brand}${local.www_redirect}  var uri = request.uri;
       if (uri !== '/' && uri.endsWith('/')) {
         // No dir/index.html in this export — map /foo/ → /foo.html.
         request.uri = uri.slice(0, -1) + '.html';
@@ -316,7 +416,7 @@ resource "aws_cloudfront_function" "api_host_header" {
   code = <<-EOT
     function handler(event) {
       var request = event.request;
-      request.headers['x-forwarded-host'] = { value: request.headers.host.value };
+    ${local.ai_crawler_block}  request.headers['x-forwarded-host'] = { value: request.headers.host.value };
       return request;
     }
   EOT
@@ -361,7 +461,7 @@ resource "aws_cloudfront_function" "api_env_header" {
   code = <<-EOT
     function handler(event) {
       var request = event.request;
-      // Unconditional assignment: creates the entry when absent and REPLACES
+    ${local.ai_crawler_block}  // Unconditional assignment: creates the entry when absent and REPLACES
       // it when the client supplied one. Header keys are lowercase.
       request.headers['x-octav-env'] = { value: "${local.env_label}" };
       return request;
@@ -377,6 +477,12 @@ resource "aws_cloudfront_distribution" "site" {
   price_class         = var.price_class
   default_root_object = "index.html"
   aliases             = var.domain_names
+
+  logging_config {
+    bucket          = aws_s3_bucket.logs.bucket_domain_name
+    prefix          = "cloudfront/"
+    include_cookies = false
+  }
 
   # Origin 1: the private S3 bucket (static site), reached via OAC signing.
   origin {
@@ -545,6 +651,10 @@ resource "aws_cloudfront_distribution" "site" {
       compress                 = true
       cache_policy_id          = local.cache_policy_caching_disabled
       origin_request_policy_id = local.origin_request_all_except_host
+      function_association {
+        event_type   = "viewer-request"
+        function_arn = aws_cloudfront_function.ai_crawler_block.arn
+      }
     }
   }
 
@@ -565,6 +675,10 @@ resource "aws_cloudfront_distribution" "site" {
       compress                 = true
       cache_policy_id          = local.cache_policy_caching_optimized
       origin_request_policy_id = local.origin_request_all_except_host
+      function_association {
+        event_type   = "viewer-request"
+        function_arn = aws_cloudfront_function.ai_crawler_block.arn
+      }
     }
   }
 
@@ -583,6 +697,10 @@ resource "aws_cloudfront_distribution" "site" {
       compress                 = true
       cache_policy_id          = local.cache_policy_caching_disabled
       origin_request_policy_id = local.origin_request_all_except_host
+      function_association {
+        event_type   = "viewer-request"
+        function_arn = aws_cloudfront_function.ai_crawler_block.arn
+      }
     }
   }
 
@@ -932,10 +1050,16 @@ resource "aws_cloudfront_distribution" "site" {
       cloudfront_default_certificate = true
     }
   }
+
+  depends_on = [aws_s3_bucket_acl.logs]
 }
 
 output "bucket_name" {
   value = aws_s3_bucket.site.bucket
+}
+
+output "log_bucket_name" {
+  value = aws_s3_bucket.logs.bucket
 }
 
 output "distribution_id" {

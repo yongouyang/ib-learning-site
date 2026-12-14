@@ -1,0 +1,22 @@
+{
+  "crawlers": [
+    { "token": "Amazonbot", "userAgentToken": "amazonbot" },
+    { "token": "Applebot-Extended", "userAgentToken": "" },
+    { "token": "Bytespider", "userAgentToken": "bytespider" },
+    { "token": "CCBot", "userAgentToken": "ccbot" },
+    { "token": "ChatGPT-User", "userAgentToken": "chatgpt-user" },
+    { "token": "Claude-SearchBot", "userAgentToken": "claude-searchbot" },
+    { "token": "Claude-User", "userAgentToken": "claude-user" },
+    { "token": "ClaudeBot", "userAgentToken": "claudebot" },
+    { "token": "DuckAssistantBot", "userAgentToken": "duckassistantbot" },
+    { "token": "GPTBot", "userAgentToken": "gptbot" },
+    { "token": "Google-Extended", "userAgentToken": "" },
+    { "token": "OAI-SearchBot", "userAgentToken": "oai-searchbot" },
+    { "token": "Perplexity-User", "userAgentToken": "perplexity-user" },
+    { "token": "PerplexityBot", "userAgentToken": "perplexitybot" },
+    { "token": "anthropic-ai", "userAgentToken": "anthropic-ai" },
+    { "token": "meta-externalagent", "userAgentToken": "meta-externalagent" },
+    { "token": "meta-externalfetcher", "userAgentToken": "meta-externalfetcher" },
+    { "token": "meta-webindexer", "userAgentToken": "meta-webindexer" }
+  ]
+}

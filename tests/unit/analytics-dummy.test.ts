@@ -23,6 +23,7 @@ function event(overrides: Partial<Parameters<InMemoryAnalyticsStorage['recordEve
     ua: 'TestAgent',
     clientTs: '2026-08-15T10:00:00.000Z',
     test: false,
+    crawler: false,
     ...overrides,
   } as Parameters<InMemoryAnalyticsStorage['recordEvent']>[0];
 }

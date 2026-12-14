@@ -104,6 +104,7 @@ export class DynamoAnalyticsStorage implements AnalyticsStorage {
           sessionId: event.sessionId,
           ua: event.ua.slice(0, ANALYTICS_MAX_UA),
           ...(event.test ? { test: true } : {}),
+          ...(event.crawler ? { crawler: true } : {}),
           expiresAt: Math.floor(nowMs / 1000) + ANALYTICS_RAW_TTL_DAYS * 86_400,
         },
       })

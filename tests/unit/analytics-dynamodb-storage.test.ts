@@ -51,6 +51,7 @@ function event(overrides: Partial<NormalizedAnalyticsEvent> = {}): NormalizedAna
     ua: 'TestAgent/1.0',
     clientTs: '2026-08-15T10:00:00.000Z',
     test: false,
+    crawler: false,
     ...overrides,
   };
 }
@@ -127,6 +128,20 @@ describe('DynamoAnalyticsStorage.recordEvent — command shapes', () => {
 
     expect(calls[0].input.Item).toMatchObject({ test: true });
     expect(calls[5].input.Item).not.toHaveProperty('test');
+  });
+
+  it('retains crawler rows and their marker without learner aggregates', async () => {
+    const calls: CommandLike[] = [];
+    const s = makeStorage((cmd) => {
+      calls.push(cmd);
+      return {};
+    });
+
+    await s.recordEvent(event({ crawler: true }));
+
+    expect(calls).toHaveLength(1);
+    expect(calls[0].constructor.name).toBe('PutCommand');
+    expect(calls[0].input.Item).toMatchObject({ crawler: true });
   });
 
   it('retains operational raw events but aggregates only non-test production events', async () => {

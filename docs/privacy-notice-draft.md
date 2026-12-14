@@ -16,6 +16,9 @@
 > period must be re-checked whenever any of them changes.** A stale notice is a defect to fix,
 > not a document to leave alone.
 >
+> **Revised 2026-12-14:** CloudFront standard access logs were enabled with 30-day S3
+> retention. §3, §6.5, §7 and §9 now state their request data and retention.
+>
 > **Decisions taken 2026-09-15:** (1) the controller is a **sole proprietor in Hong Kong**, to
 > be replaced by a HK limited company as revenue justifies it; (2) **age: accounts are 16+,
 > or parent/guardian-held for younger students, with no signup age gate** — §5.4 now states
@@ -126,8 +129,8 @@ name it. Your rights and the way we handle your data do not change because of it
 | Progress records | Keyed per account and per child profile, so progress syncs across your devices |
 | Session cookie | A single essential, first-party cookie holding an opaque session token (the token is stored server-side only in hashed form). It keeps you signed in. If you opt into learning journey analytics, it also lets our server attribute those events to your account. It is never used for advertising. |
 | Optional learning journey events | With your explicit opt-in: account and child-profile identifiers, event and per-tab session identifiers, event time and receipt time, normalized page path, site host, quiz attempt identifier and bounded learning-event details such as topic, score and review action. Search text, typed answers, AI responses, email address, IP address, referrer and full user-agent are not stored in this journey stream. |
-| Technical request data | The path you visited, the site you arrived from (host only), the site host you are on (our live or development site), your browser's user-agent string, whether the browser identifies itself as automated (used to exclude QA traffic from analysis), anonymous page-performance measurements (such as response, paint, layout-shift and interaction timings, with a general quality rating and navigation type; TTFB also includes numeric redirect, connection, service-worker and response-phase timings and transfer size), a bounded runtime-error category (never the error message or stack), and anonymous AI-mark quota-exhaustion events |
-| IP address | Used to enforce abuse and rate limits (for example, limiting sign-in-code requests and contact-form submissions from one source). It is stored only as part of short-lived counters in a rate-limit table with an expiry, not as part of your study record. |
+| Technical request data | The path you visited, the site you arrived from (host only), the site host you are on (our live or development site), your browser's user-agent string, whether the browser identifies itself as automated (used to exclude QA traffic from analysis), whether its user agent matches our AI-crawler blocklist (used to exclude crawlers from learner reports while retaining an excluded-event count), anonymous page-performance measurements (such as response, paint, layout-shift and interaction timings, with a general quality rating and navigation type; TTFB also includes numeric redirect, connection, service-worker and response-phase timings and transfer size), a bounded runtime-error category (never the error message or stack), and anonymous AI-mark quota-exhaustion events |
+| IP address | Used to enforce abuse and rate limits (for example, limiting sign-in-code requests and contact-form submissions from one source), and recorded in CloudFront access logs for security and crawler investigation. It is stored in short-lived rate-limit counters and in those access logs for 30 days, not as part of your study record. |
 | Payment and subscription status | Plan, status, renewal date and a Stripe customer reference. Card data never reaches us. |
 
 **3.3 Local storage on your device.** Progress for signed-out use, your theme preference,
@@ -245,7 +248,9 @@ decisions. There is no advertising or cross-site tracking anywhere in the Servic
 **6.5 Security and abuse prevention.** We use rate limits, session validation and access
 controls to prevent abuse, protect the Service, and detect attempts to scrape or overload
 it. This can involve processing IP addresses and request patterns; see also §6 of the
-Terms of Use.
+Terms of Use. CloudFront access logs record the request IP address, time, requested URL
+(including its query string), referrer, user agent and delivery diagnostics; cookies are
+excluded. They are used to investigate abuse and automated crawling and expire after 30 days.
 
 Premium papers also carry a **marker** naming the account they were issued to. It has three
 parts: a masked form of that account's sign-in address (the first character and the domain,
@@ -284,7 +289,7 @@ by a data-processing agreement and may use your data only to provide its service
 
 | Provider | Role | What it receives |
 |---|---|---|
-| **Amazon Web Services** (`ap-east-1` — Hong Kong) | Hosting: static site delivery (S3 + CloudFront), and the databases and functions behind accounts, progress, analytics, leaderboard, contact and subscriptions | Everything we hold, at rest and in transit |
+| **Amazon Web Services** (`ap-east-1` — Hong Kong) | Hosting: static site delivery (S3 + CloudFront), access-log storage, and the databases and functions behind accounts, progress, analytics, leaderboard, contact and subscriptions | Everything we hold, at rest and in transit |
 | **Resend** | Delivers sign-in codes and service emails | Your email address and the content of the email |
 | **Stripe** (and its consumer product **Link**) | **Merchant of record** for Managed Payments transactions: checkout, billing, invoices, receipts, trial and renewal emails, refunds, disputes, fraud prevention and payment support. Because it is the merchant of record it is **not merely our processor** for the payment itself — Stripe's and Link's own terms and privacy notice govern that part of the transaction (§4.5 of the Terms of Use). | Your email address, name, billing address, payment method details, subscription state, and the transaction history Link keeps so you can manage orders at <https://link.com>. You can also ask Stripe to delete your transaction data and Link account: that cancels any subscription and prompts Stripe to tell us. |
 | **AI provider** — the AI service we use; **currently DeepSeek, a provider established in the PRC** | Generates feedback for "Mark with AI" and contextual help after multiple-choice answers | For marking: the question, markscheme/model answer and your answer text. For help: the question, choices, correct and selected answers, reviewed explanation, topic notes and help action — never your identity |
@@ -346,6 +351,7 @@ personal into an answer.
 | Contact-form messages | 365 days |
 | Billing and tax records | Held by **Stripe**, as merchant of record, under its own notice and its own legal retention duties (we hold only the Stripe customer and subscription identifiers needed to know who is entitled to Premium). Deleting your Link account or asking Stripe to erase your transaction data cancels your subscription and does not depend on us. |
 | Rate-limit counters (including IP-keyed abuse counters) | Minutes to hours, expiring automatically |
+| CloudFront access logs (including request IP address and user agent) | 30 days, expiring automatically |
 | Backups | Our main application tables have **point-in-time recovery** enabled, keeping a rolling **35-day** recovery window. It is a resilience measure: if data is lost to a fault or an accident, we can restore it. One consequence you should know: after you delete your account or a profile, a copy of that data can remain inside these backups for **up to 35 days** before it rolls off and is permanently deleted. **Deletion protection** is also enabled, so our tables cannot be dropped by accident. We do not keep a separate scheduled backup, and we do not keep a copy in another region. |
 
 You can delete your account and its data yourself from your account page, or by asking

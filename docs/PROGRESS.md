@@ -4,6 +4,33 @@
 
 ---
 
+## 2026-12-14 — AI crawler blocking and 30-day edge logs
+Git HEAD: `6725822` (develop, tree dirty: prior entries + crawler implementation)
+Done: added the shared 18-agent AI training/search/fetcher blocklist (`src/lib/ai-crawlers.json`), robots disallows and CloudFront 403 enforcement on every behavior while preserving `/robots.txt`, Google/Bing, Applebot and Facebook previews. Added server-derived crawler markers, learner/RUM/funnel/journey exclusion with `crawlerEventsExcluded`, private cookie-free CloudFront logs with 30-day lifecycle expiry, deploy smoke checks, privacy/SEO docs and regression tests.
+Verified: 1894 unit; tsc; lint 0 errors (35 baseline); content 0/0; illustrations/layout; Semgrep/OSV; 11 Lambdas; static 436 URLs + sitemap/leak PASS. Static Desktop 168 passed / 4 skipped, including the 43 analytics/app/SEO cases. Edge snippet tests cover every token and allowed bots. Terraform fmt/validate PASS; read-only targeted plan 16 add / 19 change / 0 destroy.
+Next: commit/push and deploy through CI when requested; verify live 403 + readable robots, log delivery and cleaner real-user RUM, then promote after DEV evidence. Resume Chemistry and AI-quality work.
+Notes: no local apply, production writes or deploy. UX review waived: no visual layout/chrome changes. UA blocking is spoofable; WAF Bot Control remains unenabled by decision. Terraform plan includes the usual shared Lambda environment diffs; CI supplies secrets. Prior `docs/PROGRESS.md` edits were preserved.
+
+---
+
+## 2026-12-14 — Production crawler traffic and login investigation
+Git HEAD: `6725822` (develop, tree dirty: prior deployment entry + this entry)
+Done: read-only investigation of the exact last 24 hours of production raw analytics, auth sessions, OTP counters, Lambda metrics and CloudFront configuration. Found 658 page views across 657 sessions, 1,330 performance events and no answers/completions; eight sessions self-identified as `meta-webindexer/1.1`.
+Verified: 656/658 views were direct; 303 quiz + 303 flashcard page views produced automatic starts but zero learning completions. Performance was 660 TTFB + 659 FCP + 9 CLS + 2 LCP + 0 INP. `/login` had 33 views but 0 OTP events, 0 retained OTP counters and 0 new auth sessions. One Google session supplied the only visibly human journey.
+Next: decide whether to exclude identified crawlers from RUM/funnel reports; enable edge request logging if source/IP attribution is required. Continue collecting real-user Chemistry and AI evidence.
+Notes: surge began 2026-12-13 after negligible Dec 11/12 traffic; crawler p50 TTFB 859 ms is not a real-user baseline. `test=true` excludes Playwright only. CloudFront access logging/WAF are disabled; historical analytics IP buckets had expired, so most source IPs cannot be attributed. No production writes, code changes or local Terraform apply.
+
+---
+
+## 2026-12-11 — Chemistry Round 2 released on DEV
+Git HEAD: `6725822` (develop, tree dirty: this deployment entry)
+Done: committed/pushed `6725822` and deployed Chemistry Round 2 through DEV CI/CD 48799482756. Added the four-per-hub tracked shortcuts, Chemistry content/SVG corrections and per-CTA funnel reporting; no content counts changed.
+Verified: all build/security/device/journey/illustration gates, deploy smoke and live SEO PASS. DEV serves `6725822`; health checks OK. Live 375px smoke passed four shortcuts per hub, both corrected study pages, the updated SVG and no overflow. `ks3_chemistry_mixtures` + `igcse_chemistry_analysis` each returned 204 and persisted; `analyze:funnel --include-test` exposed both IDs.
+Next: collect independent real-user Chemistry CTA/source-topic and Search Console evidence; promote `6725822` to main when requested. Continue real AI and TTFB observation before another enhancement wave.
+Notes: PROD remains `ba0eceb`. One smoke listener missed a navigation-time response; persistence and pre-armed `waitForResponse` proved both CTA deliveries. QA events are marked `test=true`; no local Terraform apply.
+
+---
+
 ## 2026-12-11 — Round 1 released; Chemistry Round 2 targeted pass
 Git HEAD: `ba0eceb` (develop + main, tree dirty: Chemistry Round 2 + this entry)
 Done: released Round 1 through DEV CI/CD 48790805528 and PROD CI/CD 48793959096. Added four tracked topic shortcuts to each Chemistry hub; corrected crystallisation solvent claims in `chem-mixtures-1` notes/quiz/SVG and acidification explanations in `chem-ion-tests-1` + `chem-igcse-chemical-analysis`. Added per-CTA click/session reporting to `analyze:funnel`. No content counts changed.

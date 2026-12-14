@@ -92,12 +92,14 @@ describe('quiz funnel', () => {
       event('quiz_started', { attemptId: 'qa', source: 'topic_page', topicId: 'math-1' }, { test: true }),
       event('quiz_completed', { attemptId: 'qa', topicId: 'math-1' }, { test: true }),
       event('page_view', {}, { test: true }),
+      event('quiz_started', { attemptId: 'crawler', source: 'topic_page', topicId: 'math-1' }, { crawler: true }),
     ];
 
     expect(buildQuizFunnel(events)).toMatchObject({
       attempts: 1,
       linkedAttempts: 1,
       testEventsExcluded: 2,
+      crawlerEventsExcluded: 1,
       includesTest: false,
       bySource: { topic_page: { completed: 0 } },
     });
@@ -105,6 +107,7 @@ describe('quiz funnel', () => {
       attempts: 2,
       linkedAttempts: 2,
       testEventsExcluded: 0,
+      crawlerEventsExcluded: 1,
       includesTest: true,
       bySource: { topic_page: { completed: 1 } },
     });
@@ -117,6 +120,7 @@ describe('quiz funnel', () => {
       event('cta_clicked', { ctaId: 'ks3_chemistry_mixtures' }, { sessionId: 'tab-2' }),
       event('cta_clicked', { ctaId: 'ks3_chemistry_mixtures' }, { sessionId: 'tab-3', test: true }),
       event('cta_clicked', {}, { sessionId: 'tab-4' }),
+      event('cta_clicked', { ctaId: 'crawler_click' }, { sessionId: 'tab-5', crawler: true }),
     ];
 
     expect(buildCtaClicks(events)).toEqual({

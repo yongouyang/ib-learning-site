@@ -213,7 +213,7 @@ test.describe('Progress page', () => {
 
 // Phase 7 Session 2: content-protection add-on (docs/phase-7-implementation-plan.md §8 items 1–2).
 test.describe('Content protection', () => {
-  test('robots.txt allows normal crawling but disallows AI-training crawlers', async ({ request }) => {
+  test('robots.txt allows normal crawling but disallows AI-training and AI-search crawlers', async ({ request }) => {
     const res = await request.get('/robots.txt');
     expect(res.ok()).toBeTruthy();
     expect(res.headers()['content-type']).toContain('text/plain');
@@ -223,8 +223,8 @@ test.describe('Content protection', () => {
     expect(body).toContain('User-Agent: *');
     expect(body).toContain('Allow: /');
 
-    // Known AI-training crawlers get a site-wide disallow.
-    for (const bot of ['GPTBot', 'ChatGPT-User', 'CCBot', 'Google-Extended', 'ClaudeBot', 'anthropic-ai', 'Bytespider', 'Amazonbot']) {
+    // Training, answer-engine and user-triggered AI crawlers get a site-wide disallow.
+    for (const bot of ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'meta-webindexer', 'CCBot', 'Google-Extended', 'ClaudeBot', 'anthropic-ai', 'Bytespider', 'Amazonbot']) {
       expect(body).toContain(`User-Agent: ${bot}`);
     }
     expect(body).toContain('Disallow: /');

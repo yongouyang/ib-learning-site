@@ -151,6 +151,7 @@ describe('operational event ingestion integration', () => {
       ua: 'test',
       clientTs: `${SUBJECT}T12:00:00.000Z`,
       test: false,
+      crawler: false,
     };
   }
 

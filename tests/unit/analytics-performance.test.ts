@@ -7,12 +7,14 @@ function event(metric: string, value: number, overrides: {
   navigationType?: string;
   name?: string;
   test?: boolean;
+  crawler?: boolean;
   navigationTiming?: NavigationTiming;
 } = {}): PagePerformanceEvent {
   return {
     name: overrides.name ?? 'page_performance',
     urlPath: overrides.path ?? '/subjects/math',
     test: overrides.test,
+    crawler: overrides.crawler,
     props: {
       metric,
       value,
@@ -88,17 +90,19 @@ describe('page performance report', () => {
   });
 
   it('excludes marked automation by default and can include it explicitly', () => {
-    const events = [event('LCP', 1000), event('LCP', 9000, { test: true })];
+    const events = [event('LCP', 1000), event('LCP', 9000, { test: true }), event('LCP', 12000, { crawler: true })];
 
     expect(buildPerformanceReport(events)).toMatchObject({
       samples: 1,
       testEventsExcluded: 1,
+      crawlerEventsExcluded: 1,
       includesTest: false,
       byMetric: { LCP: { count: 1, p75: 1000 } },
     });
     expect(buildPerformanceReport(events, 20, true)).toMatchObject({
       samples: 2,
       testEventsExcluded: 0,
+      crawlerEventsExcluded: 1,
       includesTest: true,
       byMetric: { LCP: { count: 2, p75: 9000 } },
     });

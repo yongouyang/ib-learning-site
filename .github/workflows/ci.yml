@@ -437,6 +437,11 @@ jobs:
             fi
             if {
               curl -fsS "$SITE_URL/" > /dev/null
+              # AI crawlers are blocked at the edge, but robots.txt stays readable
+              # so cooperative agents can learn the same disallow policy.
+              curl -sS -o /dev/null -w '%{http_code}' -A 'meta-webindexer/1.1' "$SITE_URL/" | grep -q '^403$'
+              curl -fsS -A 'meta-webindexer/1.1' "$SITE_URL/robots.txt" | grep -q 'User-Agent: meta-webindexer'
+              aws cloudfront get-distribution-config --id "$DISTRIBUTION_ID" --query 'DistributionConfig.Logging.Enabled' --output text | grep -qx 'true'
               # The origin must be serving THIS commit's build. version.json is
               # written by build-static.sh from git HEAD and ships with out/, so a
               # mismatch means the sync/invalidation did not land this build (or a
@@ -716,6 +721,11 @@ jobs:
             fi
             if {
               curl -fsS "$SITE_URL/" > /dev/null
+              # AI crawlers are blocked at the edge, but robots.txt stays readable
+              # so cooperative agents can learn the same disallow policy.
+              curl -sS -o /dev/null -w '%{http_code}' -A 'meta-webindexer/1.1' "$SITE_URL/" | grep -q '^403$'
+              curl -fsS -A 'meta-webindexer/1.1' "$SITE_URL/robots.txt" | grep -q 'User-Agent: meta-webindexer'
+              aws cloudfront get-distribution-config --id "$DISTRIBUTION_ID" --query 'DistributionConfig.Logging.Enabled' --output text | grep -qx 'true'
               # The origin must be serving THIS commit's build. version.json is
               # written by build-static.sh from git HEAD and ships with out/, so a
               # mismatch means the sync/invalidation did not land this build (or a

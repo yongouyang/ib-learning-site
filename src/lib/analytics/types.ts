@@ -284,6 +284,7 @@ export interface RawAnalyticsEventItem {
   sessionId: string;
   ua: string; // truncated to ANALYTICS_MAX_UA
   test?: boolean;
+  crawler?: boolean;
   expiresAt: number; // epoch seconds — DynamoDB TTL
 }
 
@@ -310,13 +311,15 @@ export interface NormalizedAnalyticsEvent {
   ua: string;
   clientTs: string;
   test: boolean;
+  crawler: boolean;
 }
 
 // Operational alerts read day-keyed aggregates, which otherwise mix hosts and
 // QA. Keep those two aggregate streams production-only; raw events are unaffected.
 export function shouldAggregateAnalyticsEvent(
-  event: Pick<NormalizedAnalyticsEvent, 'name' | 'host' | 'test'>
+  event: Pick<NormalizedAnalyticsEvent, 'name' | 'host' | 'test' | 'crawler'>
 ): boolean {
+  if (event.crawler) return false;
   if (event.name !== 'error' && event.name !== 'ai_mark_quota_exceeded') return true;
   return event.host === ANALYTICS_PRODUCTION_HOST && !event.test;
 }
@@ -334,6 +337,7 @@ export interface AnalyticsSummary {
   totals: Record<string, number>;
   hosts: Record<string, number>;
   testEventsExcluded: number;
+  crawlerEventsExcluded: number;
   missingPathPageViews: number;
   missingReferrerEvents: number;
 }
@@ -395,6 +399,7 @@ export interface AnalyticsEventFold {
   hosts: Record<string, number>;
   totalEvents: number;
   testEventsExcluded: number;
+  crawlerEventsExcluded: number;
   missingPathPageViews: number;
   missingReferrerEvents: number;
 }
@@ -405,7 +410,7 @@ export interface AnalyticsEventFold {
  * referrers stay explicitly unavailable rather than being attributed by guesswork.
  */
 export function foldRawEvents(
-  events: Array<Pick<RawAnalyticsEventItem, 's' | 'name' | 'urlPath' | 'referrer' | 'host' | 'test'>>,
+  events: Array<Pick<RawAnalyticsEventItem, 's' | 'name' | 'urlPath' | 'referrer' | 'host' | 'test' | 'crawler'>>,
   opts: { fromDate: string; toDate: string; host: string; includeTest?: boolean }
 ): AnalyticsEventFold {
   const includeTest = opts.includeTest ?? false;
@@ -414,12 +419,17 @@ export function foldRawEvents(
   const referrers = new Map<string, number>();
   let totalEvents = 0;
   let testEventsExcluded = 0;
+  let crawlerEventsExcluded = 0;
   let missingPathPageViews = 0;
   let missingReferrerEvents = 0;
 
   for (const event of [...events].sort((a, b) => a.s.localeCompare(b.s))) {
     const date = event.s.slice(0, 10);
     if (date < opts.fromDate || date > opts.toDate || event.host !== opts.host) continue;
+    if (event.crawler === true) {
+      crawlerEventsExcluded += 1;
+      continue;
+    }
     if (!includeTest && event.test === true) {
       testEventsExcluded += 1;
       continue;
@@ -458,6 +468,7 @@ export function foldRawEvents(
     hosts: totalEvents > 0 ? { [opts.host]: totalEvents } : {},
     totalEvents,
     testEventsExcluded,
+    crawlerEventsExcluded,
     missingPathPageViews,
     missingReferrerEvents,
   };
@@ -470,7 +481,7 @@ export function rankAnalyticsCounts(map: Map<string, number>): Array<{ key: stri
 }
 
 export function buildSummary(
-  events: Array<Pick<RawAnalyticsEventItem, 's' | 'name' | 'urlPath' | 'referrer' | 'host' | 'test'>>,
+  events: Array<Pick<RawAnalyticsEventItem, 's' | 'name' | 'urlPath' | 'referrer' | 'host' | 'test' | 'crawler'>>,
   days: number,
   nowMs: number,
   host = ANALYTICS_PRODUCTION_HOST
@@ -493,6 +504,7 @@ export function buildSummary(
     totals: fold.totals,
     hosts: fold.hosts,
     testEventsExcluded: fold.testEventsExcluded,
+    crawlerEventsExcluded: fold.crawlerEventsExcluded,
     missingPathPageViews: fold.missingPathPageViews,
     missingReferrerEvents: fold.missingReferrerEvents,
   };

@@ -243,6 +243,17 @@ describe('buildSummary', () => {
     expect(summary.hosts).toEqual({ 'octavlearning.com': 1 });
   });
 
+  it('excludes crawlers from learner reports and retains their operational count', () => {
+    const summary = buildSummary([
+      raw('page_view', '2026-08-16'),
+      raw('page_view', '2026-08-16', { crawler: true }),
+      raw('page_performance', '2026-08-16', { crawler: true }),
+    ], 7, NOW_MS);
+    expect(summary.totals).toEqual({ page_view: 1 });
+    expect(summary.crawlerEventsExcluded).toBe(2);
+    expect(summary.testEventsExcluded).toBe(0);
+  });
+
   it('keeps legacy page views in totals without inventing paths or referrers', () => {
     const summary = buildSummary([
       raw('page_view', '2026-08-16', { urlPath: undefined, referrer: undefined }),
@@ -281,6 +292,7 @@ describe('buildSummary', () => {
       totals: {},
       hosts: {},
       testEventsExcluded: 0,
+      crawlerEventsExcluded: 0,
       missingPathPageViews: 0,
       missingReferrerEvents: 0,
     });

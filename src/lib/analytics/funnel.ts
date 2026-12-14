@@ -5,6 +5,7 @@ export interface FunnelEvent {
   ua: string;
   s: string;
   test?: boolean;
+  crawler?: boolean;
 }
 
 export interface FunnelBucket {
@@ -30,6 +31,7 @@ export interface TopicFunnelBucket {
 export interface QuizFunnel {
   attempts: number;
   testEventsExcluded: number;
+  crawlerEventsExcluded: number;
   includesTest: boolean;
   linkedAttempts: number;
   legacyAttempts: number;
@@ -91,7 +93,8 @@ function emptyTopicBucket(): TopicFunnelBucket {
 export function buildQuizFunnel(events: FunnelEvent[], includeTest = false): QuizFunnel {
   const attempts = new Map<string, Attempt>();
   const funnelEvents = events.filter((event) => ['quiz_started', 'quiz_question_answered', 'quiz_completed'].includes(event.name));
-  const includedEvents = includeTest ? funnelEvents : funnelEvents.filter((event) => event.test !== true);
+  const nonCrawlerEvents = funnelEvents.filter((event) => event.crawler !== true);
+  const includedEvents = includeTest ? nonCrawlerEvents : nonCrawlerEvents.filter((event) => event.test !== true);
   const sorted = [...includedEvents].sort((a, b) => a.s.localeCompare(b.s));
   const linkedSessions = new Set<string>();
   const legacySessions = new Set<string>();
@@ -201,7 +204,8 @@ export function buildQuizFunnel(events: FunnelEvent[], includeTest = false): Qui
 
   return {
     attempts: attempts.size,
-    testEventsExcluded: includeTest ? 0 : funnelEvents.length - includedEvents.length,
+    testEventsExcluded: includeTest ? 0 : nonCrawlerEvents.length - includedEvents.length,
+    crawlerEventsExcluded: funnelEvents.length - nonCrawlerEvents.length,
     includesTest: includeTest,
     linkedAttempts: attempts.size - legacyAttempts,
     legacyAttempts,
@@ -223,7 +227,7 @@ export function buildCtaClicks(
   const sessions = new Map<string, Set<string>>();
   const clicks: Record<string, number> = {};
   for (const event of events) {
-    if (event.name !== 'cta_clicked' || (!includeTest && event.test === true)) continue;
+    if (event.name !== 'cta_clicked' || event.crawler === true || (!includeTest && event.test === true)) continue;
     const ctaId = typeof event.props.ctaId === 'string' ? event.props.ctaId : '';
     if (!ctaId) continue;
     clicks[ctaId] = (clicks[ctaId] ?? 0) + 1;

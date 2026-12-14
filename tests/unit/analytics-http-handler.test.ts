@@ -149,6 +149,20 @@ describe('POST /api/analytics/event', () => {
     expect(rawEvents(t.storage)[0].test).toBe(true);
   });
 
+  it('marks identified AI crawlers from the full request user agent and excludes them from summaries', async () => {
+    const t = makeDeps('', () => Date.parse('2026-08-15T12:00:00.000Z'));
+    const res = await postEvent(t, envelope(), {
+      'user-agent': `${'Mozilla/5.0 '.repeat(12)}meta-webindexer/1.1`,
+    });
+
+    expect(res.status).toBe(204);
+    expect(rawEvents(t.storage)[0].crawler).toBe(true);
+    expect(rawEvents(t.storage)[0].ua).toHaveLength(80);
+    const summary = await t.storage.getSummary(30, 'x.test');
+    expect(summary.totals).toEqual({});
+    expect(summary.crawlerEventsExcluded).toBe(1);
+  });
+
   it('records the ORIGINAL viewer host from x-forwarded-host (dev/prod split)', async () => {
     // CloudFront rewrites Host to the origin and forwards the real viewer host
     // in X-Forwarded-Host (AllViewerExceptHostHeader policy) — the stored host
@@ -376,6 +390,7 @@ describe('GET /api/analytics/summary', () => {
       totals: {},
       hosts: {},
       testEventsExcluded: 0,
+      crawlerEventsExcluded: 0,
       missingPathPageViews: 0,
       missingReferrerEvents: 0,
     });
@@ -395,6 +410,7 @@ describe('GET /api/analytics/summary', () => {
       ua: 'TestAgent',
       clientTs: '2026-08-15T10:00:00.000Z',
       test: false,
+      crawler: false,
     });
     await t.storage.recordEvent({
       name: 'quiz_started',
@@ -406,17 +422,18 @@ describe('GET /api/analytics/summary', () => {
       ua: 'TestAgent',
       clientTs: '2026-08-16T09:00:00.000Z',
       test: false,
+      crawler: false,
     });
 
     await t.storage.recordEvent({
       name: 'page_view', props: {}, urlPath: '/dev-only', referrer: 'dev.example',
       host: 'dev.octavlearning.com', sessionId: 'sess-dev', ua: 'TestAgent',
-      clientTs: '2026-08-16T10:00:00.000Z', test: false,
+      clientTs: '2026-08-16T10:00:00.000Z', test: false, crawler: false,
     });
     await t.storage.recordEvent({
       name: 'page_view', props: {}, urlPath: '/automation-only', referrer: 'test.example',
       host: 'octavlearning.com', sessionId: 'sess-test', ua: 'TestAgent',
-      clientTs: '2026-08-16T10:00:00.000Z', test: true,
+      clientTs: '2026-08-16T10:00:00.000Z', test: true, crawler: false,
     });
 
     const res = await get(t, '?days=7', admin.cookie);

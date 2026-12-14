@@ -31,6 +31,7 @@ export interface PagePerformanceEvent {
   props: Record<string, unknown>;
   urlPath?: string;
   test?: boolean;
+  crawler?: boolean;
 }
 
 export interface PagePerformanceStats {
@@ -57,6 +58,7 @@ type TtfbTimingStats = Partial<Record<TtfbTimingField, TimingStats>>;
 export interface PagePerformanceReport {
   samples: number;
   testEventsExcluded: number;
+  crawlerEventsExcluded: number;
   includesTest: boolean;
   units: Record<PagePerformanceMetric, 'ms' | 'score'>;
   byMetric: MetricStats;
@@ -135,7 +137,8 @@ function timingFrom(props: Record<string, unknown>): NavigationTiming | undefine
 
 export function buildPerformanceReport(events: PagePerformanceEvent[], pathLimit = 20, includeTest = false): PagePerformanceReport {
   const performanceEvents = events.filter((event) => event.name === 'page_performance');
-  const includedEvents = includeTest ? performanceEvents : performanceEvents.filter((event) => event.test !== true);
+  const nonCrawlerEvents = performanceEvents.filter((event) => event.crawler !== true);
+  const includedEvents = includeTest ? nonCrawlerEvents : nonCrawlerEvents.filter((event) => event.test !== true);
   const samples: Sample[] = [];
   for (const event of includedEvents) {
     if (event.name !== 'page_performance') continue;
@@ -160,7 +163,8 @@ export function buildPerformanceReport(events: PagePerformanceEvent[], pathLimit
 
   const report: PagePerformanceReport = {
     samples: samples.length,
-    testEventsExcluded: includeTest ? 0 : performanceEvents.length - includedEvents.length,
+    testEventsExcluded: includeTest ? 0 : nonCrawlerEvents.length - includedEvents.length,
+    crawlerEventsExcluded: performanceEvents.length - nonCrawlerEvents.length,
     includesTest: includeTest,
     units: { TTFB: 'ms', FCP: 'ms', LCP: 'ms', CLS: 'score', INP: 'ms' },
     byMetric: {},

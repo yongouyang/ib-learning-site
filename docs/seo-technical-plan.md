@@ -1115,7 +1115,26 @@ The generator in §1.4 already emits this block — `alternatesFor()` is the H0 
 
 ## 4. robots.txt + crawl-budget optimisation
 
-### 4.1 Production `robots.ts` (drop-in replacement for `src/app/robots.ts`)
+### 4.1 Current crawler policy (updated 2026-12-14)
+
+`src/lib/ai-crawlers.json` is the single crawler list used by `src/app/robots.ts`, the
+CloudFront blocker in `terraform/modules/site`, and analytics classification. The agreed
+policy blocks AI-training, AI-search and user-triggered AI fetchers, including GPTBot,
+OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot,
+meta-externalagent and meta-webindexer. Google/Bing indexing, Applebot and
+facebookexternalhit remain allowed.
+
+The CloudFront viewer-request functions return 403 for matching user agents on page and
+API requests. `/robots.txt` is deliberately exempt so cooperative crawlers can read the
+disallow. Identified crawler events are retained as raw operational rows and counted in
+`crawlerEventsExcluded`, but excluded from learner summaries, funnels, RUM and opted-in
+learning journeys. CloudFront access logs use private S3 buckets with 30-day retention;
+their request-data and retention disclosures live in `docs/privacy-notice-draft.md`.
+
+#### Historical training-only design (superseded)
+
+The drop-in below records the earlier policy, which allowed AI answer engines. It is kept
+for the rationale in §4.2, not as the current implementation.
 
 ```ts
 import type { MetadataRoute } from 'next';

@@ -90,6 +90,7 @@ function event(overrides: Partial<NormalizedAnalyticsEvent>): NormalizedAnalytic
     ua: 'TestAgent',
     clientTs: '2026-08-16T10:00:00.000Z',
     test: false,
+    crawler: false,
     ...overrides,
   };
 }

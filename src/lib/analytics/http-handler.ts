@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { isAiCrawlerUserAgent } from '../ai-crawlers';
 import { resolveSession, sessionTokenFromCookie } from '../auth/session';
 import { devGateDenied, DEV_GATE_ERROR } from '../auth/dev-gate';
 import { getAnalyticsDeps } from './deps';
@@ -117,6 +118,7 @@ export async function handleAnalyticsEvent(
   if (!allowed) return json({ error: 'Too many events' }, 429);
 
   const requestUrl = new URL(req.url);
+  const userAgent = req.headers.get('user-agent') ?? '';
   const normalized: NormalizedAnalyticsEvent = {
     name: event.name,
     props: event.props as Record<string, unknown>,
@@ -131,15 +133,16 @@ export async function handleAnalyticsEvent(
     // URL hits (origin domain) and the dev/e2e Next route (localhost).
     host: req.headers.get('x-forwarded-host') ?? requestUrl.hostname,
     sessionId: event.sessionId,
-    ua: (req.headers.get('user-agent') ?? '').slice(0, ANALYTICS_MAX_UA),
+    ua: userAgent.slice(0, ANALYTICS_MAX_UA),
     clientTs: event.clientTs,
     test: event.test,
+    crawler: isAiCrawlerUserAgent(userAgent),
   };
 
   await deps.storage.recordEvent(normalized);
 
   let refreshCookie: string | null = null;
-  if (isLearningJourneyEvent(event.name) && sessionTokenFromCookie(req)) {
+  if (!normalized.crawler && isLearningJourneyEvent(event.name) && sessionTokenFromCookie(req)) {
     try {
       const auth = await resolveSession(req, deps.storage);
       if (auth.ok && auth.user.journeyAnalyticsOptIn === true) {

@@ -61,6 +61,7 @@ export class InMemoryAnalyticsStorage extends InMemoryProgressStorage implements
       sessionId: event.sessionId,
       ua: event.ua,
       ...(event.test ? { test: true } : {}),
+      ...(event.crawler ? { crawler: true } : {}),
       expiresAt: Math.floor(nowMs / 1000) + ANALYTICS_RAW_TTL_DAYS * 86_400,
     });
 
