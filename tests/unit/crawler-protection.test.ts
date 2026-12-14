@@ -10,6 +10,7 @@ import {
 } from '@/lib/ai-crawlers';
 
 const siteTf = readFileSync(path.join(process.cwd(), 'terraform/modules/site/main.tf'), 'utf8');
+const productionTf = readFileSync(path.join(process.cwd(), 'terraform/envs/prod/main.tf'), 'utf8');
 const ciWorkflow = readFileSync(path.join(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
 const edgeSnippet = readFileSync(path.join(process.cwd(), 'terraform/modules/site/ai-crawler-block.js'), 'utf8');
 
@@ -66,16 +67,28 @@ describe('CloudFront crawler wiring and access logs', () => {
 
   it('checks blocking and log delivery configuration in both deploy smoke suites', () => {
     expect(ciWorkflow.match(/meta-webindexer\/1\.1' "\$SITE_URL\/"/g)).toHaveLength(2);
-    expect(ciWorkflow.match(/DistributionConfig\.Logging\.Enabled/g)).toHaveLength(2);
+    expect(ciWorkflow.match(/aws logs describe-deliveries --region us-east-1/g)).toHaveLength(2);
   });
 
-  it('enables cookie-free access logs with private encrypted 30-day storage', () => {
+  it('uses standard logging v2 because legacy S3 logging does not support ap-east-1', () => {
+    expect(siteTf).toContain('resource "aws_cloudwatch_log_delivery_source" "cloudfront"');
+    expect(siteTf).toContain('resource "aws_cloudwatch_log_delivery_destination" "s3"');
+    expect(siteTf).toContain('resource "aws_cloudwatch_log_delivery" "cloudfront_s3"');
+    expect(siteTf).toContain('log_type     = "ACCESS_LOGS"');
+    expect(siteTf).toContain('output_format = "w3c"');
+    expect(siteTf).not.toContain('logging_config');
+    expect(siteTf).not.toContain('log-delivery-write');
+    expect(productionTf.match(/aws\.us_east_1 = aws\.us_east_1/g)).toHaveLength(2);
+  });
+
+  it('delivers cookie-free access logs to private encrypted 30-day storage', () => {
     expect(siteTf).toContain('resource "aws_s3_bucket" "logs"');
-    expect(siteTf).toContain('acl        = "log-delivery-write"');
-    expect(siteTf).toContain('prefix          = "cloudfront/"');
-    expect(siteTf).toContain('include_cookies = false');
+    expect(siteTf).toContain('prefix = "AWSLogs/"');
     expect(siteTf).toContain('days = 30');
     expect(siteTf).toContain('sse_algorithm = "AES256"');
     expect(siteTf).toContain('resource "aws_s3_bucket_public_access_block" "logs"');
+    expect(siteTf).toContain('identifiers = ["delivery.logs.amazonaws.com"]');
+    expect(siteTf).toContain('actions   = ["s3:PutObject"]');
+    expect(siteTf).not.toContain('"cs(Cookie)"');
   });
 });

@@ -1128,8 +1128,10 @@ The CloudFront viewer-request functions return 403 for matching user agents on p
 API requests. `/robots.txt` is deliberately exempt so cooperative crawlers can read the
 disallow. Identified crawler events are retained as raw operational rows and counted in
 `crawlerEventsExcluded`, but excluded from learner summaries, funnels, RUM and opted-in
-learning journeys. CloudFront access logs use private S3 buckets with 30-day retention;
-their request-data and retention disclosures live in `docs/privacy-notice-draft.md`.
+learning journeys. Standard logging v2 uses CloudWatch delivery resources in `us-east-1`
+(the legacy S3 logger does not support opt-in regions such as `ap-east-1`) and private S3
+buckets with 30-day retention. An explicit field list excludes cookies. Request-data and
+retention disclosures live in `docs/privacy-notice-draft.md`.
 
 #### Historical training-only design (superseded)
 

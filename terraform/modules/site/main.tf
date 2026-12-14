@@ -1,3 +1,12 @@
+terraform {
+  required_providers {
+    aws = {
+      source                = "hashicorp/aws"
+      configuration_aliases = [aws.us_east_1]
+    }
+  }
+}
+
 # Site module (docs/aws-deployment-plan.md §4): private S3 bucket behind CloudFront
 # with Origin Access Control. Cache headers are NOT set here — the deploy
 # (`aws s3 sync` with cache-control splits, plan §6 step 5) writes them as S3
@@ -142,19 +151,8 @@ resource "aws_s3_bucket" "logs" {
   bucket = "${var.name_prefix}-site-logs-${data.aws_caller_identity.current.account_id}"
 }
 
-resource "aws_s3_bucket_ownership_controls" "logs" {
-  bucket = aws_s3_bucket.logs.id
-  rule {
-    object_ownership = "BucketOwnerPreferred"
-  }
-}
-
-# CloudFront standard logging (legacy) delivers through the log-delivery ACL.
-resource "aws_s3_bucket_acl" "logs" {
-  bucket     = aws_s3_bucket.logs.id
-  acl        = "log-delivery-write"
-  depends_on = [aws_s3_bucket_ownership_controls.logs]
-}
+# Standard logging v2 supports this opt-in region through CloudWatch delivery;
+# unlike legacy logging, no S3 ACLs are required.
 
 resource "aws_s3_bucket_public_access_block" "logs" {
   bucket                  = aws_s3_bucket.logs.id
@@ -179,7 +177,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "logs" {
     id     = "expire-cloudfront-logs-after-30-days"
     status = "Enabled"
     filter {
-      prefix = "cloudfront/"
+      prefix = "AWSLogs/"
     }
     expiration {
       days = 30
@@ -188,6 +186,44 @@ resource "aws_s3_bucket_lifecycle_configuration" "logs" {
 }
 
 data "aws_iam_policy_document" "logs" {
+  statement {
+    sid       = "AllowCloudWatchDeliveryAclCheck"
+    actions   = ["s3:GetBucketAcl"]
+    resources = [aws_s3_bucket.logs.arn]
+    principals {
+      type        = "Service"
+      identifiers = ["delivery.logs.amazonaws.com"]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = [data.aws_caller_identity.current.account_id]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceArn"
+      values   = ["arn:aws:logs:us-east-1:${data.aws_caller_identity.current.account_id}:delivery-source:${var.name_prefix}-cloudfront-access-logs"]
+    }
+  }
+  statement {
+    sid       = "AllowCloudWatchDeliveryWrite"
+    actions   = ["s3:PutObject"]
+    resources = ["${aws_s3_bucket.logs.arn}/*"]
+    principals {
+      type        = "Service"
+      identifiers = ["delivery.logs.amazonaws.com"]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = [data.aws_caller_identity.current.account_id]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceArn"
+      values   = ["arn:aws:logs:us-east-1:${data.aws_caller_identity.current.account_id}:delivery-source:${var.name_prefix}-cloudfront-access-logs"]
+    }
+  }
   statement {
     sid       = "DenyInsecureTransport"
     effect    = "Deny"
@@ -208,6 +244,38 @@ data "aws_iam_policy_document" "logs" {
 resource "aws_s3_bucket_policy" "logs" {
   bucket = aws_s3_bucket.logs.id
   policy = data.aws_iam_policy_document.logs.json
+}
+
+resource "aws_cloudwatch_log_delivery_source" "cloudfront" {
+  provider     = aws.us_east_1
+  name         = "${var.name_prefix}-cloudfront-access-logs"
+  resource_arn = aws_cloudfront_distribution.site.arn
+  log_type     = "ACCESS_LOGS"
+}
+
+resource "aws_cloudwatch_log_delivery_destination" "s3" {
+  provider      = aws.us_east_1
+  name          = "${var.name_prefix}-cloudfront-access-logs-s3"
+  output_format = "w3c"
+  delivery_destination_configuration {
+    destination_resource_arn = aws_s3_bucket.logs.arn
+  }
+  depends_on = [aws_s3_bucket_policy.logs]
+}
+
+resource "aws_cloudwatch_log_delivery" "cloudfront_s3" {
+  provider                 = aws.us_east_1
+  delivery_source_name     = aws_cloudwatch_log_delivery_source.cloudfront.name
+  delivery_destination_arn = aws_cloudwatch_log_delivery_destination.s3.arn
+  record_fields = [
+    "date", "time", "x-edge-location", "sc-bytes", "c-ip", "cs-method",
+    "cs(Host)", "cs-uri-stem", "sc-status", "cs(Referer)", "cs(User-Agent)",
+    "cs-uri-query", "x-edge-result-type", "x-edge-request-id", "x-host-header",
+    "cs-protocol", "cs-bytes", "time-taken", "x-forwarded-for", "ssl-protocol",
+    "ssl-cipher", "x-edge-response-result-type", "cs-protocol-version", "fle-status",
+    "fle-encrypted-fields", "c-port", "time-to-first-byte", "x-edge-detailed-result-type",
+    "sc-content-type", "sc-content-len",
+  ]
 }
 
 # --- Origin Access Control ----------------------------------------------------
@@ -478,11 +546,6 @@ resource "aws_cloudfront_distribution" "site" {
   default_root_object = "index.html"
   aliases             = var.domain_names
 
-  logging_config {
-    bucket          = aws_s3_bucket.logs.bucket_domain_name
-    prefix          = "cloudfront/"
-    include_cookies = false
-  }
 
   # Origin 1: the private S3 bucket (static site), reached via OAC signing.
   origin {
@@ -1051,7 +1114,6 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
 
-  depends_on = [aws_s3_bucket_acl.logs]
 }
 
 output "bucket_name" {

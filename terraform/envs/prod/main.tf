@@ -658,6 +658,9 @@ module "content_api" {
 # was created in round 1). The cloudfront.net URL keeps working alongside.
 module "site" {
   source = "../../modules/site"
+  providers = {
+    aws.us_east_1 = aws.us_east_1
+  }
 
   feedback_origin_domain      = module.feedback_api.function_url_domain
   auth_origin_domain          = module.auth_api.function_url_domain
@@ -683,6 +686,9 @@ module "site" {
 # feedback Lambda with DEV. Docs: custom-domain-cutover-plan.md §3.
 module "site_prod" {
   source = "../../modules/site"
+  providers = {
+    aws.us_east_1 = aws.us_east_1
+  }
 
   name_prefix                 = "iblearn-prod"
   feedback_origin_domain      = module.feedback_api.function_url_domain

@@ -279,6 +279,7 @@ jobs:
       SITE_URL: https://d2c1g77zfmjpm3.cloudfront.net
       SITE_BUCKET: iblearn-site-305655353474
       DISTRIBUTION_ID: E1BMVEW6YOKNUY
+      LOG_DELIVERY_SOURCE_NAME: iblearn-cloudfront-access-logs
       # DEV environment access gate (docs/stripe-subscriptions-plan.md §6.8):
       # accounts allowed to use the DEV environment's /api/*. Must be passed by
       # BOTH deploy jobs — they apply the same Terraform root, so a job that
@@ -441,7 +442,7 @@ jobs:
               # so cooperative agents can learn the same disallow policy.
               curl -sS -o /dev/null -w '%{http_code}' -A 'meta-webindexer/1.1' "$SITE_URL/" | grep -q '^403$'
               curl -fsS -A 'meta-webindexer/1.1' "$SITE_URL/robots.txt" | grep -q 'User-Agent: meta-webindexer'
-              aws cloudfront get-distribution-config --id "$DISTRIBUTION_ID" --query 'DistributionConfig.Logging.Enabled' --output text | grep -qx 'true'
+              aws logs describe-deliveries --region us-east-1 --query "deliveries[?deliverySourceName=='$LOG_DELIVERY_SOURCE_NAME'].id" --output text | grep -q .
               # The origin must be serving THIS commit's build. version.json is
               # written by build-static.sh from git HEAD and ships with out/, so a
               # mismatch means the sync/invalidation did not land this build (or a
@@ -565,6 +566,7 @@ jobs:
       SITE_URL: https://octavlearning.com
       SITE_BUCKET: iblearn-prod-site-305655353474
       DISTRIBUTION_ID: EYC8IOH4L9SXT
+      LOG_DELIVERY_SOURCE_NAME: iblearn-prod-cloudfront-access-logs
       # DEV environment access gate (docs/stripe-subscriptions-plan.md §6.8).
       # The Lambdas are SHARED between dev and prod, so this is the same
       # allowlist either way — it must be passed by both jobs or a deploy from
@@ -725,7 +727,7 @@ jobs:
               # so cooperative agents can learn the same disallow policy.
               curl -sS -o /dev/null -w '%{http_code}' -A 'meta-webindexer/1.1' "$SITE_URL/" | grep -q '^403$'
               curl -fsS -A 'meta-webindexer/1.1' "$SITE_URL/robots.txt" | grep -q 'User-Agent: meta-webindexer'
-              aws cloudfront get-distribution-config --id "$DISTRIBUTION_ID" --query 'DistributionConfig.Logging.Enabled' --output text | grep -qx 'true'
+              aws logs describe-deliveries --region us-east-1 --query "deliveries[?deliverySourceName=='$LOG_DELIVERY_SOURCE_NAME'].id" --output text | grep -q .
               # The origin must be serving THIS commit's build. version.json is
               # written by build-static.sh from git HEAD and ships with out/, so a
               # mismatch means the sync/invalidation did not land this build (or a

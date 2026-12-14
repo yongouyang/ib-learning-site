@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-14 — Fix CloudFront logging in the Hong Kong region
+Git HEAD: `96c21b8` (develop, tree dirty: logging-v2 fix)
+Done: diagnosed DEV CI/CD 49314187086: legacy CloudFront S3 logging rejected both distributions because legacy logging does not support opt-in `ap-east-1`; ACL and IAM checks were valid. Replaced it with standard logging v2 CloudWatch delivery source/destination/link in `us-east-1`, source-scoped S3 write policy, explicit cookie-free fields, provider aliases and delivery smoke checks.
+Verified: 1895 unit; tsc; lint 0 errors (35 baseline); Terraform fmt/validate; seven crawler tests. Live `describe-configuration-templates` confirms every field and w3c. Targeted plan: 6 add / 16 change / 4 destroy, with only the two obsolete ACL + two ownership resources removed.
+Next: commit/push the fix when requested, monitor DEV apply/smoke, then confirm actual S3 log delivery before PROD promotion.
+Notes: no local apply. The failed CI apply created log buckets and edge functions but stopped before site sync; no local Terraform changes were made. Existing site traffic stayed available.
+
+---
+
 ## 2026-12-14 — AI crawler blocking and 30-day edge logs
 Git HEAD: `6725822` (develop, tree dirty: prior entries + crawler implementation)
 Done: added the shared 18-agent AI training/search/fetcher blocklist (`src/lib/ai-crawlers.json`), robots disallows and CloudFront 403 enforcement on every behavior while preserving `/robots.txt`, Google/Bing, Applebot and Facebook previews. Added server-derived crawler markers, learner/RUM/funnel/journey exclusion with `crawlerEventsExcluded`, private cookie-free CloudFront logs with 30-day lifecycle expiry, deploy smoke checks, privacy/SEO docs and regression tests.
