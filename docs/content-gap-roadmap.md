@@ -147,6 +147,18 @@ Implemented locally as a separate, unreleased batch: `/ks3/chemistry` and `/igcs
 
 Next: release this batch separately, then use `npm run analyze:funnel` (`ctaClicks` plus source-topic buckets) and fresh Search Console page/query data to compare behaviour with the Round 1 baseline. Do not infer a content gap or launch another Chemistry wave from CTA counts alone.
 
+## Round 1 evidence refresh and Round 3 expansion assessment (2026-12-16)
+
+The 30-day production funnel contains **325 attempts / 307 sessions**, but only **eight sessions** have an answer, completion, exam, AI-success or login event. The 308 topic-page starts produced two first answers and one completion; generic browser user agents and zero `crawlerEventsExcluded` mean the raw increase is not a learner-demand baseline. The four exam starts were `math-y8` ×2, `math-y7` ×1 and `chin-ks3` ×1, alongside three diagnostic starts. Year 8 already has its demand-led set 3, so this does not support another paper batch. PROD has no CTA events because the tracked Chemistry shortcuts remain DEV-only. AI evidence is unchanged: one December 8 help request failed `login_required`, with no successful production help or marking events.
+
+Search Console for **15 Sep–14 Dec** reports **21 clicks / 1.23K impressions / 1.7% CTR / average position 27.9** across 156 queries. `igcse chemistry` remains the largest visible query (**51 impressions, 0 clicks**); `unsaturated meaning in chemistry igcse` entered the top ten (**5 impressions**), while `maths test year 7` earned one click. RUM remains automation-heavy: TTFB **n=793, p50/p75 871/962 ms**; the navigation-timing subset (**n=695**) places p50 request time at **804 ms**. This does not localise a real-user performance defect.
+
+**Round 3 decisions:** keep Biology 0610 at the assessment/planning stage; its deferred §11–13, §16 and §19–20 scope has no fresh usage or search lead over Chemistry. Add no paper set 3 and no blanket illustration or authored-variant wave from this sample. Reassess after the crawler/CTA release reaches PROD and accumulates independent learner sessions.
+
+## Round 2 organic Chemistry query-fit follow-up (2026-12-16)
+
+Retitled `chem-igcse-organic-fuels` to name saturated and unsaturated hydrocarbons explicitly, and revised its existing IGCSE hub shortcut to surface the same distinction plus the bromine-water test. The topic already teaches and assesses the queried concept, so no new topic, question or paper was added. The stable CTA id is unchanged for before/after measurement.
+
 ## Targeted IGCSE wave — Chemistry 0620 (implemented 2026-11-03)
 
 **Implementation result:** added all three topics at the full standard with one reviewed SVG

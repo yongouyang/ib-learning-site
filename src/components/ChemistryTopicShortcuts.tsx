@@ -52,8 +52,8 @@ const SHORTCUTS = {
     },
     {
       topicId: 'chem-igcse-organic-fuels',
-      label: 'Organic fuels',
-      detail: 'Petroleum, alkanes, alkenes and cracking',
+      label: 'Organic fuels, alkanes & alkenes',
+      detail: 'Saturated vs unsaturated hydrocarbons, cracking and bromine water',
       ctaId: 'igcse_chemistry_organic_fuels',
     },
   ],

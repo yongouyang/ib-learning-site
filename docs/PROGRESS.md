@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-16 — Rounds 1–3 evidence and organic Chemistry query fit
+Git HEAD: `a8ebfbf` (develop, tree dirty: Round 2 copy + evidence/roadmap entries)
+Done: reviewed 30-day production funnels, AI events, assessment use, RUM and 15 Sep–14 Dec Search Console. Retitled `chem-igcse-organic-fuels` and revised its hub shortcut for saturated/unsaturated hydrocarbon intent; stable CTA id and all content counts unchanged. Recorded Round 3 decisions in `content-gap-roadmap.md`: Biology remains scoped, with no new paper, blanket illustration or variant wave supported by this sample.
+Verified: registry, content 0/0, illustrations/layout, 1895 unit, tsc, lint 0 errors (35 baseline), static 436 URLs / 1,180 pages + sitemap/leak PASS. Static Desktop 168 passed / 4 skipped, iPhone 155/17, iPad 156/16, journeys 319 PASS. 147-page 375px overflow PASS; eight mobile/desktop light/dark UX shots reviewed with no findings/waivers.
+Next: commit/push this batch when requested; promote the crawler/CTA release and this batch through CI, then collect clean independent CTA, source-topic, AI and RUM evidence before selecting another content or performance wave.
+Notes: only eight 30-day sessions showed meaningful activity; four exam starts do not justify another set-3 batch, and production AI still has no successful interaction. Raw funnel/RUM growth remains automation-heavy. Read-only production queries only; no deploy, production writes or local Terraform apply. Prior PROGRESS.md edits preserved.
+
+---
+
+## 2026-12-15 — DEV crawler blocking and v2 log delivery verified
+Git HEAD: `a8ebfbf` (develop, tree clean before this entry)
+Done: deployed the logging-v2 fix through DEV CI/CD 49323484099. Live `meta-webindexer` requests receive 403 on pages and APIs; robots stays readable, Googlebot/Applebot/Facebook previews return 200. CloudWatch now delivers real CloudFront logs to the private DEV S3 bucket.
+Verified: all CI gates, Terraform apply, smoke and live SEO PASS; DEV serves `a8ebfbf`. Two real log objects (38,044 and 7,001 bytes) contain blocked `/login`, quiz, `/` and `/api/auth/me` requests, with no `cs(Cookie)` field. 1895 unit, tsc, lint 0 errors (35 baseline) passed before push.
+Next: promote `a8ebfbf` to main when requested and apply the same smoke/log verification to PROD. Observe cleaner real-user RUM; resume Chemistry and AI-quality work.
+Notes: the 15-minute watcher initially used invalid JMESPath `Size>0`; corrected to `Size > 0`, which found the delivered files. That timeout was not a delivery failure. No local apply or production-data writes.
+
+---
+
 ## 2026-12-14 — Fix CloudFront logging in the Hong Kong region
 Git HEAD: `96c21b8` (develop, tree dirty: logging-v2 fix)
 Done: diagnosed DEV CI/CD 49314187086: legacy CloudFront S3 logging rejected both distributions because legacy logging does not support opt-in `ap-east-1`; ACL and IAM checks were valid. Replaced it with standard logging v2 CloudWatch delivery source/destination/link in `us-east-1`, source-scoped S3 write policy, explicit cookie-free fields, provider aliases and delivery smoke checks.
