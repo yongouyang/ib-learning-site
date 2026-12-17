@@ -194,7 +194,7 @@ sets + AI marking.
   2026–2028 PDF confirms every included objective is Supplement. **18.2.3 hydrophyte /
   xerophyte adaptations remains explicitly deferred**: KS3 already covers it in depth, so
   it needs a genuinely distinct exam-application treatment rather than a repeat.
-  Still open: §11–13 gas exchange/respiration/excretion; §16 reproduction; §19–20 ecology;
+  Still open after the 2026-12-17 gas-exchange/respiration/excretion wave: §16 reproduction; §19–20 ecology;
   §10 Core + §15 disease/drugs (+ the deferred immunity Extended topic); §21 biotechnology.
 - **English**: speaking & listening (Component 4) is out of scope permanently; coursework
   route is served but not guided.

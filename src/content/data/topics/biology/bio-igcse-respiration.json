@@ -1,0 +1,321 @@
+{
+  "id": "bio-igcse-respiration",
+  "subjectId": "biology",
+  "title": "Respiration",
+  "description": "Energy use, aerobic and anaerobic respiration, yeast practicals, balanced equations and oxygen debt for Cambridge IGCSE Biology 0610, including Core and Supplement objectives.",
+  "stage": "igcse",
+  "course": "0610",
+  "notes": [
+    {
+      "id": "bio-igcse-respiration-n1",
+      "heading": "Respiration and the Uses of Energy (12.1.1)",
+      "body": "📌 Respiration happens in cells\nRespiration is a series of **chemical reactions in living cells** that breaks down nutrient molecules to release energy. It is not the same as breathing or gas exchange, which move gases between the organism and its surroundings.\n\n🔑 Uses of energy listed by the syllabus\nEnergy released in respiration is used for **muscle contraction, protein synthesis, cell division, active transport, growth, the passage of nerve impulses and maintenance of a constant body temperature**. Every living organism respires continuously, including plants at night and during daylight.\n\n💡 Worked Example\nA root hair cell takes up mineral ions against a concentration gradient. This is **active transport**, so it depends on energy released by respiration. A lack of oxygen can therefore reduce ion uptake even when ions are available in the soil.\n\n⚠️ Common Mistake\nWriting that respiration 'creates energy' or only occurs during exercise. Respiration releases energy already stored in nutrient molecules, and it occurs in living cells all the time.\n\n📎 Key Points to Remember\nRespiration = cellular chemical reactions + nutrient breakdown + energy release for life processes."
+    },
+    {
+      "id": "bio-igcse-respiration-n2",
+      "heading": "Aerobic Respiration (12.2.1–3)",
+      "body": "📌 Core definition\n**Aerobic respiration** is the chemical reactions in cells that use **oxygen** to break down nutrient molecules and release energy. The Core word equation is:\n**glucose + oxygen → carbon dioxide + water**\n\n🔑 Supplement balanced equation\n**C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O**\nThe six oxygen molecules on the left and the coefficients on the right balance every carbon, hydrogen and oxygen atom. Energy is released but is not written as a chemical reactant or product in the balanced equation.\n\n🔑 Where it happens\nAerobic respiration occurs mainly in mitochondria. Cells with high energy demands, such as active muscle cells, generally contain many mitochondria.\n\n⚠️ Common Mistake\nReversing the equation to give photosynthesis, omitting oxygen, or writing energy as a molecule that balances the atoms. Check that glucose and oxygen are reactants and carbon dioxide and water are products.\n\n📎 Key Points to Remember\nAerobic = uses oxygen. Core words and the Supplement balanced equation describe the same overall process."
+    },
+    {
+      "id": "bio-igcse-respiration-n3",
+      "heading": "Anaerobic Respiration in Yeast and Muscles (12.3.1–5)",
+      "body": "📌 Core definition\n**Anaerobic respiration** is the chemical reactions in cells that break down nutrient molecules to release energy **without using oxygen**. It releases **much less energy per glucose molecule** than aerobic respiration because the products still contain unreleased chemical energy.\n\n🔑 In yeast\nCore word equation: **glucose → alcohol + carbon dioxide**. The alcohol is ethanol. Supplement balanced equation:\n**C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂**\n\n🔑 In muscles during vigorous exercise\n**glucose → lactic acid**. This pathway can release some energy when oxygen delivery is insufficient, but lactic acid accumulates in muscles and blood.\n\n⚠️ Common Mistake\nWriting lactic acid as the product in yeast, or alcohol and carbon dioxide as the products in human muscle. Also avoid saying anaerobic respiration releases no energy: it releases **less**, not zero.\n\n📎 Key Points to Remember\nYeast → ethanol + CO₂. Vigorous muscle → lactic acid. Both use no oxygen and release much less energy per glucose."
+    },
+    {
+      "id": "bio-igcse-respiration-n4",
+      "heading": "Investigating Temperature and Respiration in Yeast (12.1.2)",
+      "body": "📌 A controlled investigation\nUse identical yeast-and-glucose mixtures at several controlled temperatures. Keep yeast mass or concentration, glucose concentration and volume, total mixture volume and measurement time the same. Measure carbon dioxide produced in a fixed time using gas volume, bubble counting with caution, or a suitable sensor. Include a boiled-yeast control where appropriate.\n\n🔑 Interpreting the result\nAs temperature rises from low values, respiration usually accelerates because enzyme-controlled reactions occur more frequently. Beyond the optimum, rate falls sharply as enzymes denature and their active sites no longer fit their substrates. Use measured CO₂ production as evidence of respiration rate.\n\n💡 Worked Example\nIf identical mixtures produce 8 cm³ of gas at 20°C, 19 cm³ at 35°C and 3 cm³ at 60°C in the same time, the 35°C mixture respired fastest. The low value at 60°C is consistent with enzyme denaturation, not with yeast using less glucose because it is 'too energetic'.\n\n⚠️ Common Mistake\nChanging temperature and glucose concentration together, or treating bubble size as irrelevant when comparing bubble counts. A valid conclusion requires controlled variables and a defined measurement interval.\n\n📎 Key Points to Remember\nOne independent variable: temperature. One measured response: CO₂ production over time. Expect an optimum followed by a steep decrease.",
+      "illustration": {
+        "src": "/images/biology/bio-igcse-respiration-yeast-investigation.svg",
+        "alt": "A controlled yeast respiration experiment with identical yeast and glucose mixtures in three water baths at different temperatures, delivery tubes leading to gas collectors, and a boiled-yeast control.",
+        "caption": "Compare carbon dioxide production over the same time while only temperature changes. Gas volume provides a measure of respiration rate."
+      }
+    },
+    {
+      "id": "bio-igcse-respiration-n5",
+      "heading": "Comparing Aerobic and Anaerobic Respiration",
+      "body": "🔑 Compare the essential features\nAerobic respiration uses oxygen and forms carbon dioxide and water from glucose. Anaerobic respiration does not use oxygen and forms different products depending on the organism and tissue. Both release energy from nutrient molecules; neither is the same as ventilation.\n\n🔑 Why energy yields differ\nAerobic respiration breaks glucose down more completely. Anaerobic products such as ethanol and lactic acid still contain chemical energy, so much less energy is released per glucose molecule. Do not memorise a single ATP number: the syllabus comparison is **much less energy**, not a fixed universal total.\n\n💡 Worked Example\nTwo muscle cells receive the same amount of glucose. Cell A has sufficient oxygen; cell B does not. Cell A can release more energy per glucose and forms carbon dioxide and water. Cell B releases less energy and forms lactic acid during vigorous activity.\n\n⚠️ Common Mistake\nSaying anaerobic respiration occurs only when an organism has completely stopped breathing. Oxygen shortage at the cellular level can trigger anaerobic respiration even while breathing rate and depth increase.\n\n📎 Key Points to Remember\nCompare oxygen use, products and relative energy per glucose. Keep the two anaerobic product equations separate."
+    },
+    {
+      "id": "bio-igcse-respiration-n6",
+      "heading": "Lactic Acid and Oxygen Debt (12.3.6–7)",
+      "body": "📌 Build-up during vigorous exercise\nWhen anaerobic respiration occurs in muscles, **lactic acid builds up in the muscles and blood**, causing an **oxygen debt**. This is the extra oxygen required after exercise to process the accumulated lactic acid through aerobic respiration.\n\n🔑 Removing the oxygen debt (Supplement sequence)\n1. The **heart rate remains high**, transporting lactic acid in the blood from muscles to the liver.\n2. **Breathing remains deeper and faster**, supplying oxygen for aerobic respiration of lactic acid.\n3. **Lactic acid undergoes aerobic respiration in the liver**.\n\n💡 Worked Example\nImmediately after a sprint, an athlete's muscles have produced lactic acid. Continued rapid circulation moves it to the liver while continued deep breathing supplies oxygen. Breathing and heart rate gradually return towards resting values as the debt is removed.\n\n⚠️ Common Mistake\nClaiming the debt is repaid simply by 'breathing in oxygen to the muscles', or that lactic acid is exhaled as carbon dioxide directly. The required pathway includes **transport to the liver and aerobic respiration there**.\n\n📎 Key Points to Remember\nFast heart rate = transport. Fast, deep breathing = oxygen supply. Liver = aerobic respiration of lactic acid."
+    },
+    {
+      "id": "bio-igcse-respiration-n7",
+      "heading": "Applications and Exam-Style Interpretation",
+      "body": "💡 Yeast applications\nYeast anaerobic respiration produces ethanol and carbon dioxide. Carbon dioxide forms bubbles that make bread dough rise, while ethanol is the alcohol produced in brewing. If oxygen is plentiful, yeast can respire aerobically instead and produce carbon dioxide and water.\n\n💡 Read experimental evidence carefully\nMore gas collected in the same time indicates a higher rate of yeast respiration, but only if temperature, mixture composition and collection method are controlled. A lower rate after excessive heating supports denaturation; it does not show that enzymes have been 'used up'.\n\n💡 Link systems during exercise\nVigorous muscle contraction increases energy demand. Faster circulation delivers oxygen and glucose, faster and deeper breathing supports gas exchange, anaerobic respiration may supplement energy release, and oxygen-debt recovery then involves the heart, lungs, blood and liver.\n\n⚠️ Common Mistake\nTreating each fact as an isolated slogan. In explanation questions, write a causal chain and name the exact products, site and transport route required.\n\n✅ Check\nCan you give all three equations, design a controlled yeast-temperature investigation, and explain all three stages of oxygen-debt removal?"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "bio-igcse-respiration-f1",
+      "term": "Respiration",
+      "definition": "Chemical reactions in living cells that break down nutrient molecules to release energy.",
+      "example": "Energy released in muscle cells supports contraction."
+    },
+    {
+      "id": "bio-igcse-respiration-f2",
+      "term": "Uses of energy",
+      "definition": "Muscle contraction, protein synthesis, cell division, active transport, growth, nerve impulses and constant body temperature.",
+      "example": "Root hair cells use energy for active transport of mineral ions."
+    },
+    {
+      "id": "bio-igcse-respiration-f3",
+      "term": "Aerobic respiration",
+      "definition": "Chemical reactions that use oxygen to break down nutrient molecules and release energy.",
+      "example": "Glucose + oxygen → carbon dioxide + water."
+    },
+    {
+      "id": "bio-igcse-respiration-f4",
+      "term": "Balanced aerobic equation",
+      "definition": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O.",
+      "example": "The coefficients balance all carbon, hydrogen and oxygen atoms."
+    },
+    {
+      "id": "bio-igcse-respiration-f5",
+      "term": "Anaerobic respiration",
+      "definition": "Chemical reactions that break down nutrient molecules to release energy without oxygen.",
+      "example": "It releases much less energy per glucose than aerobic respiration."
+    },
+    {
+      "id": "bio-igcse-respiration-f6",
+      "term": "Anaerobic respiration in yeast",
+      "definition": "Glucose → alcohol + carbon dioxide; the alcohol is ethanol.",
+      "example": "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂."
+    },
+    {
+      "id": "bio-igcse-respiration-f7",
+      "term": "Anaerobic respiration in muscles",
+      "definition": "Glucose → lactic acid during vigorous exercise when oxygen supply is insufficient.",
+      "example": "Lactic acid can accumulate in muscles and blood."
+    },
+    {
+      "id": "bio-igcse-respiration-f8",
+      "term": "Temperature investigation",
+      "definition": "Measure yeast CO₂ production over a fixed time at controlled temperatures while other variables stay constant.",
+      "example": "Equal yeast-glucose mixtures are placed in different water baths."
+    },
+    {
+      "id": "bio-igcse-respiration-f9",
+      "term": "High-temperature effect",
+      "definition": "Above the optimum, enzymes denature and yeast respiration rate falls sharply.",
+      "example": "A heated mixture may produce less gas than a moderately warmed one."
+    },
+    {
+      "id": "bio-igcse-respiration-f10",
+      "term": "Oxygen debt",
+      "definition": "The extra oxygen required after vigorous exercise for aerobic respiration of accumulated lactic acid.",
+      "example": "Breathing remains deeper and faster after a sprint."
+    },
+    {
+      "id": "bio-igcse-respiration-f11",
+      "term": "Lactic acid transport",
+      "definition": "Continued fast heart rate transports lactic acid in blood from muscles to the liver.",
+      "example": "Circulation remains rapid during early recovery."
+    },
+    {
+      "id": "bio-igcse-respiration-f12",
+      "term": "Oxygen-debt removal in the liver",
+      "definition": "Lactic acid undergoes aerobic respiration in the liver using oxygen supplied by continued faster, deeper breathing.",
+      "example": "Breathing gradually returns towards resting rate as recovery proceeds."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bio-igcse-respiration-q1",
+      "stem": "Which process directly uses energy released by respiration?",
+      "choices": [
+        "Evaporation of water from a leaf",
+        "Active transport of ions into a root hair cell",
+        "Diffusion of oxygen into the lungs",
+        "Egestion of undigested food"
+      ],
+      "correctIndex": 1,
+      "explanation": "Active transport moves particles against a concentration gradient and requires energy released by respiration. Diffusion and evaporation do not directly consume this energy.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-igcse-respiration-q2",
+      "stem": "Which word equation describes aerobic respiration?",
+      "choices": [
+        "Glucose → lactic acid",
+        "Carbon dioxide + water → glucose + oxygen",
+        "Glucose + oxygen → carbon dioxide + water",
+        "Glucose → alcohol + carbon dioxide"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aerobic respiration uses oxygen to break down glucose, releasing energy and forming carbon dioxide and water.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-igcse-respiration-q3",
+      "stem": "What are the products of anaerobic respiration in yeast?",
+      "choices": [
+        "Alcohol and carbon dioxide",
+        "Lactic acid only",
+        "Carbon dioxide and water",
+        "Oxygen and glucose"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yeast converts glucose to alcohol, specifically ethanol, and carbon dioxide during anaerobic respiration.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-igcse-respiration-q4",
+      "stem": "How does anaerobic respiration compare with aerobic respiration?",
+      "choices": [
+        "It always releases more energy per glucose",
+        "It releases the same energy per glucose",
+        "It uses more oxygen per glucose",
+        "It releases much less energy per glucose"
+      ],
+      "correctIndex": 3,
+      "explanation": "Anaerobic products still contain chemical energy, so anaerobic respiration releases much less energy per glucose molecule than aerobic respiration.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-igcse-respiration-q5",
+      "stem": "Which equation is the balanced chemical equation for anaerobic respiration in yeast?",
+      "choices": [
+        "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O",
+        "C₆H₁₂O₆ → C₃H₆O₃",
+        "C₆H₁₂O₆ + 6O₂ → 2C₂H₅OH + 2CO₂",
+        "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂"
+      ],
+      "correctIndex": 2,
+      "explanation": "One glucose molecule forms two ethanol and two carbon dioxide molecules without oxygen. Carbon, hydrogen and oxygen atoms balance on both sides.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-respiration-q6",
+      "stem": "Why does yeast respiration rate fall sharply after heating well above its optimum temperature?",
+      "choices": [
+        "Enzymes denature and their active sites no longer fit their substrates",
+        "Oxygen becomes a reactant in anaerobic respiration",
+        "Glucose turns into alcohol without enzyme action",
+        "The yeast begins photosynthesis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Excessive temperature changes enzyme structure and active-site shape, reducing catalysis and therefore the rate of respiration.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-respiration-q7",
+      "stem": "Which equation is balanced for aerobic respiration?",
+      "choices": [
+        "C₆H₁₂O₆ + O₂ → CO₂ + H₂O",
+        "C₆H₁₂O₆ → 6CO₂ + 6H₂O",
+        "C₆H₁₂O₆ + 6O₂ → 6CO₂ + H₂O",
+        "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O"
+      ],
+      "correctIndex": 3,
+      "explanation": "The coefficients 1, 6, 6 and 6 balance six carbon atoms, twelve hydrogen atoms and eighteen oxygen atoms on each side.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-respiration-q8",
+      "stem": "Why can vigorous exercise lead to anaerobic respiration in muscles even though breathing rate increases?",
+      "choices": [
+        "The lungs stop exchanging gases completely",
+        "Oxygen delivery to muscles can still fail to meet the increased cellular demand",
+        "Muscle cells destroy their mitochondria during exercise",
+        "Faster breathing prevents oxygen entering the blood"
+      ],
+      "correctIndex": 1,
+      "explanation": "Breathing and circulation increase oxygen supply, but very high muscle demand can exceed that supply, so anaerobic respiration supplements energy release.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-respiration-q9",
+      "stem": "Which sequence correctly describes removal of oxygen debt after exercise?",
+      "choices": [
+        "Fast heart rate transports lactic acid to the liver; faster, deeper breathing supplies oxygen; lactic acid undergoes aerobic respiration in the liver",
+        "Breathing stops; lactic acid enters the alveoli; all lactic acid is exhaled",
+        "The liver releases lactic acid into muscles; heart rate falls immediately; oxygen is no longer needed",
+        "Carbon dioxide becomes lactic acid in the blood; the kidneys exhale it"
+      ],
+      "correctIndex": 0,
+      "explanation": "Recovery requires circulation to transport lactic acid to the liver, ventilation to supply oxygen, and aerobic respiration of lactic acid in the liver.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-respiration-q10",
+      "stem": "In a yeast-temperature investigation, which variable should be deliberately changed?",
+      "choices": [
+        "Glucose concentration",
+        "Volume of yeast mixture",
+        "Measurement time",
+        "Temperature of the water bath"
+      ],
+      "correctIndex": 3,
+      "explanation": "Temperature is the independent variable. Yeast and glucose amounts, mixture volume and measurement time should be controlled.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-respiration-q11",
+      "stem": "Identical yeast mixtures produce these gas volumes in ten minutes: 6 cm³ at 15°C, 18 cm³ at 30°C and 4 cm³ at 55°C. Which conclusion is best supported?",
+      "choices": [
+        "Respiration always rises linearly with temperature",
+        "Respiration is faster at 30°C than at 15°C or 55°C, consistent with an optimum and denaturation at high temperature",
+        "Yeast respires fastest at 55°C because heat destroys glucose",
+        "No respiration occurred at 15°C"
+      ],
+      "correctIndex": 1,
+      "explanation": "The greatest gas volume in the same time indicates the fastest respiration at 30°C. The reduced rate at 55°C is consistent with enzyme denaturation.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-igcse-respiration-q12",
+      "stem": "A student changes both water-bath temperature and glucose concentration, then finds different gas volumes. Why is the conclusion unreliable?",
+      "choices": [
+        "Carbon dioxide cannot be measured in yeast experiments",
+        "Temperature never affects enzyme-controlled reactions",
+        "Two variables changed, so the result cannot be attributed to temperature alone",
+        "Yeast can only respire at one glucose concentration"
+      ],
+      "correctIndex": 2,
+      "explanation": "Changing temperature and glucose concentration together confounds the investigation. Only temperature should vary when testing its effect on respiration.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-igcse-respiration-q13",
+      "stem": "After a sprint, an athlete's heart rate and breathing rate remain elevated for several minutes. What is the best explanation?",
+      "choices": [
+        "The body is removing all glucose through the lungs",
+        "Muscles are switching permanently to photosynthesis",
+        "The liver needs to receive carbon dioxide from the alveoli",
+        "Circulation transports lactic acid to the liver and breathing supplies oxygen for its aerobic respiration"
+      ],
+      "correctIndex": 3,
+      "explanation": "These continued responses remove oxygen debt: blood carries lactic acid from muscles to the liver, and increased ventilation supplies oxygen for aerobic respiration there.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-igcse-respiration-q14",
+      "stem": "Two yeast mixtures are identical except that one has been boiled and cooled before glucose is added. What is the purpose of the boiled-yeast mixture?",
+      "choices": [
+        "To act as a control showing whether gas production depends on living, metabolically active yeast",
+        "To increase the optimum temperature of the enzymes",
+        "To provide extra oxygen for aerobic respiration",
+        "To convert ethanol into lactic acid"
+      ],
+      "correctIndex": 1,
+      "explanation": "Boiling denatures enzymes and kills the yeast. Comparing it with active yeast helps attribute gas production to yeast metabolism rather than another change in the apparatus.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-igcse-respiration-q15",
+      "stem": "A muscle cell receives glucose but very little oxygen during vigorous exercise. Which outcome is most likely?",
+      "choices": [
+        "More energy is released per glucose and lactic acid is transported to the liver during recovery",
+        "Much less energy is released per glucose, lactic acid accumulates, and recovery requires oxygen and transport to the liver",
+        "No energy is released and ethanol accumulates in the blood",
+        "Oxygen debt is removed by anaerobic respiration in the alveoli"
+      ],
+      "correctIndex": 0,
+      "explanation": "Anaerobic muscle respiration releases much less energy and forms lactic acid. Recovery uses circulation, oxygen from continued breathing, and aerobic respiration of lactic acid in the liver.",
+      "difficulty": "hard"
+    }
+  ]
+}

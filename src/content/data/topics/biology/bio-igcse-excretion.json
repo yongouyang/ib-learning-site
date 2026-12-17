@@ -1,0 +1,321 @@
+{
+  "id": "bio-igcse-excretion",
+  "subjectId": "biology",
+  "title": "Excretion in Humans",
+  "description": "Excretory products and organs, kidney and nephron structure, liver deamination and urea formation for Cambridge IGCSE Biology 0610, including Core and Supplement objectives.",
+  "stage": "igcse",
+  "course": "0610",
+  "notes": [
+    {
+      "id": "bio-igcse-excretion-n1",
+      "heading": "Excretory Products and Why Removal Matters (13.1.1–2, 13.1.9)",
+      "body": "📌 Excretion removes metabolic waste\nExcretory substances are produced by chemical reactions in the body and must be removed when their accumulation would be harmful. **Carbon dioxide is excreted through the lungs**. The **kidneys excrete urea and excess water and ions** in urine.\n\n🔑 Excretion is not egestion\nCarbon dioxide and urea are made by metabolism: carbon dioxide by respiration and urea following the processing of excess amino acids. Faeces contain undigested food that did not enter the body's cells, so egestion is a different process.\n\n🔑 Why urea must be excreted (Supplement)\n**Urea is toxic** if allowed to accumulate. Formation of urea in the liver converts excess amino-acid nitrogen into a form that can be transported in blood and removed by the kidneys.\n\n⚠️ Common Mistake\nWriting that the lungs excrete oxygen, the kidneys produce urea, or faeces are a product of cellular respiration. Name the substance, its site of production and its excretory organ separately.\n\n📎 Key Points to Remember\nLungs → carbon dioxide. Kidneys → urea + excess water + excess ions. Urea accumulation is toxic."
+    },
+    {
+      "id": "bio-igcse-excretion-n2",
+      "heading": "Urinary System and Kidney Structure (13.1.3–4)",
+      "body": "📌 Core anatomy\nIdentify the **kidneys, ureters, bladder and urethra**. Each kidney produces urine, which travels along a **ureter** to the **bladder**. The bladder stores urine until it leaves the body through the **urethra**. Follow the sequence: kidney → ureter → bladder → urethra.\n\n🔑 Kidney regions (Supplement)\nOn a kidney-section diagram, identify the outer **cortex** and inner **medulla**. A nephron spans these regions, with its associated blood vessels connecting filtration and reabsorption to the circulation.\n\n💡 Worked Example\nA blockage in one ureter obstructs urine flow from the kidney on that side to the bladder. It does not block urine leaving the bladder through the urethra, and it does not directly block the other ureter.\n\n⚠️ Common Mistake\nConfusing ureter with urethra. The **ureter connects kidney to bladder**; the **urethra connects bladder to the outside**. Also avoid swapping cortex and medulla on a labelled section.\n\n📎 Key Points to Remember\nTwo kidneys, two ureters, one bladder, one urethra. Cortex is outer; medulla is inner."
+    },
+    {
+      "id": "bio-igcse-excretion-n3",
+      "heading": "Assimilation of Amino Acids in the Liver (13.1.6)",
+      "body": "📌 Amino acids can be built into proteins\nAfter absorption from the small intestine, amino acids travel to the liver and other tissues. The liver has a role in **assimilation**, converting amino acids into proteins that can be used by the body. Protein synthesis is one use of assimilated amino acids.\n\n🔑 Excess amino acids cannot simply be stored\nAmino acids beyond immediate needs are processed rather than stored unchanged. Their carbon-containing portions can be used in metabolism, while their nitrogen-containing parts must be handled through deamination and urea formation.\n\n💡 Worked Example\nAfter a protein-rich meal, some absorbed amino acids are used to synthesise proteins. Excess amino acids are taken to deamination pathways in the liver; they do not remain indefinitely as a free amino-acid store.\n\n⚠️ Common Mistake\nDefining assimilation as absorption into blood. **Absorption** moves nutrients from the intestine into blood; **assimilation** is the uptake and use of nutrients by cells, including protein synthesis in the liver.\n\n📎 Key Points to Remember\nAmino acids → used to make proteins. Excess amino acids → processed by the liver, not stored unchanged."
+    },
+    {
+      "id": "bio-igcse-excretion-n4",
+      "heading": "Deamination and Urea Formation (13.1.7–8)",
+      "body": "📌 Urea is formed in the liver\n**Excess amino acids** are processed in the liver, and **urea is formed there from them**. Urea then enters the blood and is transported to the kidneys for excretion.\n\n🔑 Deamination (Supplement definition)\n**Deamination is the removal of the nitrogen-containing part of amino acids to form urea.** It occurs in the liver. The remaining parts of the amino-acid molecules can enter other metabolic pathways.\n\n🔑 Trace the nitrogen route\nDietary protein → digestion to amino acids → absorption → excess amino acids in the liver → deamination → urea in blood → filtration by the kidneys → urea in urine.\n\n⚠️ Common Mistake\nSaying deamination removes the whole amino acid directly into urine, or that the kidneys convert amino acids into urea. The liver forms urea; the kidneys remove it from the blood.\n\n📎 Key Points to Remember\nSite = liver. Substrate = excess amino acids. Process = deamination. Nitrogenous product transported to kidneys = urea."
+    },
+    {
+      "id": "bio-igcse-excretion-n5",
+      "heading": "The Nephron: Filtration at the Glomerulus (13.1.5a)",
+      "body": "📌 Nephrons and their blood supply\nA **nephron** is the functional unit of a kidney. It has a long tubule and associated blood vessels. In the renal corpuscle, a knot of capillaries called the **glomerulus** is closely associated with the start of the nephron tubule.\n\n🔑 Filtration (Supplement outline)\nAt the glomerulus, **water, glucose, urea and ions are filtered from the blood** into the nephron. This filtrate contains useful substances as well as excretory products, so selective reabsorption must follow.\n\n💡 Worked Example\nIf glucose appears in the fluid at the start of the nephron, this does not by itself indicate disease: glucose is normally filtered at the glomerulus. In a healthy nephron it is subsequently reabsorbed into the blood.\n\n⚠️ Common Mistake\nWriting that only urea enters the nephron, or that urine is formed directly by filtering blood without further processing. The syllabus specifically includes water, glucose, urea and ions in glomerular filtration.\n\n📎 Key Points to Remember\nGlomerulus filters water + glucose + urea + ions from blood into the nephron. Reabsorption comes next.",
+      "illustration": {
+        "src": "/images/biology/bio-igcse-excretion-nephron.svg",
+        "alt": "A simplified kidney and nephron diagram showing the cortex and medulla, glomerular filtration of water, glucose, urea and ions, reabsorption into associated blood vessels, and urine leaving through the ureter.",
+        "caption": "The glomerulus filters small solutes and water into the nephron. The nephron then returns all glucose, some ions and most water to the blood; urine contains urea and excess water and ions."
+      }
+    },
+    {
+      "id": "bio-igcse-excretion-n6",
+      "heading": "Reabsorption and Urine Formation (13.1.5b–c)",
+      "body": "🔑 Reabsorption into the blood\nThe nephron reabsorbs **all of the glucose, some of the ions and most of the water** from the filtrate back into the associated blood vessels. Useful materials therefore return to the circulation instead of being lost in urine.\n\n🔑 Urine formation\nThe remaining fluid forms **urine containing urea, excess water and excess ions**. The exact amounts of water and ions vary with the body's needs, but urea remains a key excretory product. Urine then passes through the collecting system towards the ureter.\n\n💡 Worked Example\nIf a nephron cannot reabsorb glucose effectively, glucose may remain in the urine even though filtration at the glomerulus is normal. Compare the filtration and reabsorption stages before deciding where the defect lies.\n\n⚠️ Common Mistake\nWriting that all water and ions are reabsorbed, or that glucose is normally excreted in urine. Learn the exact Core/Supplement quantities: **all glucose, some ions, most water**.\n\n📎 Key Points to Remember\nFiltered load → reabsorb all glucose + some ions + most water → urine with urea + excess water + excess ions."
+    },
+    {
+      "id": "bio-igcse-excretion-n7",
+      "heading": "Integrated Excretion: Liver, Blood, Kidneys and Lungs",
+      "body": "💡 Follow carbon and nitrogen wastes\nCarbon dioxide produced by respiring cells travels in blood to the lungs and diffuses into alveoli for expiration. Nitrogen from excess amino acids follows a different route: liver deamination → urea in blood → kidney filtration → urine.\n\n💡 Interpret blood-vessel comparisons\nBlood entering a kidney in the renal artery carries urea for removal. Blood leaving in the renal vein normally has a lower urea concentration because the kidney has filtered and excreted urea. The hepatic vein leaves the liver after urea formation, so it can carry newly formed urea towards the kidneys.\n\n💡 Use structure to localise a defect\nGlomerular damage can alter filtration; tubule damage can reduce reabsorption; a ureter blockage obstructs urine transport. A question may give fluid composition at different nephron positions—compare it with the expected filtration and reabsorption outline rather than adding unrequired mechanisms.\n\n⚠️ Common Mistake\nIntroducing ADH or detailed active-transport mechanisms when the question only requires the 0610 outline. Keep the response anchored to the named organ, vessel, nephron region and expected substances.\n\n✅ Check\nCan you trace both carbon dioxide and amino-acid nitrogen, label the urinary system and nephron, and state exactly what is filtered, reabsorbed and excreted?"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "bio-igcse-excretion-f1",
+      "term": "Excretion by the lungs",
+      "definition": "Carbon dioxide produced by respiration is excreted through the lungs.",
+      "example": "CO₂ diffuses from blood into alveoli before expiration."
+    },
+    {
+      "id": "bio-igcse-excretion-f2",
+      "term": "Excretion by the kidneys",
+      "definition": "Removal of urea and excess water and ions in urine.",
+      "example": "The kidneys filter urea from blood for excretion."
+    },
+    {
+      "id": "bio-igcse-excretion-f3",
+      "term": "Why urea is excreted",
+      "definition": "Urea is toxic if it accumulates, so it must be removed from the body.",
+      "example": "Kidney failure can allow urea concentration in blood to rise."
+    },
+    {
+      "id": "bio-igcse-excretion-f4",
+      "term": "Urine pathway",
+      "definition": "Kidney → ureter → bladder → urethra.",
+      "example": "A ureter carries urine from one kidney to the bladder."
+    },
+    {
+      "id": "bio-igcse-excretion-f5",
+      "term": "Cortex and medulla",
+      "definition": "The cortex is the outer kidney region and the medulla is the inner region.",
+      "example": "Both regions can be identified on a kidney-section diagram."
+    },
+    {
+      "id": "bio-igcse-excretion-f6",
+      "term": "Assimilation in the liver",
+      "definition": "The liver converts amino acids into proteins as part of their uptake and use by the body.",
+      "example": "Some absorbed amino acids become newly synthesised liver proteins."
+    },
+    {
+      "id": "bio-igcse-excretion-f7",
+      "term": "Deamination",
+      "definition": "Removal of the nitrogen-containing part of amino acids in the liver to form urea.",
+      "example": "Excess amino acids undergo deamination rather than being stored unchanged."
+    },
+    {
+      "id": "bio-igcse-excretion-f8",
+      "term": "Urea formation",
+      "definition": "Urea is formed in the liver from excess amino acids and transported in blood to the kidneys.",
+      "example": "Hepatic blood can carry newly formed urea away from the liver."
+    },
+    {
+      "id": "bio-igcse-excretion-f9",
+      "term": "Nephron",
+      "definition": "The functional unit of a kidney, consisting of a tubule and associated blood vessels.",
+      "example": "Filtration and reabsorption occur along a nephron."
+    },
+    {
+      "id": "bio-igcse-excretion-f10",
+      "term": "Glomerular filtration",
+      "definition": "The glomerulus filters water, glucose, urea and ions from blood into the nephron.",
+      "example": "Glucose is present in initial filtrate even though it is normally absent from urine."
+    },
+    {
+      "id": "bio-igcse-excretion-f11",
+      "term": "Reabsorption",
+      "definition": "The nephron returns all glucose, some ions and most water to the blood.",
+      "example": "Reabsorption prevents useful glucose being lost in urine."
+    },
+    {
+      "id": "bio-igcse-excretion-f12",
+      "term": "Urine composition",
+      "definition": "Urine contains urea, excess water and excess ions after filtration and reabsorption.",
+      "example": "The amounts of water and ions vary with the body's needs."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bio-igcse-excretion-q1",
+      "stem": "Which substance is excreted through the lungs?",
+      "choices": [
+        "Urea",
+        "Carbon dioxide",
+        "Undigested food",
+        "Excess amino acids"
+      ],
+      "correctIndex": 1,
+      "explanation": "Carbon dioxide produced by respiration diffuses from blood into the alveoli and is excreted during expiration.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-igcse-excretion-q2",
+      "stem": "Which sequence correctly traces urine through the urinary system?",
+      "choices": [
+        "Kidney → urethra → bladder → ureter",
+        "Bladder → ureter → kidney → urethra",
+        "Kidney → ureter → bladder → urethra",
+        "Ureter → kidney → urethra → bladder"
+      ],
+      "correctIndex": 2,
+      "explanation": "Each ureter carries urine from a kidney to the bladder. The urethra then carries urine from the bladder to the outside.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-igcse-excretion-q3",
+      "stem": "Where is urea formed from excess amino acids?",
+      "choices": [
+        "In the liver",
+        "In the bladder",
+        "In the alveoli",
+        "In the ureters"
+      ],
+      "correctIndex": 0,
+      "explanation": "The liver processes excess amino acids and forms urea, which then travels in the blood to the kidneys for excretion.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-igcse-excretion-q4",
+      "stem": "Which substances do the kidneys excrete in urine?",
+      "choices": [
+        "Only carbon dioxide",
+        "Only glucose and amino acids",
+        "Undigested food and fibre",
+        "Urea and excess water and ions"
+      ],
+      "correctIndex": 3,
+      "explanation": "Urine contains urea and excess water and ions. Glucose is normally reabsorbed, while undigested food is egested rather than excreted by the kidneys.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "bio-igcse-excretion-q5",
+      "stem": "What happens during deamination?",
+      "choices": [
+        "The kidneys convert urea into amino acids",
+        "The lungs remove nitrogen gas from blood",
+        "The liver removes the nitrogen-containing part of amino acids to form urea",
+        "The bladder breaks down proteins into amino acids"
+      ],
+      "correctIndex": 2,
+      "explanation": "Deamination occurs in the liver and removes the nitrogen-containing part of excess amino acids, leading to urea formation.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-excretion-q6",
+      "stem": "On a kidney-section diagram, which labels are correct?",
+      "choices": [
+        "Cortex is the outer region and medulla is the inner region",
+        "Cortex is the inner region and medulla is the outer region",
+        "Cortex is another name for the ureter",
+        "Medulla is the tube leading to the bladder"
+      ],
+      "correctIndex": 0,
+      "explanation": "The renal cortex surrounds the inner medulla. The ureter is a separate urine-transport tube leaving the kidney.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-excretion-q7",
+      "stem": "Which substances are filtered from blood at the glomerulus according to the 0610 outline?",
+      "choices": [
+        "Only urea",
+        "Only water and glucose",
+        "Whole cells and all plasma proteins",
+        "Water, glucose, urea and ions"
+      ],
+      "correctIndex": 3,
+      "explanation": "Glomerular filtration transfers water, glucose, urea and ions from blood into the nephron. Useful substances are then selectively reabsorbed.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-excretion-q8",
+      "stem": "What does a healthy nephron normally reabsorb into the blood?",
+      "choices": [
+        "No glucose, all ions and all water",
+        "All glucose, some ions and most water",
+        "All urea, all glucose and no water",
+        "Only urea and excess ions"
+      ],
+      "correctIndex": 1,
+      "explanation": "The nephron returns all filtered glucose, some ions and most water to the blood, leaving urea and excess water and ions in urine.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-excretion-q9",
+      "stem": "Which fluid best represents normal urine after nephron processing?",
+      "choices": [
+        "Urea, excess water and excess ions",
+        "All filtered glucose and all filtered water",
+        "Only glucose and amino acids",
+        "Undigested food and carbon dioxide"
+      ],
+      "correctIndex": 0,
+      "explanation": "After reabsorption, urine contains urea and the water and ions in excess of the body's needs. Glucose is normally fully reabsorbed.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-excretion-q10",
+      "stem": "Which example describes assimilation of amino acids by the liver?",
+      "choices": [
+        "Moving amino acids from the intestine into blood",
+        "Filtering amino acids into the nephron",
+        "Removing all amino acids in faeces",
+        "Converting amino acids into proteins for use by the body"
+      ],
+      "correctIndex": 3,
+      "explanation": "Assimilation is uptake and use of nutrients by cells. Liver cells can use absorbed amino acids to synthesise proteins.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "bio-igcse-excretion-q11",
+      "stem": "Why is excretion of urea essential?",
+      "choices": [
+        "Urea is needed as the main respiratory substrate",
+        "Urea is toxic if it accumulates in the body",
+        "Urea is required to make all blood cells",
+        "Urea prevents glucose being filtered"
+      ],
+      "correctIndex": 1,
+      "explanation": "Urea formed from excess amino acids is toxic when allowed to accumulate, so its removal by the kidneys protects the internal environment.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-igcse-excretion-q12",
+      "stem": "Which pathway correctly traces nitrogen from excess dietary protein to excretion?",
+      "choices": [
+        "Kidney digestion → urea in the liver → exhalation from lungs",
+        "Amino acids → bladder deamination → glucose in urine",
+        "Amino acids → liver deamination → urea in blood → kidney filtration → urine",
+        "Protein → lung deamination → urea in alveoli → ureter"
+      ],
+      "correctIndex": 2,
+      "explanation": "Digestion supplies amino acids. Excess amino acids are deaminated in the liver, and the resulting urea travels in blood to the kidneys for filtration and urinary excretion.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-igcse-excretion-q13",
+      "stem": "Glomerular filtration is normal, but a nephron's reabsorption mechanism is damaged. Which result is most likely?",
+      "choices": [
+        "No water enters the nephron at the glomerulus",
+        "Urea is converted back into amino acids in urine",
+        "The liver stops forming urea immediately",
+        "Glucose may appear in urine because filtered glucose is not fully returned to the blood"
+      ],
+      "correctIndex": 3,
+      "explanation": "Glucose is normally filtered and then completely reabsorbed. A reabsorption defect can therefore leave glucose in urine even when filtration is unchanged.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-igcse-excretion-q14",
+      "stem": "In a healthy person, how does urea concentration normally compare between the renal artery and renal vein?",
+      "choices": [
+        "It is higher in the renal vein because the kidney makes urea",
+        "It is lower in the renal vein because the kidney removes urea from blood for excretion",
+        "It is identical because urea cannot enter the nephron",
+        "It is zero in the renal artery because urea is only found in urine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Blood entering the kidney carries urea, and glomerular filtration followed by urine formation removes some of it, so blood leaving in the renal vein has less urea.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "bio-igcse-excretion-q15",
+      "stem": "A patient has high blood urea but normal lung function. Which explanation best integrates the required physiology?",
+      "choices": [
+        "Reduced kidney excretion could allow urea formed by liver deamination to accumulate to toxic concentrations",
+        "The lungs have stopped forming urea from carbon dioxide",
+        "Excess amino acids have been excreted through the alveoli instead of the kidneys",
+        "The bladder has formed too much urea from filtered glucose"
+      ],
+      "correctIndex": 0,
+      "explanation": "The liver forms urea from excess amino acids, and the kidneys excrete it. Reduced kidney function can therefore raise blood urea even when lung function is normal.",
+      "difficulty": "hard"
+    }
+  ]
+}

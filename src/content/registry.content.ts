@@ -185,6 +185,9 @@ import bio_igcse_digestion_extended_json from './data/topics/biology/bio-igcse-d
 import bio_igcse_plant_transport_json from './data/topics/biology/bio-igcse-plant-transport.json';
 import bio_igcse_plant_physiology_json from './data/topics/biology/bio-igcse-plant-physiology.json';
 import bio_igcse_heart_circulation_json from './data/topics/biology/bio-igcse-heart-circulation.json';
+import bio_igcse_gas_exchange_json from './data/topics/biology/bio-igcse-gas-exchange.json';
+import bio_igcse_respiration_json from './data/topics/biology/bio-igcse-respiration.json';
+import bio_igcse_excretion_json from './data/topics/biology/bio-igcse-excretion.json';
 import bio_igcse_coordination_json from './data/topics/biology/bio-igcse-coordination.json';
 import bio_igcse_homeostasis_extended_json from './data/topics/biology/bio-igcse-homeostasis-extended.json';
 import bio_igcse_inheritance_json from './data/topics/biology/bio-igcse-inheritance.json';
@@ -497,6 +500,9 @@ const bio_igcse_digestion_extended: Topic = topicSchema.parse(bio_igcse_digestio
 const bio_igcse_plant_transport: Topic = topicSchema.parse(bio_igcse_plant_transport_json);
 const bio_igcse_plant_physiology: Topic = topicSchema.parse(bio_igcse_plant_physiology_json);
 const bio_igcse_heart_circulation: Topic = topicSchema.parse(bio_igcse_heart_circulation_json);
+const bio_igcse_gas_exchange: Topic = topicSchema.parse(bio_igcse_gas_exchange_json);
+const bio_igcse_respiration: Topic = topicSchema.parse(bio_igcse_respiration_json);
+const bio_igcse_excretion: Topic = topicSchema.parse(bio_igcse_excretion_json);
 const bio_igcse_coordination: Topic = topicSchema.parse(bio_igcse_coordination_json);
 const bio_igcse_homeostasis_extended: Topic = topicSchema.parse(bio_igcse_homeostasis_extended_json);
 const bio_igcse_inheritance: Topic = topicSchema.parse(bio_igcse_inheritance_json);
@@ -661,7 +667,7 @@ const biologySubject: Subject = {
   name: biologyMeta.name,
   icon: biologyMeta.icon,
   accentColor: biologyMeta.accentColor,
-  topics: [bio_practical_1, bio_cell_1, bio_body_1, bio_yr7_ecosystems, bio_nutrition_1, bio_photosynthesis_1, bio_respiration_1, bio_plants_1, bio_health_1, bio_human_reproduction_1, bio_classification_1, bio_genetics_1, bio_ecology_1, bio_microorganisms_1, bio_reproduction_1, bio_igcse_classification, bio_igcse_cells, bio_igcse_diffusion_osmosis, bio_igcse_molecules_enzymes, bio_igcse_photosynthesis, bio_igcse_human_nutrition, bio_igcse_digestion_extended, bio_igcse_plant_transport, bio_igcse_plant_physiology, bio_igcse_heart_circulation, bio_igcse_coordination, bio_igcse_homeostasis_extended, bio_igcse_inheritance, bio_igcse_genetics_extended, bio_igcse_inheritance_extended, bio_igcse_circulation_extended],
+  topics: [bio_practical_1, bio_cell_1, bio_body_1, bio_yr7_ecosystems, bio_nutrition_1, bio_photosynthesis_1, bio_respiration_1, bio_plants_1, bio_health_1, bio_human_reproduction_1, bio_classification_1, bio_genetics_1, bio_ecology_1, bio_microorganisms_1, bio_reproduction_1, bio_igcse_classification, bio_igcse_cells, bio_igcse_diffusion_osmosis, bio_igcse_molecules_enzymes, bio_igcse_photosynthesis, bio_igcse_human_nutrition, bio_igcse_digestion_extended, bio_igcse_plant_transport, bio_igcse_plant_physiology, bio_igcse_heart_circulation, bio_igcse_gas_exchange, bio_igcse_respiration, bio_igcse_excretion, bio_igcse_coordination, bio_igcse_homeostasis_extended, bio_igcse_inheritance, bio_igcse_genetics_extended, bio_igcse_inheritance_extended, bio_igcse_circulation_extended],
 };
 const chemistrySubject: Subject = {
   id: chemistryMeta.id as SubjectId,

@@ -44,7 +44,8 @@ Per-subject (topics / stages covered):
 ## Gap 1 — Stage skew beyond the first IGCSE subject wave
 
 **Status: IGCSE wave 3 CLOSED (2026-10-23); first Biology wave-2 pair CLOSED
-(2026-10-28); targeted Chemistry wave CLOSED (2026-11-03).** Physics 0625, Chemistry 0620,
+(2026-10-28); targeted Chemistry wave CLOSED (2026-11-03); Biology gas-exchange,
+respiration and excretion wave CLOSED (2026-12-17).** Physics 0625, Chemistry 0620,
 Biology 0610 and English 0500 have dedicated topics, hubs, diagnostics and papers. Biology
 covers the previously unhoused Extended digestion and inheritance/selection objectives;
 Chemistry now has Periodic Table, formulae/equations and chemical-analysis homes plus its
@@ -159,6 +160,16 @@ Search Console for **15 Sep–14 Dec** reports **21 clicks / 1.23K impressions /
 
 Retitled `chem-igcse-organic-fuels` to name saturated and unsaturated hydrocarbons explicitly, and revised its existing IGCSE hub shortcut to surface the same distinction plus the bromine-water test. The topic already teaches and assesses the queried concept, so no new topic, question or paper was added. The stable CTA id is unchanged for before/after measurement.
 
+## Round 4 production release and measurement baseline (2026-12-17)
+
+Promoted `1d5e4d0` through PROD CI/CD 50082970317. Live checks confirmed the organic Chemistry title/copy and four tracked IGCSE shortcuts, 403s for `meta-webindexer` on pages and APIs, readable robots and 200s for Googlebot/Applebot/Facebook previews. Current CloudFront S3 logs are arriving with the explicit cookie-free field list. The pre-release 30-day RUM baseline is TTFB n=816, p50/p75 868/959 ms; the navigation-timing subset has request time n=718, p50 802 ms. It still has `crawlerEventsExcluded: 0`, so it is a comparison baseline, not an optimisation mandate. Collect independent post-release CTA, source-topic, AI and Search Console evidence before another discovery/performance wave.
+
+## Round 6 Biology 0610 gas exchange, respiration and excretion (2026-12-17)
+
+The fresh 30-day funnel had 342 attempts across 316 sessions but only 15 first answers and 9 completions, still too few independent learning sessions to select another paper or Chemistry wave. This release therefore uses the explicit curriculum-coverage evidence instead: a coherent, bounded §11–13 gap that does not require instant post-promotion Chemistry data. The official Cambridge 0610 2026–2028 PDF was checked directly for every included objective (11.1.1–11, 12.1.1–2, 12.2.1–3, 12.3.1–7 and 13.1.1–9). All three topics mix Core and Supplement, so none carries a topic-level `level` tag.
+
+Added `bio-igcse-gas-exchange`, `bio-igcse-respiration` and `bio-igcse-excretion` at the full 7-note / 12-flashcard / 15-question standard, with three reviewed original SVGs and pedagogical placement between circulation and coordination. Registry totals are now 307 topics / 5,257 questions / 46 paper sets. No paper set or DP content was added. Remaining Biology reproduction, ecology, disease/drugs and biotechnology coverage stays evidence-gated.
+
 ## Targeted IGCSE wave — Chemistry 0620 (implemented 2026-11-03)
 
 **Implementation result:** added all three topics at the full standard with one reviewed SVG
@@ -220,7 +231,7 @@ wave is planned. DP sciences and further 0580 maths remain deferred until demand
 | 2 | **Evaluate the existing-chemistry and Y7/Y8 assessment changes before more content** | CTA/funnel + Search Console review | Compare query fit, CTA use and first-question behaviour before selecting Round 2 topics |
 | 3 | **Ship and evaluate the current illustration pilot** | 20 topics / 40 figures, done | All figures reviewed; expand only if the live pilot proves useful |
 | 4 | **Evaluate the two set-3 batches before another** | usage review | 11 courses remain, but current paper usage is too low to justify a blanket programme; require fresh demand evidence |
-| 5 | **Assess Biology 0610 only after the chemistry/discovery pass** | usage review, then per-subject plan | Chemistry has the larger measured search cluster; do not launch the larger Biology wave automatically |
+| 5 | **Biology 0610 §11–13 CLOSED; assess remaining coverage only after fresh evidence** | three topics shipped 2026-12-17 | Gas exchange, respiration and excretion used explicit syllabus evidence; reproduction, ecology, disease/drugs and biotechnology still require their own case |
 | 6 | DP sciences / further 0580 maths waves | open | Deferred: query evidence now exists, but the small signals do not justify a new coverage wave |
 
 **Standing rules for every iteration:** one subject per wave; Phase-0-style validator
