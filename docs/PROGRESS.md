@@ -4,12 +4,21 @@
 
 ---
 
+## 2026-12-17 — Patch vulnerable semver and Vite dependencies
+Git HEAD: `707b0ab` (develop, tree dirty: dependency lockfile + prior progress entry)
+Done: diagnosed CI 49826432320: build, browser, illustration and Semgrep jobs passed; OSV failed on semver 6.3.1/7.8.5 and blocked DEV. Updated `package-lock.json` to semver 6.3.2/7.8.6 and Vite 8.4.4, also fixing the newer GHSA-p4f5-76q4-ffq7; recorded the scan history in `osv-scanner.toml`.
+Verified: `npm ci`, registry, content 0/0, illustrations/layout, 1895 unit, production build, 11 Lambda bundles, lint 0 errors (35 baseline), Semgrep/OSV and internal-link audit PASS. Static 436 URLs / 1,180 pages + sitemap/leak PASS. Static Desktop 168 passed / 4 skipped, iPhone 155/17, iPad 156/16, journeys 319 PASS.
+Next: commit/push this dependency fix when requested and rerun DEV CI; after deployment smoke the organic Chemistry hub/study copy, then collect clean independent CTA, source-topic, AI and RUM evidence.
+Notes: npm hit the documented Arborist `edgesOut` defect; the established `--legacy-peer-deps` update + plain install workaround succeeded. No application source/content changes, production writes or local Terraform apply. Prior PROGRESS.md edits preserved.
+
+---
+
 ## 2026-12-16 — Rounds 1–3 evidence and organic Chemistry query fit
 Git HEAD: `a8ebfbf` (develop, tree dirty: Round 2 copy + evidence/roadmap entries)
 Done: reviewed 30-day production funnels, AI events, assessment use, RUM and 15 Sep–14 Dec Search Console. Retitled `chem-igcse-organic-fuels` and revised its hub shortcut for saturated/unsaturated hydrocarbon intent; stable CTA id and all content counts unchanged. Recorded Round 3 decisions in `content-gap-roadmap.md`: Biology remains scoped, with no new paper, blanket illustration or variant wave supported by this sample.
-Verified: registry, content 0/0, illustrations/layout, 1895 unit, tsc, lint 0 errors (35 baseline), static 436 URLs / 1,180 pages + sitemap/leak PASS. Static Desktop 168 passed / 4 skipped, iPhone 155/17, iPad 156/16, journeys 319 PASS. 147-page 375px overflow PASS; eight mobile/desktop light/dark UX shots reviewed with no findings/waivers.
-Next: commit/push this batch when requested; promote the crawler/CTA release and this batch through CI, then collect clean independent CTA, source-topic, AI and RUM evidence before selecting another content or performance wave.
-Notes: only eight 30-day sessions showed meaningful activity; four exam starts do not justify another set-3 batch, and production AI still has no successful interaction. Raw funnel/RUM growth remains automation-heavy. Read-only production queries only; no deploy, production writes or local Terraform apply. Prior PROGRESS.md edits preserved.
+Verified: registry, content 0/0, illustrations/layout, 1895 unit, tsc, lint 0 errors (35 baseline), static 436 URLs / 1,180 pages + sitemap/leak PASS. Static Desktop 168 passed / 4 skipped, iPhone 155/17, iPad 156/16, journeys 319 PASS. 147-page 375px overflow PASS; eight mobile/desktop light/dark UX shots reviewed with no findings/waivers. CI 49826432320: build, Semgrep, all browser/journey and illustration jobs PASS; OSV failed on dev-only semver 6.3.1/7.8.5 (GHSA-rfgr-cjwv-66j6), so deploy-dev was skipped and DEV remains `a8ebfbf`.
+Next: patch semver to 6.3.2/7.8.6, verify OSV, push and rerun DEV CI; after deployment smoke the organic Chemistry hub/study copy, then collect clean independent CTA, source-topic, AI and RUM evidence before selecting another content or performance wave.
+Notes: commit `707b0ab` was pushed; OSV is the only failed CI job and predated this push in the nightly scan. Only eight 30-day sessions showed meaningful activity; four exam starts do not justify another set-3 batch, and production AI still has no successful interaction. Raw funnel/RUM growth remains automation-heavy. Read-only production queries only; no production writes or local Terraform apply. Prior PROGRESS.md edits preserved.
 
 ---
 
