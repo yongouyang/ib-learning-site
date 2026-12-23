@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-23 — Patch parse5 and selector-parser vulnerabilities
+Git HEAD: `389dc50` (develop, tree dirty: dependency fix + prior progress entry)
+Done: diagnosed nightly 51302784961: OSV failed on parse5 8.0.1 and postcss-selector-parser 7.1.6; Semgrep passed. Updated the lockfile to parse5 8.1.1/entities 9.0.0 and postcss-selector-parser 7.2.1 via a ^7.1.8 override; no ignores. Updated osv-scanner.toml and AGENTS.md history.
+Verified: npm ci; OSV 2.5.0 no issues; Semgrep 0; registry/content 0/0; illustrations/layout; 1895 unit; lint 0 errors (35 baseline); 11 Lambda bundles; parse5 low-surrogate and selector parsing checks. Static 439 URLs / 1,189 pages + sitemap/leak PASS; Desktop 168/4 skipped, iPhone 155/17, iPad 156/16, journeys 322 PASS.
+Next: commit/push this dependency fix when requested and confirm CI/nightly OSV goes green; continue post-release Chemistry CTA, source-topic, AI and Search Console evidence plus cleaner RUM and the premium legal chain.
+Notes: dependency/history changes only; UX review not applicable. No local Terraform apply or production writes. Prior PROGRESS.md edits preserved.
+
+---
+
+## 2026-12-18 — Round 4 production release and Round 6 Biology 0610 wave
+Git HEAD: `389dc50` (develop + main, tree clean before this entry)
+Done: Round 4 promoted `1d5e4d0` through PROD CI/CD 50082970317; organic Chemistry copy/CTAs, crawler blocking and cookie-free CloudFront S3 logging verified live. Round 6 added `bio-igcse-gas-exchange`, `bio-igcse-respiration` and `bio-igcse-excretion` with 7 notes / 12 flashcards / 15 questions and one reviewed SVG each; registry is 307 topics / 5,257 questions / 46 papers. Released through DEV CI/CD 50092039981 and PROD CI/CD 50095367927.
+Verified: Round 6 registry/content 0/0, illustrations/layout, 1895 unit, tsc, lint 0 errors (35 baseline), Semgrep/OSV, 11 Lambdas. Static 439 URLs / 1,189 pages + sitemap/leak/link PASS; Desktop 168/4 skipped, iPhone 155/17, iPad 156/16, journeys 322 PASS. Nine new-topic 320px pages and eight light/dark UX shots PASS. DEV/PROD serve `389dc50`; all new surfaces/images and health topicCount 307 PASS.
+Next: collect independent post-release Chemistry CTA, source-topic, AI and Search Console evidence plus cleaner RUM; assess remaining Biology reproduction/ecology/disease coverage only with fresh evidence; continue the premium legal chain.
+Notes: Round 6 used explicit 0610 §11–13 coverage because 342 attempts/316 sessions yielded only 15 first answers/9 completions. All three topics mix Core/Supplement and have no level tag. RUM baseline: TTFB n=816 p50/p75 868/959 ms, request n=718 p50 802 ms, with 0 crawler exclusions pre-release. UX chrome review waived for content/SVG-only changes; figures were simplified after mobile capture. Initial one-worker journey stopped at 13/322 without failures, then the CI-standard four-worker run passed. Two custom overflow h1 waits timed out; final HTTP-200 + scrollWidth sweep passed 9/9. No local Terraform apply.
+
+---
+
 ## 2026-12-17 — Patch vulnerable semver and Vite dependencies
 Git HEAD: `707b0ab` (develop, tree dirty: dependency lockfile + prior progress entry)
 Done: diagnosed CI 49826432320: build, browser, illustration and Semgrep jobs passed; OSV failed on semver 6.3.1/7.8.5 and blocked DEV. Updated `package-lock.json` to semver 6.3.2/7.8.6 and Vite 8.4.4, also fixing the newer GHSA-p4f5-76q4-ffq7; recorded the scan history in `osv-scanner.toml`.

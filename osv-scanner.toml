@@ -18,4 +18,7 @@
 # cross-spawn -> ^7.1.0 and minimatch -> ^11.0.8 for five new OSV findings;
 # no ignore was added. The 2026-12-17 sweep updated transitive semver to
 # 6.3.2/7.8.6 for GHSA-rfgr-cjwv-66j6 and vite to 8.4.4 for
-# GHSA-p4f5-76q4-ffq7; no ignore was added.)
+# GHSA-p4f5-76q4-ffq7; no ignore was added. The 2026-12-23 sweep updated
+# transitive parse5 -> 8.1.1 for GHSA-wp8c-jm64-5g84 and the
+# postcss-selector-parser override -> ^7.1.8 for GHSA-67xj-gfww-g738; no ignore
+# was added.)
